@@ -131,7 +131,7 @@ export default async function Home() {
           <article className="step">
             <div className="n">03.</div>
             <h3>Xem trước buổi trao đổi</h3>
-            <p>Tìm hiểu dịch vụ mẫu. Chức năng đặt lịch sẽ có ở giai đoạn sau.</p>
+            <p>Chọn dịch vụ và khung giờ GMT+7 rồi xác nhận đặt lịch mô phỏng.</p>
           </article>
         </div>
       </section>

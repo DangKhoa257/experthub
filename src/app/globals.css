@@ -1999,3 +1999,76 @@ summary:focus-visible {
   font-weight: 650;
   text-decoration: underline;
 }
+
+.booking-page h1 {
+  font-size: clamp(32px, 5vw, 52px);
+}
+.booking-page > .eyebrow {
+  margin-top: 16px;
+}
+.booking-page > .intro,
+.booking-page > .notice {
+  margin-bottom: 20px;
+}
+.booking-card {
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fdfcf9;
+}
+.booking-card h2,
+.booking-receipt h2 {
+  font: 700 1.5rem/1.35 var(--heading);
+}
+.calendar-days,
+.calendar-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+.calendar-services,
+.booking-list {
+  display: grid;
+  gap: 10px;
+}
+.calendar-days .book,
+.calendar-slots .book,
+.calendar-services .book {
+  display: inline-block;
+  padding: 11px 12px;
+}
+.calendar-days [aria-current],
+.calendar-services [aria-current] {
+  border-color: var(--green);
+  background: var(--sage);
+}
+.booking-list .book {
+  align-self: center;
+}
+.booking-summary {
+  display: grid;
+  gap: 10px;
+  margin-block: 20px;
+}
+.booking-summary div {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr);
+  gap: 12px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.booking-summary dt {
+  font-weight: 650;
+}
+.booking-receipt textarea,
+.booking-receipt select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+}
+.detail-section .service-card + .service-card {
+  margin-top: 10px;
+}

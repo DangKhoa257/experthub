@@ -23,7 +23,7 @@ npm run build
 npm run format:check
 ```
 
-Without Supabase settings, the public preview uses the original 12 fictional fixtures. The database-backed preview includes 72 fictional profiles and account features.
+Without Supabase settings, the public preview uses the original 12 fictional fixtures. With Supabase, open a fictional expert, select a service and a time in GMT+7, then sign in to confirm the simulated checkout. `/bookings` shows the receipt and appointment history. Customers can cancel before the start and review once after the assigned expert marks an ended appointment complete.
 
 ## Local Supabase and accounts
 
@@ -40,9 +40,10 @@ Set the same email templates and explicitly allow the application’s `/auth/con
 npx supabase@3.6.0 test db
 npx playwright install chromium
 npm run test:auth
+npm run test:integration
 ```
 
-Keep the app running on localhost:3000 when running the browser test. Export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell because Playwright is a separate process. The test generates its own local accounts and exercises the actual app with local mail. CI applies migrations and executes both suites on a fresh runner. To regenerate database types on a running local stack, run `supabase gen types typescript --schema public > src/lib/supabase/database.types.ts` and format the generated file with Prettier.
+Keep the app running on localhost:3000 and export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell. The full integration suite requires Supabase CLI 3.6.0 on PATH and a disposable local stack. The booking browser test uses the local CLI to provision an expert and an ended appointment. CI applies migrations and executes the SQL and browser/API suites on a fresh runner. To regenerate database types, run `supabase gen types typescript --schema public > src/lib/supabase/database.types.ts` and format the result with Prettier.
 
 ## Project structure
 

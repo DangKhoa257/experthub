@@ -17,7 +17,7 @@ export function ExpertCard({ expert }: { expert: CatalogExpert }) {
             <span key={tag}>{tag}</span>
           ))}
         </div>
-        <div className="nextslot">Lịch hẹn chỉ là bản xem trước</div>
+        <div className="nextslot">{expert.id ? "Lịch hẹn mô phỏng" : "Hồ sơ xem trước"}</div>
         <div className="cardfoot">
           <div>
             <strong>{money(expert.price)}</strong>

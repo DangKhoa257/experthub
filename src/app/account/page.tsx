@@ -54,6 +54,9 @@ export default async function Account({
           </button>
         </form>
         <div className="account-links">
+          <Link href="/bookings">
+            {role === "expert" ? "Lịch được phân công" : "Lịch hẹn của tôi"}
+          </Link>
           <Link href="/auth/password">Đổi mật khẩu</Link>
           {role === "expert" && <Link href="/account/expert">Quyền chuyên gia</Link>}
           {role === "admin" && <Link href="/account/admin">Quyền quản trị</Link>}

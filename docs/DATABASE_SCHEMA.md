@@ -1,10 +1,10 @@
 # Database contract
 
-Phase 03 implements `profiles`, `user_roles`, `categories`, `experts`, `services` and `slots` in the migration under `supabase/migrations`. The following booking, review and embeddings entries remain contracts for later milestones.
+Migrations implement accounts, catalog, availability, bookings and reviews. Embeddings remain a future contract.
 
 - The private signup trigger creates one profile and a customer role per Auth user, including existing users at migration time. Client roles have no write grant on the roles table. Trusted database operators can provision a role by updating `public.user_roles` for the exact Auth user UUID. To enable expert content writes, that user must also be assigned to the relevant `experts.owner_id` by a trusted operator. Administrators get a server-gated account area and no blanket database bypass.
 - `catalog_experts` is a security-invoker view with explicitly projected columns. Public clients have column-level read access and cannot read `owner_id`. Direct expert/service/slot edits require both the expert role and ownership. Owners can edit only granted content fields. Publication, ownership, relation reassignment, removals, and privileged role changes require trusted access.
-- Anonymous service and slot visibility depends on a published expert. Slots must be active and future for public readers. A GiST exclusion constraint prevents active overlaps per expert, with adjacent ranges allowed. Services and slots use 30 or 60 minutes. Service-to-slot validation during booking is a future transaction requirement.
+- Anonymous service and slot visibility depends on a published expert. Public availability includes only active, future, unreserved slots. Services and slots use 30 or 60 minutes. Checkout validates the service's exact duration and expert against the selected slot.
 - The seed is local and repeatable: 72 fictional experts with deterministic slugs and attributes, two services each, and three slots per expert. Slot times are anchored to the Vietnam calendar date when a local seed runs so that a fresh stack always has future sample availability.
 UUID PKs unless noted; timestamps timestamptz; monetary values integer VND >=0; indexes on FKs and search fields. Migrations versioned and reviewable. All exposed tables RLS enabled, policies least privilege. Use explicit public projections to avoid leaking auth IDs/contact details.
 
@@ -20,3 +20,5 @@ UUID PKs unless noted; timestamps timestamptz; monetary values integer VND >=0; 
 
 ## RLS matrix
 Anonymous: published catalog, public services, availability view, published reviews only. Customer: own profile/bookings/reviews; no cross-user access. Expert: own profile/services/slots and bookings assigned to own expert; no other customer details. Admin: server-validated limited actions; no public admin provisioning. Block direct role/status/price-snapshot modifications. Test as anon and two independent users, not only service role. Ensure views honor RLS (security_invoker or tightly scoped RPC). Use transactional operations and database constraints, not UI checks alone.
+
+Reservation locks the customer profile for idempotency, then the slot. Cancellation takes the same slot lock before changing the booking. A partial unique slot index and exclusion constraints prevent overlapping active bookings for both participants. Slot updates cannot invalidate confirmed or completed bookings. Receipts preserve expert name, service title and VND price snapshots. Booking list grants omit customer identifiers. Public review grants omit booking and customer identifiers.

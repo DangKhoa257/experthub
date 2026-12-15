@@ -1,8 +1,51 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+type BookingRow = {
+  id: string;
+  expert_id: string;
+  service_id: string;
+  slot_id: string;
+  starts_at: string;
+  ends_at: string;
+  price_vnd: number;
+  service_title: string;
+  expert_name: string;
+  expert_slug: string;
+  created_at: string;
+  status: "confirmed" | "cancelled" | "completed";
+  payment_status: "simulated_paid" | "simulated_refunded";
+};
+type ReviewRow = {
+  id: string;
+  expert_id: string;
+  rating: number;
+  body: string;
+  published: boolean;
+  created_at: string;
+};
+type AvailableRow = {
+  id: string | null;
+  expert_id: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  duration_minutes: number | null;
+};
+
 export type Database = {
   public: {
     Tables: {
+      bookings: {
+        Row: BookingRow;
+        Insert: Partial<BookingRow>;
+        Update: Partial<BookingRow>;
+        Relationships: [];
+      };
+      reviews: {
+        Row: ReviewRow;
+        Insert: Partial<ReviewRow>;
+        Update: Partial<ReviewRow>;
+        Relationships: [];
+      };
       categories: {
         Row: {
           id: string;
@@ -202,6 +245,15 @@ export type Database = {
       };
     };
     Views: {
+      available_slots: { Row: AvailableRow; Relationships: [] };
+      catalog_open_durations: {
+        Row: {
+          expert_id: string | null;
+          duration_minutes: number | null;
+          first_open: string | null;
+        };
+        Relationships: [];
+      };
       catalog_experts: {
         Row: {
           bio: string;
@@ -219,7 +271,17 @@ export type Database = {
       };
     };
     Functions: {
-      [_ in never]: never;
+      reserve_booking: {
+        Args: { p_service: string; p_slot: string; p_key: string };
+        Returns: string;
+      };
+      cancel_booking: { Args: { p_booking: string }; Returns: undefined };
+      complete_booking: { Args: { p_booking: string }; Returns: undefined };
+      review_booking: {
+        Args: { p_booking: string; p_rating: number; p_body: string };
+        Returns: undefined;
+      };
+      booking_actions: { Args: { p_booking: string }; Returns: string[] };
     };
     Enums: {
       app_role: "customer" | "expert" | "admin";

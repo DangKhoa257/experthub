@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { supabaseConfig } from "@/lib/supabase/config";
 import { currentUser } from "@/lib/supabase/server";
+import { safeCheckoutReturn } from "@/lib/booking";
 import { login, recover, register, updatePassword } from "../actions";
 
 const modes = {
@@ -25,16 +26,17 @@ export default async function AuthPage({
   searchParams,
 }: {
   params: Promise<{ mode: string }>;
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; next?: string }>;
 }) {
   const { mode } = await params;
   if (!Object.hasOwn(modes, mode)) notFound();
   const { title, action } = modes[mode as keyof typeof modes];
-  const { status } = await searchParams;
+  const { status, next } = await searchParams;
+  const checkout = mode === "login" ? safeCheckoutReturn(next) : null;
   const enabled = Boolean(supabaseConfig());
   const user = enabled ? await currentUser() : null;
   if (enabled && mode === "password" && !user) redirect("/auth/login");
-  if (user && mode !== "password") redirect("/account");
+  if (user && mode !== "password") redirect(checkout ?? "/account");
   const message =
     status && Object.hasOwn(messages, status) ? messages[status as keyof typeof messages] : null;
   return (
@@ -49,6 +51,7 @@ export default async function AuthPage({
         )}
         {enabled ? (
           <form className="account-form" action={action}>
+            {checkout && <input type="hidden" name="next" value={checkout} />}
             {mode !== "password" && (
               <label>
                 Email{" "}

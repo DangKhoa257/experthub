@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { currentUser, supabaseServer } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/supabase/config";
+import { safeCheckoutReturn } from "@/lib/booking";
 
 const value = (form: FormData, key: string) => String(form.get(key) ?? "");
 const emailValid = (email: string) =>
@@ -31,13 +32,16 @@ export async function register(form: FormData) {
 export async function login(form: FormData) {
   const email = value(form, "email").trim();
   const password = value(form, "password");
+  const next = safeCheckoutReturn(form.get("next"));
+  const errorPath = (status: string) =>
+    `/auth/login?${new URLSearchParams({ status, ...(next ? { next } : {}) })}`;
   if (!emailValid(email) || !password || new TextEncoder().encode(password).length > 72)
-    redirect("/auth/login?status=invalid");
+    redirect(errorPath("invalid"));
   const client = await supabaseServer();
-  if (!client) redirect("/auth/login?status=unavailable");
+  if (!client) redirect(errorPath("unavailable"));
   const { error } = await client.auth.signInWithPassword({ email, password });
-  if (error) redirect("/auth/login?status=credentials");
-  redirect("/account");
+  if (error) redirect(errorPath("credentials"));
+  redirect(next ?? "/account");
 }
 
 export async function recover(form: FormData) {

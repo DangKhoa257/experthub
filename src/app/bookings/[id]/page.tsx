@@ -1,0 +1,152 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { appointment, bookingStatus, uuid } from "@/lib/booking";
+import { money } from "@/lib/experts";
+import { requireAccount } from "@/lib/supabase/account";
+import { bookingColumns } from "@/lib/supabase/bookings";
+import { supabaseConfig } from "@/lib/supabase/config";
+import { cancel, complete, review } from "../actions";
+
+const notices = {
+  reserved: "Đã đặt lịch demo thành công.",
+  cancelled: "Đã hủy lịch và hoàn tiền mô phỏng.",
+  completed: "Đã đánh dấu lịch hẹn hoàn thành.",
+  reviewed: "Đã gửi đánh giá demo.",
+  invalid: "Chọn điểm từ 1 đến 5 và viết tối đa 500 ký tự.",
+  failed: "Không thực hiện được yêu cầu. Hãy kiểm tra trạng thái lịch hẹn.",
+} as const;
+
+export default async function Receipt({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ status?: string }>;
+}) {
+  if (!supabaseConfig()) redirect("/demo");
+  const { id } = await params;
+  if (!uuid(id)) notFound();
+  const { client } = await requireAccount();
+  const { data: booking, error } = await client
+    .from("bookings")
+    .select(bookingColumns)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error("Unable to load booking.");
+  if (!booking) notFound();
+  const { data: actions, error: actionsError } = await client.rpc("booking_actions", {
+    p_booking: id,
+  });
+  if (actionsError) throw new Error("Unable to load booking actions.");
+  const { status } = await searchParams;
+  const noticeMatches =
+    status === "invalid" ||
+    status === "failed" ||
+    (status === "reserved" && booking.status === "confirmed") ||
+    (status === "cancelled" && booking.status === "cancelled") ||
+    (status === "completed" && booking.status === "completed") ||
+    (status === "reviewed" && actions?.includes("reviewed"));
+  const notice = noticeMatches ? notices[status] : null;
+  return (
+    <main className="wrap section account-page">
+      <section className="account-panel booking-receipt">
+        <Link href="/bookings" className="textlink">
+          ← Lịch hẹn của tôi
+        </Link>
+        <h1>Biên nhận đặt lịch demo</h1>
+        {notice && (
+          <p role="status" className="notice">
+            {notice}
+          </p>
+        )}
+        <dl className="booking-summary">
+          <div>
+            <dt>Mã lịch</dt>
+            <dd>{booking.id}</dd>
+          </div>
+          <div>
+            <dt>Chuyên gia</dt>
+            <dd>{booking.expert_name}</dd>
+          </div>
+          <div>
+            <dt>Dịch vụ</dt>
+            <dd>{booking.service_title}</dd>
+          </div>
+          <div>
+            <dt>Thời gian</dt>
+            <dd>{appointment(booking.starts_at, booking.ends_at)}</dd>
+          </div>
+          <div>
+            <dt>Trạng thái</dt>
+            <dd>{bookingStatus[booking.status]}</dd>
+          </div>
+          <div>
+            <dt>Tổng mô phỏng</dt>
+            <dd>{money(booking.price_vnd)}</dd>
+          </div>
+          <div>
+            <dt>Thanh toán</dt>
+            <dd>
+              {booking.payment_status === "simulated_refunded"
+                ? "Hoàn tiền mô phỏng"
+                : "Đã thanh toán mô phỏng"}
+            </dd>
+          </div>
+        </dl>
+        {actions?.includes("cancel") && (
+          <form action={cancel.bind(null, id)}>
+            <button className="button outline" type="submit">
+              Hủy lịch demo
+            </button>
+          </form>
+        )}
+        {actions?.includes("complete") && (
+          <form action={complete.bind(null, id)}>
+            <button className="button" type="submit">
+              Đánh dấu hoàn thành
+            </button>
+          </form>
+        )}
+        {actions?.includes("reviewed") && <p>Bạn đã đánh giá buổi tư vấn này.</p>}
+        {actions?.includes("review") && (
+          <form className="account-form" action={review.bind(null, id)}>
+            <h2>Đánh giá buổi tư vấn</h2>
+            <label>
+              Điểm đánh giá
+              <select name="rating" required defaultValue="">
+                <option value="" disabled>
+                  Chọn điểm
+                </option>
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <option key={value} value={value}>
+                    {value}/5
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Nhận xét công khai
+              <textarea
+                name="body"
+                maxLength={500}
+                rows={4}
+                placeholder="Chia sẻ trải nghiệm demo, tránh thông tin cá nhân."
+              />
+            </label>
+            <button className="button" type="submit">
+              Gửi đánh giá
+            </button>
+          </form>
+        )}
+        <div className="account-links">
+          <Link href={`/experts/${booking.expert_slug}`}>Xem hồ sơ chuyên gia</Link>
+          {booking.status === "cancelled" && (
+            <Link href={`/book/${booking.expert_slug}?service=${booking.service_id}`}>
+              Đặt lịch mới
+            </Link>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}

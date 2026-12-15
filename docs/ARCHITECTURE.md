@@ -1,5 +1,9 @@
 # Architecture
 
+## Booking
+
+Server-rendered calendar and catalog pages read public availability through invoker views. Server Actions use the existing cookie-backed Supabase client and call typed booking RPCs. PostgreSQL enforces price, availability, role, state transitions and review eligibility. Authentication accepts a strictly validated relative checkout URL to resume after sign-in.
+
 ## Phase 03
 
 Public reads use an anonymous Supabase client with a publishable or legacy anon key. The published catalog view excludes owner identifiers. The app reuses its existing lexical filters and baseline profile slugs. Without local settings, it uses the original fixture preview.

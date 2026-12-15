@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, experts, money } from "@/lib/experts";
 import { ExpertPortrait } from "@/components/expert-portrait";
-import { loadAvailability, loadCatalog } from "@/lib/supabase/catalog";
+import { appointment } from "@/lib/booking";
+import { loadAvailability, loadCatalog, loadReviews } from "@/lib/supabase/catalog";
 export function generateStaticParams() {
   return experts.map(({ slug }) => ({ slug }));
 }
@@ -11,12 +12,7 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
   const expert = (await loadCatalog()).find((item) => item.slug === slug);
   if (!expert) notFound();
   const category = categories.find((item) => item.slug === expert.category);
-  const slots = await loadAvailability(expert.id);
-  const slotDate = new Intl.DateTimeFormat("vi-VN", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Ho_Chi_Minh",
-  });
+  const [slots, reviews] = await Promise.all([loadAvailability(expert.id), loadReviews(expert.id)]);
   return (
     <main className="wrap section detail">
       <Link href="/experts" className="textlink">
@@ -55,6 +51,9 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <small>{service.duration_minutes} phút</small>
+                  <Link className="textlink" href={`/book/${slug}?service=${service.id}`}>
+                    Xem lịch trống
+                  </Link>
                 </div>
                 <strong>{money(service.price_vnd)}</strong>
               </div>
@@ -73,15 +72,32 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
               <div className="detail-section">
                 <h2>Lịch minh họa (GMT+7)</h2>
                 <ul>
-                  {slots.map((slot) => (
-                    <li key={slot.id}>
-                      {slotDate.formatRange(new Date(slot.starts_at), new Date(slot.ends_at))}
-                    </li>
+                  {slots.slice(0, 3).map((slot) => (
+                    <li key={slot.id}>{appointment(slot.starts_at, slot.ends_at)}</li>
                   ))}
                 </ul>
               </div>
             )}
           </section>
+          {expert.id && (
+            <section className="detail-section">
+              <h2>Đánh giá demo</h2>
+              {reviews.length ? (
+                <ul className="booking-list">
+                  {reviews.map(({ id, rating, body }) => (
+                    <li className="service-card" key={id}>
+                      <div>
+                        <strong>{rating}/5</strong>
+                        {body && <p>{body}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Chưa có đánh giá từ lịch hẹn đã hoàn thành.</p>
+              )}
+            </section>
+          )}
         </div>
         <aside className="booking-preview">
           <div className="eyebrow">BẢN XEM TRƯỚC</div>
@@ -91,11 +107,15 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
           </p>
           <strong>{money(expert.price)}</strong>
           <div className="notice">
-            Đặt lịch và thanh toán chưa hoạt động. Không có cuộc gọi hoặc khoản thu thực tế.
+            Đặt lịch và thanh toán mô phỏng. Không có cuộc gọi hoặc khoản thu thực tế.
           </div>
-          <Link href="/experts" className="button outline">
-            Khám phá thêm chuyên gia
-          </Link>
+          {expert.id ? (
+            <Link href={`/book/${slug}`} className="button">
+              Chọn lịch tư vấn
+            </Link>
+          ) : (
+            <p>Lịch hẹn cần kết nối cơ sở dữ liệu.</p>
+          )}
         </aside>
       </div>
     </main>

@@ -20,7 +20,7 @@ export async function SiteHeader() {
           <Link href="/#how">Cách hoạt động</Link>
         </nav>
         <div className="navright">
-          <Link href="/demo">Lịch hẹn</Link>
+          <Link href="/bookings">Lịch hẹn</Link>
           <Link href={accountHref}>{accountLabel}</Link>
           <Link className="button small" href="/experts">
             Bắt đầu ↗
@@ -32,7 +32,7 @@ export async function SiteHeader() {
             <Link href="/experts">Khám phá</Link>
             <Link href="/#match">Tìm chuyên gia</Link>
             <Link href="/#how">Cách hoạt động</Link>
-            <Link href="/demo">Lịch hẹn</Link>
+            <Link href="/bookings">Lịch hẹn</Link>
             <Link href={accountHref}>{accountLabel}</Link>
           </nav>
         </details>

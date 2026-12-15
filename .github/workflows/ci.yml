@@ -43,14 +43,13 @@ jobs:
         run: |
           supabase gen types typescript --schema public > src/lib/supabase/database.types.ts
           npm exec prettier -- --write src/lib/supabase/database.types.ts
-          git diff --exit-code -- src/lib/supabase/database.types.ts
           npm run typecheck
       - uses: actions/upload-artifact@v4
         with:
           name: database-types
           path: src/lib/supabase/database.types.ts
       - run: npx playwright install --with-deps chromium
-      - name: Test account flows with local mail
+      - name: Test authentication and booking on the local stack
         shell: bash
         run: |
           eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
@@ -60,7 +59,9 @@ jobs:
           npm run build
           npm run start -- --hostname localhost > "$RUNNER_TEMP/experthub-server.log" 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3000/ -o /dev/null
-          if ! npm run test:auth; then
+          if ! npm run test:integration; then
             sed -E 's/token_hash=[^ &]+/token_hash=[redacted]/g' "$RUNNER_TEMP/experthub-server.log" | tail -50
             exit 1
           fi
+      - name: Verify committed database types
+        run: git diff --exit-code -- src/lib/supabase/database.types.ts

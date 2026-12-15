@@ -1,3 +1,12 @@
+# Status — Booking milestone (2026-12-15)
+
+Implemented service selection, Vietnam-time availability and a simulated checkout, receipt, appointment dashboard, cancellation, assigned-expert completion, published reviews from completed bookings, and the combined P0 catalog filters. PostgreSQL checks slot reservation, overlap, ownership, status and review eligibility. Existing email-auth flows run in the same CI suite.
+
+Run `npm run test:integration` with the local stack and production preview configured as in the README. This workstation lacks Docker/Podman. Integration evidence is collected from GitHub Actions.
+
+---
+
+
 # Status — Phase 03 database and authentication (2026-12-15)
 
 Implemented versioned PostgreSQL catalog/account migrations, RLS and constrained grants, a local 72-expert fictional seed (144 services, 216 availability samples), a typed Supabase client, and email signup, confirmation, login, logout and recovery. Account/profile pages enforce verified sessions and database roles. Public app routes retain fixture browsing without Supabase. Booking mutations, payment and matching are deferred.

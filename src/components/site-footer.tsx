@@ -7,11 +7,11 @@ import { SiteIcon } from "./site-icon";
 const topics = {
   help: [
     "Trung tâm trợ giúp",
-    "Dùng bộ lọc trong danh mục để chọn chuyên gia theo lĩnh vực và mức giá. Trang hồ sơ có thông tin về buổi tư vấn mẫu.",
+    "Mở hồ sơ chuyên gia, chọn dịch vụ và khung giờ GMT+7, rồi xác nhận đặt lịch demo. Bạn có thể xem biên nhận trong Lịch hẹn của tôi. Hệ thống không thu tiền.",
   ],
   cancel: [
     "Đổi lịch & hủy lịch",
-    "Bản xem trước chưa tạo lịch hẹn, nên hiện không có lịch để đổi hoặc hủy.",
+    "Mở Lịch hẹn của tôi, chọn lịch sắp tới rồi chọn Hủy lịch demo trước giờ bắt đầu. Khung giờ được mở lại nếu vẫn còn hoạt động. Để đổi lịch, hãy hủy lịch cũ rồi chọn khung giờ mới.",
   ],
   about: [
     "Về ExpertHub",
@@ -23,7 +23,7 @@ const topics = {
   ],
   privacy: [
     "Chính sách bảo mật bản demo",
-    "Khi tài khoản được bật, ExpertHub lưu email, tên hiển thị và vai trò để vận hành tài khoản. Cookie duy trì phiên đăng nhập. Từ khóa tìm kiếm xuất hiện trong URL danh mục.",
+    "ExpertHub dùng email, tên hiển thị và vai trò để vận hành tài khoản. Chi tiết lịch được giới hạn cho người đặt và chuyên gia được phân công. Điểm và nhận xét demo được công khai, vì vậy đừng nhập thông tin cá nhân.",
   ],
 } as const;
 

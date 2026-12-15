@@ -10,7 +10,7 @@ type Service = Pick<
   Database["public"]["Tables"]["services"]["Row"],
   "id" | "title" | "description" | "duration_minutes" | "price_vnd"
 >;
-type Slot = Pick<Database["public"]["Tables"]["slots"]["Row"], "id" | "starts_at" | "ends_at">;
+export type Slot = { id: string; starts_at: string; ends_at: string; duration_minutes: number };
 export type CatalogExpert = Expert & { id?: string; experience?: number; services: Service[] };
 
 function publicClient() {
@@ -84,16 +84,51 @@ export const loadCatalog = cache(async (): Promise<CatalogExpert[]> => {
     );
 });
 
-export async function loadAvailability(expertId?: string): Promise<Slot[]> {
+export async function loadAvailability(expertId?: string, days = 30): Promise<Slot[]> {
   const client = publicClient();
   if (!client || !expertId) return [];
   const { data, error } = await client
-    .from("slots")
-    .select("id,starts_at,ends_at")
+    .from("available_slots")
+    .select("id,starts_at,ends_at,duration_minutes")
     .eq("expert_id", expertId)
-    .eq("active", true)
+    .lte("starts_at", new Date(Date.now() + days * 86_400_000).toISOString())
     .order("starts_at")
-    .limit(5);
+    .order("id");
   if (error) throw new Error("Unable to load sample availability.");
+  return data.flatMap(({ id, starts_at, ends_at, duration_minutes }) =>
+    id && starts_at && ends_at && duration_minutes
+      ? [{ id, starts_at, ends_at, duration_minutes }]
+      : [],
+  );
+}
+
+export async function loadOpenDurations(days: number) {
+  const client = publicClient();
+  if (!client) return new Map<string, Set<number>>();
+  const { data, error } = await client
+    .from("catalog_open_durations")
+    .select("expert_id,duration_minutes")
+    .lte("first_open", new Date(Date.now() + days * 86_400_000).toISOString());
+  if (error) throw new Error("Unable to filter by availability.");
+  const durations = new Map<string, Set<number>>();
+  for (const { expert_id, duration_minutes } of data) {
+    if (!expert_id || !duration_minutes) continue;
+    const set = durations.get(expert_id) ?? new Set<number>();
+    set.add(duration_minutes);
+    durations.set(expert_id, set);
+  }
+  return durations;
+}
+
+export async function loadReviews(expertId?: string) {
+  const client = publicClient();
+  if (!client || !expertId) return [];
+  const { data, error } = await client
+    .from("reviews")
+    .select("id,rating,body")
+    .eq("expert_id", expertId)
+    .order("created_at", { ascending: false })
+    .limit(8);
+  if (error) throw new Error("Unable to load public reviews.");
   return data;
 }

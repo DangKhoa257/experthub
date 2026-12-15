@@ -14,3 +14,5 @@
 - D013: Use Supabase CLI 3.6.0 and isolated test infrastructure. Public browsing uses the seeded database when configured and the original fixture preview when settings are absent.
 - D014: Create only customer roles on signup. Trusted provisioning controls expert/admin roles and expert ownership. Use a server-controlled role, never mutable Auth metadata, for account authorization.
 - D015: Email links use the configured site origin and an explicit confirmation action. Server-managed cookies carry sessions. Booking writes, reviews and embeddings remain separate changes.
+- D016: Reservations snapshot VND price and service details. PostgreSQL controls idempotency, collisions, cancellation, expert completion and one review per booking. The checkout is simulated.
+- D017: The calendar lists available dates up to 30 days ahead in Asia/Ho_Chi_Minh. Catalog price, duration and availability constraints must match the same service.

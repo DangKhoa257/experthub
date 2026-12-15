@@ -1,25 +1,48 @@
 import Link from "next/link";
 import { ExpertCard } from "@/components/expert-card";
 import { categories, type CategorySlug } from "@/lib/experts";
-import { filterExperts, type Sort } from "@/lib/filter";
-import { loadCatalog } from "@/lib/supabase/catalog";
+import { type Sort } from "@/lib/filter";
+import { filterCatalog } from "@/lib/catalog-filters";
+import { loadCatalog, loadOpenDurations } from "@/lib/supabase/catalog";
 
-type Params = { q?: string; category?: string; sort?: string; maxPrice?: string };
+type Params = {
+  q?: string;
+  category?: string;
+  sort?: string;
+  maxPrice?: string;
+  skill?: string;
+  duration?: string;
+  availability?: string;
+};
 export default async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams;
   const category = categories.some((item) => item.slug === params.category)
     ? (params.category as CategorySlug)
     : "";
   const sort: Sort = params.sort === "low" || params.sort === "high" ? params.sort : "default";
-  const maxPrice = params.maxPrice ? Number(params.maxPrice) : undefined;
-  const rows = filterExperts(
+  const maxPrice = typeof params.maxPrice === "string" ? Number(params.maxPrice) : undefined;
+  const duration =
+    params.duration === "30" || params.duration === "60" ? Number(params.duration) : undefined;
+  const days =
+    params.availability === "7" || params.availability === "30"
+      ? Number(params.availability)
+      : undefined;
+  const skill = typeof params.skill === "string" ? params.skill : undefined;
+  const [experts, availability] = await Promise.all([
+    loadCatalog(),
+    days ? loadOpenDurations(days) : undefined,
+  ]);
+  const rows = filterCatalog(
+    experts,
     {
       query: typeof params.q === "string" ? params.q : undefined,
       category,
       sort,
-      maxPrice: Number.isFinite(maxPrice) ? maxPrice : undefined,
+      maxPrice: maxPrice && Number.isFinite(maxPrice) && maxPrice > 0 ? maxPrice : undefined,
+      duration,
+      skill,
     },
-    await loadCatalog(),
+    availability,
   );
   return (
     <main className="wrap section catalog">
@@ -37,7 +60,7 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
             <input
               id="catalog-query"
               name="q"
-              defaultValue={params.q ?? ""}
+              defaultValue={typeof params.q === "string" ? params.q : ""}
               placeholder="Kỹ năng, lĩnh vực..."
             />
             <label htmlFor="catalog-category">Lĩnh vực</label>
@@ -49,8 +72,31 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
                 </option>
               ))}
             </select>
+            <label htmlFor="catalog-skill">Kỹ năng</label>
+            <input
+              id="catalog-skill"
+              name="skill"
+              defaultValue={skill}
+              placeholder="Ví dụ: Python"
+            />
+            <label htmlFor="catalog-duration">Thời lượng</label>
+            <select id="catalog-duration" name="duration" defaultValue={duration ?? ""}>
+              <option value="">Mọi thời lượng</option>
+              <option value="30">30 phút</option>
+              <option value="60">60 phút</option>
+            </select>
+            <label htmlFor="catalog-availability">Lịch trống</label>
+            <select id="catalog-availability" name="availability" defaultValue={days ?? ""}>
+              <option value="">Mọi lịch</option>
+              <option value="7">Trong 7 ngày tới</option>
+              <option value="30">Trong 30 ngày tới</option>
+            </select>
             <label htmlFor="max-price">Giá tối đa</label>
-            <select id="max-price" name="maxPrice" defaultValue={params.maxPrice ?? ""}>
+            <select
+              id="max-price"
+              name="maxPrice"
+              defaultValue={typeof params.maxPrice === "string" ? params.maxPrice : ""}
+            >
               <option value="">Không giới hạn</option>
               <option value="350000">350.000đ</option>
               <option value="450000">450.000đ</option>

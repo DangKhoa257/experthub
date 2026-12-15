@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude \"tests/integration/**\"",
     "test:auth": "playwright test tests/integration/auth.spec.mjs",
+    "test:integration": "playwright test tests/integration",
     "db:seed:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-seed.mjs",
     "format:check": "prettier --check src tests scripts package.json next.config.ts eslint.config.mjs .prettierrc.json .github/workflows"
   },

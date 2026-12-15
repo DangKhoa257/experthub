@@ -1,55 +1,18 @@
 import { expect, test } from "@playwright/test";
-import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import {
+  emailLink,
+  inboxAddress,
+  key,
+  origin,
+  password,
+  requireLocalSupabase,
+  url,
+} from "./local-auth.mjs";
 
-const origin = "http://localhost:3000";
-const mail = "http://127.0.0.1:54324";
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const password = "example-test-password-01";
 const newPassword = "example-test-password-02";
-const inboxAddress = () => `qa-${randomUUID()}@example.test`;
-
 test.use({ javaScriptEnabled: false });
-
-test.beforeAll(() => {
-  const target = url && new URL(url);
-  if (!target || !["localhost", "127.0.0.1", "[::1]"].includes(target.hostname) || !key) {
-    throw new Error("Auth integration requires a local Supabase URL and public key.");
-  }
-});
-
-async function emailLink(request, address, type) {
-  let link;
-  await expect
-    .poll(
-      async () => {
-        const result = await request.get(
-          `${mail}/api/v1/search?query=${encodeURIComponent(`to:${address}`)}`,
-        );
-        if (!result.ok()) return false;
-        const { messages } = await result.json();
-        for (const { ID } of messages ?? []) {
-          const message = await (await request.get(`${mail}/api/v1/message/${ID}`)).json();
-          for (const match of (message.HTML ?? "").matchAll(/href="([^"]+)"/g)) {
-            const candidate = new URL(match[1].replaceAll("&amp;", "&"));
-            if (
-              candidate.origin === origin &&
-              candidate.pathname === "/auth/confirm" &&
-              candidate.searchParams.get("type") === type
-            ) {
-              link = candidate.href;
-              return true;
-            }
-          }
-        }
-        return false;
-      },
-      { timeout: 20000 },
-    )
-    .toBe(true);
-  return link;
-}
+test.beforeAll(requireLocalSupabase);
 
 test("Supabase email confirmation, recovery and customer role", async ({ request }) => {
   test.setTimeout(60000);
