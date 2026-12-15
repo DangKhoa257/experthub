@@ -4,6 +4,10 @@ Implemented service selection, Vietnam-time availability and a simulated checkou
 
 Run `npm run test:integration` with the local stack and production preview configured as in the README. This workstation lacks Docker/Podman. Integration evidence is collected from GitHub Actions.
 
+Node 24.24.0 passed lint, formatting, typecheck, 7 unit tests and production build. Local HTTP smoke verified the landing page, catalog search, the original expert slug and the disconnected booking entry. On [CI run 49513235493](https://github.com/DangKhoa257/experthub/actions/runs/49513235493), both migrations and all 53 pgTAP assertions passed, as did the 4 browser/API integration tests (including both existing auth tests). The initial run detected the expected difference between the bootstrap type definitions and generated output. The generated artifact from the migrated schema is now tracked.
+
+Next milestone: evaluate matching as specified in the roadmap. Expert completion in the booking preview requires a trusted assignment to a fictional profile. The local seed creates no privileged accounts.
+
 ---
 
 

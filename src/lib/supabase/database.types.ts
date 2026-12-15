@@ -1,50 +1,98 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
-type BookingRow = {
-  id: string;
-  expert_id: string;
-  service_id: string;
-  slot_id: string;
-  starts_at: string;
-  ends_at: string;
-  price_vnd: number;
-  service_title: string;
-  expert_name: string;
-  expert_slug: string;
-  created_at: string;
-  status: "confirmed" | "cancelled" | "completed";
-  payment_status: "simulated_paid" | "simulated_refunded";
-};
-type ReviewRow = {
-  id: string;
-  expert_id: string;
-  rating: number;
-  body: string;
-  published: boolean;
-  created_at: string;
-};
-type AvailableRow = {
-  id: string | null;
-  expert_id: string | null;
-  starts_at: string | null;
-  ends_at: string | null;
-  duration_minutes: number | null;
-};
-
 export type Database = {
   public: {
     Tables: {
       bookings: {
-        Row: BookingRow;
-        Insert: Partial<BookingRow>;
-        Update: Partial<BookingRow>;
-        Relationships: [];
-      };
-      reviews: {
-        Row: ReviewRow;
-        Insert: Partial<ReviewRow>;
-        Update: Partial<ReviewRow>;
-        Relationships: [];
+        Row: {
+          created_at: string;
+          customer_id: string;
+          ends_at: string;
+          expert_id: string;
+          expert_name: string;
+          expert_slug: string;
+          id: string;
+          idempotency_key: string;
+          payment_status: Database["public"]["Enums"]["simulated_payment_status"];
+          price_vnd: number;
+          service_id: string;
+          service_title: string;
+          slot_id: string;
+          starts_at: string;
+          status: Database["public"]["Enums"]["booking_status"];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          customer_id: string;
+          ends_at: string;
+          expert_id: string;
+          expert_name: string;
+          expert_slug: string;
+          id?: string;
+          idempotency_key: string;
+          payment_status?: Database["public"]["Enums"]["simulated_payment_status"];
+          price_vnd: number;
+          service_id: string;
+          service_title: string;
+          slot_id: string;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["booking_status"];
+        };
+        Update: {
+          created_at?: string;
+          customer_id?: string;
+          ends_at?: string;
+          expert_id?: string;
+          expert_name?: string;
+          expert_slug?: string;
+          id?: string;
+          idempotency_key?: string;
+          payment_status?: Database["public"]["Enums"]["simulated_payment_status"];
+          price_vnd?: number;
+          service_id?: string;
+          service_title?: string;
+          slot_id?: string;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["booking_status"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "bookings_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "catalog_experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bookings_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bookings_service_id_fkey";
+            columns: ["service_id"];
+            isOneToOne: false;
+            referencedRelation: "services";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bookings_slot_id_fkey";
+            columns: ["slot_id"];
+            isOneToOne: false;
+            referencedRelation: "available_slots";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "bookings_slot_id_fkey";
+            columns: ["slot_id"];
+            isOneToOne: false;
+            referencedRelation: "slots";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       categories: {
         Row: {
@@ -140,6 +188,62 @@ export type Database = {
           id?: string;
         };
         Relationships: [];
+      };
+      reviews: {
+        Row: {
+          body: string;
+          booking_id: string;
+          created_at: string;
+          customer_id: string;
+          expert_id: string;
+          id: string;
+          published: boolean;
+          rating: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string;
+          booking_id: string;
+          created_at?: string;
+          customer_id: string;
+          expert_id: string;
+          id?: string;
+          published?: boolean;
+          rating: number;
+        };
+        Update: {
+          body?: string;
+          booking_id?: string;
+          created_at?: string;
+          customer_id?: string;
+          expert_id?: string;
+          id?: string;
+          published?: boolean;
+          rating?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reviews_booking_id_fkey";
+            columns: ["booking_id"];
+            isOneToOne: true;
+            referencedRelation: "bookings";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "reviews_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "catalog_experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "reviews_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "experts";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       services: {
         Row: {
@@ -245,14 +349,31 @@ export type Database = {
       };
     };
     Views: {
-      available_slots: { Row: AvailableRow; Relationships: [] };
-      catalog_open_durations: {
+      available_slots: {
         Row: {
-          expert_id: string | null;
           duration_minutes: number | null;
-          first_open: string | null;
+          ends_at: string;
+          expert_id: string;
+          id: string;
+          starts_at: string;
         };
-        Relationships: [];
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "slots_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "catalog_experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "slots_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "experts";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       catalog_experts: {
         Row: {
@@ -269,22 +390,48 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      catalog_open_durations: {
+        Row: {
+          duration_minutes: number | null;
+          expert_id: string;
+          first_open: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "slots_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "catalog_experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "slots_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "experts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
-      reserve_booking: {
-        Args: { p_service: string; p_slot: string; p_key: string };
-        Returns: string;
-      };
+      booking_actions: { Args: { p_booking: string }; Returns: string[] };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       complete_booking: { Args: { p_booking: string }; Returns: undefined };
+      reserve_booking: {
+        Args: { p_key: string; p_service: string; p_slot: string };
+        Returns: string;
+      };
       review_booking: {
-        Args: { p_booking: string; p_rating: number; p_body: string };
+        Args: { p_body: string; p_booking: string; p_rating: number };
         Returns: undefined;
       };
-      booking_actions: { Args: { p_booking: string }; Returns: string[] };
     };
     Enums: {
       app_role: "customer" | "expert" | "admin";
+      booking_status: "confirmed" | "cancelled" | "completed";
+      simulated_payment_status: "simulated_paid" | "simulated_refunded";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -397,6 +544,8 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["customer", "expert", "admin"],
+      booking_status: ["confirmed", "cancelled", "completed"],
+      simulated_payment_status: ["simulated_paid", "simulated_refunded"],
     },
   },
 } as const;
