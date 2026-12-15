@@ -10,6 +10,8 @@ const password = "example-test-password-01";
 const newPassword = "example-test-password-02";
 const inboxAddress = () => `qa-${randomUUID()}@example.test`;
 
+test.use({ javaScriptEnabled: false });
+
 async function emailLink(request, address, type) {
   let link;
   await expect
@@ -42,6 +44,46 @@ async function emailLink(request, address, type) {
   return link;
 }
 
+test("Supabase email confirmation, recovery and customer role", async ({ request }) => {
+  test.setTimeout(60000);
+  const address = inboxAddress();
+  const api = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, flowType: "pkce" },
+  });
+  const redirectTo = `${origin}/auth/confirm`;
+  const signup = await api.auth.signUp({
+    email: address,
+    password,
+    options: { emailRedirectTo: redirectTo, data: { role: "admin" } },
+  });
+  expect(signup.error?.code ?? null).toBeNull();
+  expect(signup.data.session).toBeNull();
+  const confirmed = new URL(await emailLink(request, address, "signup"));
+  const verified = await api.auth.verifyOtp({
+    token_hash: confirmed.searchParams.get("token_hash"),
+    type: "signup",
+  });
+  expect(verified.error?.code ?? null).toBeNull();
+  expect(verified.data.session?.access_token).toBeTruthy();
+  const ownRole = await api.from("user_roles").select("role").single();
+  expect(ownRole.data?.role).toBe("customer");
+  await api.auth.signOut({ scope: "local" });
+  const recovery = await api.auth.resetPasswordForEmail(address, { redirectTo });
+  expect(recovery.error?.code ?? null).toBeNull();
+  const recovered = new URL(await emailLink(request, address, "recovery"));
+  const recoverySession = await api.auth.verifyOtp({
+    token_hash: recovered.searchParams.get("token_hash"),
+    type: "recovery",
+  });
+  expect(recoverySession.error?.code ?? null).toBeNull();
+  const changed = await api.auth.updateUser({ password: newPassword });
+  expect(changed.error?.code ?? null).toBeNull();
+  await api.auth.signOut({ scope: "local" });
+  const login = await api.auth.signInWithPassword({ email: address, password: newPassword });
+  expect(login.error?.code ?? null).toBeNull();
+  expect(login.data.session?.access_token).toBeTruthy();
+});
+
 test("email signup, verification, session cookies, profile, logout, recovery and role gates", async ({
   page,
   request,
@@ -54,15 +96,12 @@ test("email signup, verification, session cookies, profile, logout, recovery and
   await page.goto(`${origin}/account`);
   await expect(page).toHaveURL(/\/auth\/login$/);
   await page.getByRole("link", { name: "Tạo tài khoản" }).click();
+  await expect(page).toHaveURL(/\/auth\/register$/);
   await page.getByLabel("Email").fill(address);
   await page.getByLabel("Mật khẩu").fill(password);
-  const registration = page.waitForResponse(
-    (response) =>
-      response.request().method() === "POST" &&
-      new URL(response.url()).pathname === "/auth/register",
-  );
-  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
-  expect((await registration).status()).toBeLessThan(400);
+  const signupForm = page.locator("main form");
+  expect(await signupForm.evaluate((form) => form.checkValidity())).toBe(true);
+  await signupForm.getByRole("button", { name: "Tạo tài khoản" }).press("Enter");
   await expect(page).toHaveURL(/status=email$/, { timeout: 15000 });
 
   const api = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
