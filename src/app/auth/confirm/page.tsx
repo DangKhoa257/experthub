@@ -3,7 +3,7 @@ import Link from "next/link";
 import { verifyEmail } from "../actions";
 
 export const metadata: Metadata = {
-  referrer: "no-referrer",
+  referrer: "strict-origin",
   robots: { index: false, follow: false },
 };
 

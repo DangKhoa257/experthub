@@ -12,6 +12,13 @@ const inboxAddress = () => `qa-${randomUUID()}@example.test`;
 
 test.use({ javaScriptEnabled: false });
 
+test.beforeAll(() => {
+  const target = url && new URL(url);
+  if (!target || !["localhost", "127.0.0.1", "[::1]"].includes(target.hostname) || !key) {
+    throw new Error("Auth integration requires a local Supabase URL and public key.");
+  }
+});
+
 async function emailLink(request, address, type) {
   let link;
   await expect
