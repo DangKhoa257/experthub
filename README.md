@@ -23,7 +23,26 @@ npm run build
 npm run format:check
 ```
 
-The local preview needs no environment variables. `.env.example` lists public Supabase variable names reserved for a later milestone. Do not add real credentials to the repository.
+Without Supabase settings, the public preview uses the original 12 fictional fixtures. The database-backed preview includes 72 fictional profiles and account features.
+
+## Local Supabase and accounts
+
+1. Start Docker or Podman, then run `npx supabase@3.6.0 start`. This applies the local migrations and seed.
+2. Copy `.env.example` to `.env.local`. Use the API URL and the publishable or anon key from `npx supabase@3.6.0 status`. Keep `EXPERTHUB_SITE_URL=http://localhost:3000`. Credentials with elevated database access have no place in app configuration.
+3. Run `npm run dev` and open `http://localhost:3000/auth/register`. Use an address at `example.test` and open the local mail UI at `http://127.0.0.1:54324` to verify it or recover a password. The checked-in confirmation and recovery templates contain the OTP hash and a redirect to the app confirmation page.
+4. To regenerate fictional seed SQL, run `npm run db:seed:generate`. A fresh isolated stack loads the regenerated seed.
+
+Set the same email templates and explicitly allow the application’s `/auth/confirm` URL in any future hosted Supabase project. Use an HTTPS application origin outside local development.
+
+### Integration checks
+
+```bash
+npx supabase@3.6.0 test db
+npx playwright install chromium
+npm run test:auth
+```
+
+Keep the app running on localhost:3000 when running the browser test. Export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell because Playwright is a separate process. The test generates its own local accounts and exercises the actual app with local mail. CI applies migrations and executes both suites on a fresh runner. To regenerate database types on a running local stack, run `supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts` and format the generated file with Prettier.
 
 ## Project structure
 

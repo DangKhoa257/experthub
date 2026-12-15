@@ -23,7 +23,7 @@ const topics = {
   ],
   privacy: [
     "Chính sách bảo mật bản demo",
-    "Bản xem trước chưa có tài khoản hoặc lưu lịch hẹn. Nội dung tìm kiếm xuất hiện trong URL của trang danh mục.",
+    "Khi tài khoản được bật, ExpertHub lưu email, tên hiển thị và vai trò để vận hành tài khoản. Cookie duy trì phiên đăng nhập. Từ khóa tìm kiếm xuất hiện trong URL danh mục.",
   ],
 } as const;
 

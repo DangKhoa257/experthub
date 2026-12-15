@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { currentUser } from "@/lib/supabase/server";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const user = await currentUser();
+  const accountHref = user ? "/account" : "/auth/login";
+  const accountLabel = user ? "Tài khoản" : "Đăng nhập";
   return (
     <header className="top">
       <div className="wrap nav">
@@ -17,6 +21,7 @@ export function SiteHeader() {
         </nav>
         <div className="navright">
           <Link href="/demo">Lịch hẹn</Link>
+          <Link href={accountHref}>{accountLabel}</Link>
           <Link className="button small" href="/experts">
             Bắt đầu ↗
           </Link>
@@ -28,6 +33,7 @@ export function SiteHeader() {
             <Link href="/#match">Tìm chuyên gia</Link>
             <Link href="/#how">Cách hoạt động</Link>
             <Link href="/demo">Lịch hẹn</Link>
+            <Link href={accountHref}>{accountLabel}</Link>
           </nav>
         </details>
       </div>

@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 export const metadata: Metadata = {
+  referrer: "strict-origin",
   title: "ExpertHub — Gặp đúng người, đi xa hơn",
   description: "Bản xem trước ExpertHub: khám phá chuyên gia hư cấu theo nhu cầu của bạn.",
 };

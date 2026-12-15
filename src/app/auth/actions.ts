@@ -1,0 +1,82 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { currentUser, supabaseServer } from "@/lib/supabase/server";
+import { siteUrl } from "@/lib/supabase/config";
+
+const value = (form: FormData, key: string) => String(form.get(key) ?? "");
+const emailValid = (email: string) =>
+  email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const passwordValid = (password: string) =>
+  password.length >= 10 && new TextEncoder().encode(password).length <= 72;
+const callback = () => `${siteUrl()}/auth/confirm`;
+
+export async function register(form: FormData) {
+  const email = value(form, "email").trim();
+  const password = value(form, "password");
+  if (!emailValid(email) || !passwordValid(password)) redirect("/auth/register?status=invalid");
+  const client = await supabaseServer();
+  if (!client) redirect("/auth/register?status=unavailable");
+  const { error } = await client.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: callback() },
+  });
+  if (error && error.code !== "user_already_exists" && error.code !== "email_exists") {
+    redirect("/auth/register?status=failed");
+  }
+  redirect("/auth/register?status=email");
+}
+
+export async function login(form: FormData) {
+  const email = value(form, "email").trim();
+  const password = value(form, "password");
+  if (!emailValid(email) || !password || new TextEncoder().encode(password).length > 72)
+    redirect("/auth/login?status=invalid");
+  const client = await supabaseServer();
+  if (!client) redirect("/auth/login?status=unavailable");
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) redirect("/auth/login?status=credentials");
+  redirect("/account");
+}
+
+export async function recover(form: FormData) {
+  const email = value(form, "email").trim();
+  if (!emailValid(email)) redirect("/auth/recover?status=invalid");
+  const client = await supabaseServer();
+  if (!client) redirect("/auth/recover?status=unavailable");
+  await client.auth.resetPasswordForEmail(email, { redirectTo: callback() });
+  redirect("/auth/recover?status=email");
+}
+
+export async function verifyEmail(form: FormData) {
+  const token_hash = value(form, "token_hash");
+  const type = value(form, "type");
+  if (!/^[a-zA-Z0-9_-]{20,256}$/.test(token_hash) || (type !== "signup" && type !== "recovery")) {
+    redirect("/auth/login?status=link");
+  }
+  const client = await supabaseServer();
+  if (!client) redirect("/auth/login?status=unavailable");
+  const { error } = await client.auth.verifyOtp({ token_hash, type });
+  if (error) redirect("/auth/login?status=link");
+  redirect(type === "recovery" ? "/auth/password" : "/account");
+}
+
+export async function updatePassword(form: FormData) {
+  if (!(await currentUser())) redirect("/auth/login");
+  const password = value(form, "password");
+  if (!passwordValid(password) || password !== value(form, "confirmPassword"))
+    redirect("/auth/password?status=invalid");
+  const client = await supabaseServer();
+  if (!client) redirect("/auth/login?status=unavailable");
+  const { error } = await client.auth.updateUser({ password });
+  if (error) redirect("/auth/password?status=failed");
+  redirect("/account?status=password");
+}
+
+export async function logout() {
+  const client = await supabaseServer();
+  const result = await client?.auth.signOut({ scope: "local" });
+  if (result?.error) redirect("/account?status=failed");
+  redirect("/auth/login");
+}

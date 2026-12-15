@@ -22,3 +22,39 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: "3.6.0"
+      - run: npm ci
+      - name: Start local Supabase
+        run: supabase start > "$RUNNER_TEMP/supabase-start.log"
+      - run: supabase test db
+      - name: Generate schema types and check application
+        run: |
+          supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts
+          npm run typecheck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-types
+          path: src/lib/supabase/database.types.ts
+      - run: npx playwright install --with-deps chromium
+      - name: Test account flows with local mail
+        shell: bash
+        run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          export EXPERTHUB_SITE_URL=http://localhost:3000
+          npm run dev -- --hostname localhost > "$RUNNER_TEMP/experthub-dev.log" 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3000/ -o /dev/null
+          npm run test:auth

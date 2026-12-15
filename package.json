@@ -11,15 +11,20 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "format:check": "prettier --check src tests package.json next.config.ts eslint.config.mjs .prettierrc.json .github/workflows"
+    "test": "vitest run --exclude \"tests/integration/**\"",
+    "test:auth": "playwright test tests/integration/auth.spec.mjs",
+    "db:seed:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-seed.mjs",
+    "format:check": "prettier --check src tests scripts package.json next.config.ts eslint.config.mjs .prettierrc.json .github/workflows"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

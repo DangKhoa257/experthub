@@ -1,3 +1,14 @@
+# Status — Phase 03 database and authentication (2026-12-15)
+
+Implemented versioned PostgreSQL catalog/account migrations, RLS and constrained grants, a local 72-expert fictional seed (144 services, 216 availability samples), a typed Supabase client, and email signup, confirmation, login, logout and recovery. Account/profile pages enforce verified sessions and database roles. Public app routes retain fixture browsing without Supabase. Booking mutations, payment and matching are deferred.
+
+Verification runs on Node 24.24.0. GitHub Actions includes a separate local Supabase stack for migrations, 28 pgTAP assertions, TypeScript schema generation, and a Playwright email/session integration test.
+
+Local Supabase execution is **BLOCKED** because neither Docker nor Podman is installed. CLI 3.6.0 loaded the project configuration and stopped at the container health check. To reproduce on a container-enabled workstation, run `npx supabase@3.6.0 start` and `npx supabase@3.6.0 test db`, then use the README's browser integration steps. The database browser test uses only local email. No cloud project is required.
+
+---
+
+
 # Status — UI v0.3 (2026-12-15)
 
 The approved HTML was copied byte for byte to `references/index.html`. The existing Next.js landing page, catalog, and profile pages share the v0.3 colors, Vietnamese typography, illustrations, and footer. The footer uses the supplied email and GitHub profile, with informational icons for the other networks. Its dialogs describe the preview's current behavior. The catalog still uses the same 12 fictional records and URL-based search and filters.

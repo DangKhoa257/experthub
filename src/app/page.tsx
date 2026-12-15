@@ -1,11 +1,17 @@
 import Link from "next/link";
-import { categories, experts, money } from "@/lib/experts";
+import { categories, money } from "@/lib/experts";
+import { loadCatalog } from "@/lib/supabase/catalog";
 import { ExpertCard } from "@/components/expert-card";
 import { SearchForm } from "@/components/search-form";
 import { Benefits } from "@/components/benefits";
 import { SiteIcon } from "@/components/site-icon";
 import { ExpertPortrait } from "@/components/expert-portrait";
-export default function Home() {
+export default async function Home() {
+  const experts = await loadCatalog();
+  const featured = ["minh-anh", "thanh-vy", "quang-nam"].flatMap((slug) => {
+    const expert = experts.find((item) => item.slug === slug);
+    return expert ? [expert] : [];
+  });
   return (
     <main>
       <div className="wrap hero" id="match">
@@ -32,7 +38,7 @@ export default function Home() {
             <span>01 / DISCOVER</span>
           </div>
           <div className="floatcards">
-            {[experts[0], experts[2], experts[3]].map((expert, index) => (
+            {featured.map((expert, index) => (
               <div className={`floatcard float-${index}`} key={expert.slug}>
                 <div className="float-avatar">
                   <ExpertPortrait expert={expert} />
@@ -41,7 +47,8 @@ export default function Home() {
                   <div className="name">{expert.name}</div>
                   <div className="role">{expert.role}</div>
                   <div className="price">
-                    {money(expert.price)} <span>/ 45 phút</span>
+                    {money(expert.price)}{" "}
+                    <span>/ {expert.services[0]?.duration_minutes ?? 45} phút</span>
                   </div>
                 </div>
                 <span className="check">

@@ -14,6 +14,8 @@ export const normalize = (value: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d");
 
+export function filterExperts<T extends Expert = Expert>(filters: Filters, source: T[]): T[];
+export function filterExperts(filters: Filters): Expert[];
 export function filterExperts(filters: Filters, source: Expert[] = experts): Expert[] {
   const terms = normalize(filters.query?.trim() ?? "")
     .split(/\s+/)

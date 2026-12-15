@@ -11,3 +11,6 @@
 - D010: Initial preview uses 12 deterministic fictional experts and lexical keyword search. Booking and Supabase remain deferred; every booking entry point shows an explicit demo notice.
 - D011: Adopt the approved v0.3 visual reference, including the supplied fictional illustrations and four-column footer. Translate the reference footer topics into native dialogs with copy aligned to current Next.js demo behavior. Publish only the supplied GitHub and email destinations.
 - D012: Pin Node.js 24.24.0 through .nvmrc for local use and GitHub Actions. Declare Node 24.x in package.json for Vercel compatibility and use the default Turbopack runtime without forcing worker threads.
+- D013: Use Supabase CLI 3.6.0 and isolated test infrastructure. Public browsing uses the seeded database when configured and the original fixture preview when settings are absent.
+- D014: Create only customer roles on signup. Trusted provisioning controls expert/admin roles and expert ownership. Use a server-controlled role, never mutable Auth metadata, for account authorization.
+- D015: Email links use the configured site origin and an explicit confirmation action. Server-managed cookies carry sessions. Booking writes, reviews and embeddings remain separate changes.

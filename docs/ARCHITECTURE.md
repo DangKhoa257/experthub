@@ -1,4 +1,12 @@
 # Architecture
+
+## Phase 03
+
+Public reads use an anonymous Supabase client with a publishable or legacy anon key. The published catalog view excludes owner identifiers. The app reuses its existing lexical filters and baseline profile slugs. Without local settings, it uses the original fixture preview.
+
+Authentication runs through App Router server actions and a cookie-backed Supabase SSR client. Next.js Proxy refreshes sessions. Server account routes verify the user with Auth and read the caller's role under RLS. Cookies use HttpOnly and SameSite=Lax, plus Secure with an HTTPS app origin. Verification and recovery email links open a confirmation page and require an explicit POST. The server validates the OTP type and uses fixed redirect destinations. Account data operations run as the signed-in user.
+
+The CI database job starts an isolated Supabase stack, applies migrations and seed, runs SQL authorization tests, regenerates public TypeScript database types and runs browser auth integration tests against local email. The standard job continues to validate the preview without a database connection.
 Next.js App Router + TypeScript strict, Tailwind, shadcn/ui selectively, Supabase PostgreSQL/Auth, Vercel Hobby personal/non-commercial. Use current compatible stable versions verified in environment; lockfile and Node version committed. Prefer server components for public read paths, client components for interaction; Route Handlers/server actions for validated mutations. Supabase SSR session cookies using supported helpers. DB access under user JWT/RLS; avoid service role in normal requests. Keep secret variables server-only. Use Zod or equivalent for input validation. No separate Python server in P0. No paid provider or automatic billing.
 
 Suggested layout: src/app/(public), (auth), (dashboard), api; src/components/{ui,marketplace,booking}; src/lib/{supabase,auth,validation,matching}; supabase/migrations, supabase/seed; tests/{unit,e2e}; docs. Keep domain logic testable outside React. Separate presentation from DB access; avoid a single giant component. Generate typed DB interfaces after migrations.

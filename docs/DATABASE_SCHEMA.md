@@ -1,4 +1,11 @@
-# Database contract (design, not applied SQL)
+# Database contract
+
+Phase 03 implements `profiles`, `user_roles`, `categories`, `experts`, `services` and `slots` in the migration under `supabase/migrations`. The following booking, review and embeddings entries remain contracts for later milestones.
+
+- The private signup trigger creates one profile and a customer role per Auth user, including existing users at migration time. Client roles have no write grant on the roles table. Trusted database operators can provision a role by updating `public.user_roles` for the exact Auth user UUID. To enable expert content writes, that user must also be assigned to the relevant `experts.owner_id` by a trusted operator. Administrators get a server-gated account area and no blanket database bypass.
+- `catalog_experts` is a security-invoker view with explicitly projected columns. Public clients have column-level read access and cannot read `owner_id`. Direct expert/service/slot edits require both the expert role and ownership. Owners can edit only granted content fields. Publication, ownership, relation reassignment, removals, and privileged role changes require trusted access.
+- Anonymous service and slot visibility depends on a published expert. Slots must be active and future for public readers. A GiST exclusion constraint prevents active overlaps per expert, with adjacent ranges allowed. Services and slots use 30 or 60 minutes. Service-to-slot validation during booking is a future transaction requirement.
+- The seed is local and repeatable: 72 fictional experts with deterministic slugs and attributes, two services each, and three slots per expert. Slot times are anchored to the Vietnam calendar date when a local seed runs so that a fresh stack always has future sample availability.
 UUID PKs unless noted; timestamps timestamptz; monetary values integer VND >=0; indexes on FKs and search fields. Migrations versioned and reviewable. All exposed tables RLS enabled, policies least privilege. Use explicit public projections to avoid leaking auth IDs/contact details.
 
 - profiles: id -> auth.users, display_name, created_at; role/customer permissions via protected role table, never user-editable metadata.

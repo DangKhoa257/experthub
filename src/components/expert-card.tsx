@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { money, type Expert } from "@/lib/experts";
+import { money } from "@/lib/experts";
+import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertPortrait } from "./expert-portrait";
-export function ExpertCard({ expert }: { expert: Expert }) {
+export function ExpertCard({ expert }: { expert: CatalogExpert }) {
   return (
     <article className="expertcard">
       <div className="expertimg">
@@ -21,7 +22,7 @@ export function ExpertCard({ expert }: { expert: Expert }) {
           <div>
             <strong>{money(expert.price)}</strong>
             <br />
-            <small>/ 45 phút · giá minh họa</small>
+            <small>/ {expert.services[0]?.duration_minutes ?? 45} phút · giá minh họa</small>
           </div>
           <Link className="book" href={`/experts/${expert.slug}`}>
             Xem hồ sơ ↗

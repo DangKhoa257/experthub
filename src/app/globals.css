@@ -1208,7 +1208,7 @@ dialog::backdrop {
     min-width: 135px;
   }
 }
-@media (min-width: 721px) and (max-width: 900px) {
+@media (min-width: 721px) and (max-width: 1000px) {
   .navlinks,
   .navright {
     display: none;
@@ -1955,4 +1955,47 @@ summary:focus-visible {
   .mobile-menu nav {
     top: 65px;
   }
+}
+.account-page {
+  min-height: 55vh;
+  display: grid;
+  place-items: center;
+  padding-block: 48px;
+}
+.account-panel {
+  width: min(100%, 520px);
+  padding: clamp(22px, 5vw, 38px);
+  background: #fdfcf9;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.account-panel h1 {
+  font-size: clamp(28px, 6vw, 40px);
+}
+.account-form,
+.account-form label {
+  display: grid;
+  gap: 8px;
+}
+.account-form {
+  gap: 16px;
+  margin-top: 20px;
+}
+.account-form input {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bdcbbc;
+  border-radius: 7px;
+  background: white;
+}
+.account-links {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
 }

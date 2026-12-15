@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExpertCard } from "@/components/expert-card";
 import { categories, type CategorySlug } from "@/lib/experts";
 import { filterExperts, type Sort } from "@/lib/filter";
+import { loadCatalog } from "@/lib/supabase/catalog";
 
 type Params = { q?: string; category?: string; sort?: string; maxPrice?: string };
 export default async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
@@ -11,12 +12,15 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
     : "";
   const sort: Sort = params.sort === "low" || params.sort === "high" ? params.sort : "default";
   const maxPrice = params.maxPrice ? Number(params.maxPrice) : undefined;
-  const rows = filterExperts({
-    query: params.q,
-    category,
-    sort,
-    maxPrice: Number.isFinite(maxPrice) ? maxPrice : undefined,
-  });
+  const rows = filterExperts(
+    {
+      query: typeof params.q === "string" ? params.q : undefined,
+      category,
+      sort,
+      maxPrice: Number.isFinite(maxPrice) ? maxPrice : undefined,
+    },
+    await loadCatalog(),
+  );
   return (
     <main className="wrap section catalog">
       <div className="eyebrow">KHÁM PHÁ / HỒ SƠ DEMO</div>
