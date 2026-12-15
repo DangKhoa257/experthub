@@ -1,3 +1,18 @@
+# Status — UI v0.3 (2026-12-15)
+
+The approved HTML was copied byte for byte to `references/index.html`. The existing Next.js landing page, catalog, and profile pages share the v0.3 colors, Vietnamese typography, illustrations, and footer. The footer uses the supplied email and GitHub profile, with informational icons for the other networks. Its dialogs describe the preview's current behavior. The catalog still uses the same 12 fictional records and URL-based search and filters.
+
+## Verification
+
+- Node 24.24.0 LTS: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test` (4 passed), and `npm run build` all exited 0. Build used Turbopack's default runtime without the previous worker-thread warning.
+- Playwright with Edge against `npm run start -- --hostname 127.0.0.1`: landing, catalog, and profile returned 200 and had no horizontal overflow at 360, 768, 1024, and 1440 CSS px. Verified Vietnamese headings and font, footer columns and destinations, keyboard dialog open/close and focus return, mobile navigation, search, price/category filters, sort, and profile navigation.
+- Captured full-page screenshots at all four landing widths and at 1440 px for the catalog and profile. Evidence is attached to the integration report.
+- GitHub Actions runs the five quality checks after a clean npm install on pushes and pull requests. The workflow uses the same Node version as local verification.
+
+Local production preview: http://127.0.0.1:3000. The next milestone remains database/auth and booking as specified in the roadmap.
+
+---
+
 # Status — 2026-12-15
 
 Milestone 02/03 first preview implemented locally. The starter documents were extracted into the repository and the supplied landing page was archived at `references/index.html`. The app uses Next.js 16.5.1 App Router, React 19.3.1, strict TypeScript, Tailwind CSS 4.3.3, ESLint, Prettier and a committed npm lockfile.

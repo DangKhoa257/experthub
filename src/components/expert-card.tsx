@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { money, type Expert } from "@/lib/experts";
+import { ExpertPortrait } from "./expert-portrait";
 export function ExpertCard({ expert }: { expert: Expert }) {
   return (
     <article className="expertcard">
-      <div className="expertimg" style={{ backgroundColor: expert.color }}>
-        <div className="portrait" aria-hidden="true">
-          <span>{expert.initials}</span>
-        </div>
+      <div className="expertimg">
+        <ExpertPortrait expert={expert} />
         <span className="demo">HỒ SƠ DEMO</span>
       </div>
       <div className="expertbody">

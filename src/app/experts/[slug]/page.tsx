@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, experts, money } from "@/lib/experts";
+import { ExpertPortrait } from "@/components/expert-portrait";
 export function generateStaticParams() {
   return experts.map(({ slug }) => ({ slug }));
 }
@@ -17,12 +18,8 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
       <div className="detail-layout">
         <div>
           <div className="detail-hero">
-            <div
-              className="detail-avatar"
-              style={{ backgroundColor: expert.color }}
-              aria-hidden="true"
-            >
-              {expert.initials}
+            <div className="detail-avatar">
+              <ExpertPortrait expert={expert} />
             </div>
             <div>
               <div className="eyebrow">HỒ SƠ HƯ CẤU · {category?.name}</div>

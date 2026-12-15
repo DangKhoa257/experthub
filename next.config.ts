@@ -4,7 +4,6 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
   },
   turbopack: {
     rules: {

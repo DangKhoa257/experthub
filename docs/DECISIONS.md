@@ -9,3 +9,5 @@
 - D008: No public shared admin account. Owner approval required before deployment, spending, destructive actions or publication.
 - D009: The supplied landing page is archived in `references/index.html`. The first implementation keeps its warm paper and forest green visual language, with original initials in place of illustrated portraits.
 - D010: Initial preview uses 12 deterministic fictional experts and lexical keyword search. Booking and Supabase remain deferred; every booking entry point shows an explicit demo notice.
+- D011: Adopt the approved v0.3 visual reference, including the supplied fictional illustrations and four-column footer. Translate the reference footer topics into native dialogs with copy aligned to current Next.js demo behavior. Publish only the supplied GitHub and email destinations.
+- D012: Pin Node.js 24.24.0 through .nvmrc for local use and GitHub Actions. Declare Node 24.x in package.json for Vercel compatibility and use the default Turbopack runtime without forcing worker threads.

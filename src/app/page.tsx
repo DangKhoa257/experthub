@@ -2,6 +2,9 @@ import Link from "next/link";
 import { categories, experts, money } from "@/lib/experts";
 import { ExpertCard } from "@/components/expert-card";
 import { SearchForm } from "@/components/search-form";
+import { Benefits } from "@/components/benefits";
+import { SiteIcon } from "@/components/site-icon";
+import { ExpertPortrait } from "@/components/expert-portrait";
 export default function Home() {
   return (
     <main>
@@ -31,8 +34,8 @@ export default function Home() {
           <div className="floatcards">
             {[experts[0], experts[2], experts[3]].map((expert, index) => (
               <div className={`floatcard float-${index}`} key={expert.slug}>
-                <div className="float-avatar" style={{ backgroundColor: expert.color }}>
-                  {expert.initials}
+                <div className="float-avatar">
+                  <ExpertPortrait expert={expert} />
                 </div>
                 <div>
                   <div className="name">{expert.name}</div>
@@ -57,14 +60,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="strip">
-        <div className="wrap stripinner">
-          <span>◇ &nbsp; Hồ sơ và chuyên môn rõ ràng</span>
-          <span>▣ &nbsp; Xem dịch vụ và giá minh họa</span>
-          <span>✳ &nbsp; Tìm kiếm theo nhu cầu</span>
-          <span>◷ &nbsp; Phiên tư vấn mẫu 45 phút</span>
-        </div>
-      </div>
+      <Benefits />
       <section className="wrap section" id="categories">
         <div className="head">
           <div>
@@ -80,7 +76,7 @@ export default function Home() {
           {categories.map((item) => (
             <Link className="category" href={`/experts?category=${item.slug}`} key={item.slug}>
               <span className="caticon" aria-hidden="true">
-                {item.icon}
+                <SiteIcon name={item.slug} size={20} />
               </span>
               <b>{item.name}</b>
               <small>{item.description}</small>
@@ -101,7 +97,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="expertgrid">
-            {experts.slice(0, 4).map((expert) => (
+            {experts.slice(0, 6).map((expert) => (
               <ExpertCard expert={expert} key={expert.slug} />
             ))}
           </div>
@@ -138,8 +134,8 @@ export default function Home() {
             <h2>Bước tiếp theo bắt đầu từ một câu hỏi.</h2>
             <p>Không cần biết chính xác mình cần ai. Hãy bắt đầu với điều bạn muốn giải quyết.</p>
           </div>
-          <Link className="button" href="/experts">
-            Khám phá chuyên gia ↗
+          <Link className="button" href="/#match">
+            Tìm chuyên gia ngay ↗
           </Link>
         </div>
       </div>

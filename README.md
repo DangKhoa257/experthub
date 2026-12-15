@@ -4,7 +4,7 @@ ExpertHub is a Vietnamese-first, non-commercial portfolio preview for discoverin
 
 ## Local preview
 
-Use Node.js 24 or newer and npm. Run:
+Use Node.js 24.24.0 LTS (pinned in .nvmrc) and npm. Run:
 
 ```bash
 npm ci
