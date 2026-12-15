@@ -37,6 +37,7 @@ yarn-error.log*
 /supabase/.temp/
 /test-results/
 /playwright-report/
+/.matching-local/
 
 # vercel
 .vercel

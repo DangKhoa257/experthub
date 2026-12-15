@@ -1,4 +1,4 @@
-import { filterExperts, normalize, type Filters } from "./filter";
+import { filterExperts, normalize, type Filters } from "./filter.ts";
 import type { CatalogExpert } from "./supabase/catalog";
 
 export function filterCatalog(

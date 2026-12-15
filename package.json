@@ -6,6 +6,8 @@
     "node": "24.x"
   },
   "scripts": {
+    "matching:model": "node scripts/download-matching-model.mjs",
+    "matching:benchmark": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-matching.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

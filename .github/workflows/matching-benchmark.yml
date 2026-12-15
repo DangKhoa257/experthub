@@ -1,0 +1,29 @@
+name: Matching benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "fixtures/matching/queries.json"
+      - "scripts/*matching*.mjs"
+      - ".github/workflows/matching-benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --prefix .matching-local --no-audit --no-fund @huggingface/transformers@4.3.2
+      - run: npm run matching:model
+      - run: npm run matching:benchmark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-benchmark
+          path: fixtures/matching/results.json

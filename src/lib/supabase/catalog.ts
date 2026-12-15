@@ -103,19 +103,24 @@ export async function loadAvailability(expertId?: string, days = 30): Promise<Sl
 }
 
 export async function loadOpenDurations(days: number) {
+  const open = await loadMatchingAvailability(days);
+  return new Map([...open].map(([id, schedule]) => [id, new Set(schedule.keys())]));
+}
+
+export async function loadMatchingAvailability(days: number) {
   const client = publicClient();
-  if (!client) return new Map<string, Set<number>>();
+  const durations = new Map<string, Map<number, string>>();
+  if (!client) return durations;
   const { data, error } = await client
     .from("catalog_open_durations")
-    .select("expert_id,duration_minutes")
+    .select("expert_id,duration_minutes,first_open")
     .lte("first_open", new Date(Date.now() + days * 86_400_000).toISOString());
   if (error) throw new Error("Unable to filter by availability.");
-  const durations = new Map<string, Set<number>>();
-  for (const { expert_id, duration_minutes } of data) {
-    if (!expert_id || !duration_minutes) continue;
-    const set = durations.get(expert_id) ?? new Set<number>();
-    set.add(duration_minutes);
-    durations.set(expert_id, set);
+  for (const { expert_id, duration_minutes, first_open } of data) {
+    if (!expert_id || !duration_minutes || !first_open) continue;
+    const schedule = durations.get(expert_id) ?? new Map<number, string>();
+    schedule.set(duration_minutes, first_open);
+    durations.set(expert_id, schedule);
   }
   return durations;
 }

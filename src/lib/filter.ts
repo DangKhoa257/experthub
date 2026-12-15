@@ -1,4 +1,4 @@
-import { experts, type CategorySlug, type Expert } from "./experts";
+import { experts, type CategorySlug, type Expert } from "./experts.ts";
 
 export type Sort = "default" | "low" | "high";
 export type Filters = {

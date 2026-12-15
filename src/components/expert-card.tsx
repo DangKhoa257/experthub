@@ -2,7 +2,13 @@ import Link from "next/link";
 import { money } from "@/lib/experts";
 import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertPortrait } from "./expert-portrait";
-export function ExpertCard({ expert }: { expert: CatalogExpert }) {
+export function ExpertCard({
+  expert,
+  reason,
+}: {
+  expert: CatalogExpert;
+  reason?: React.ReactNode;
+}) {
   return (
     <article className="expertcard">
       <div className="expertimg">
@@ -17,7 +23,9 @@ export function ExpertCard({ expert }: { expert: CatalogExpert }) {
             <span key={tag}>{tag}</span>
           ))}
         </div>
-        <div className="nextslot">{expert.id ? "Lịch hẹn mô phỏng" : "Hồ sơ xem trước"}</div>
+        {reason ?? (
+          <div className="nextslot">{expert.id ? "Lịch hẹn mô phỏng" : "Hồ sơ xem trước"}</div>
+        )}
         <div className="cardfoot">
           <div>
             <strong>{money(expert.price)}</strong>

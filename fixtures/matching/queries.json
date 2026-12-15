@@ -1,0 +1,128 @@
+{
+  "tuning": [
+    ["Tôi muốn học Python để phân tích dữ liệu", {}, { "minh-anh": 3, "bao-ngoc": 2 }],
+    [
+      "Viết lại sơ yếu lý lịch để xin việc",
+      {},
+      { "ha-linh": 3, "demo-nghe-nghiep-01": 3, "phuong-thao": 2 }
+    ],
+    [
+      "Thiết kế giao diện bằng Figma",
+      { "duration": 60, "days": 7 },
+      { "duc-phuc": 3, "demo-thiet-ke-01": 3, "hoang-long": 2 }
+    ],
+    [
+      "Tôi cần làm trang web với React",
+      {},
+      { "tuan-kiet": 3, "gia-huy": 2, "demo-cong-nghe-01": 2 }
+    ],
+    [
+      "Tối ưu nội dung để xuất hiện trên Google",
+      {},
+      { "my-duyen": 3, "demo-marketing-01": 3, "demo-marketing-02": 2 }
+    ],
+    [
+      "Tư vấn chọn mức giá cho sản phẩm mới",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-01": 3, "quang-nam": 2 }
+    ],
+    [
+      "Học đọc dashboard",
+      { "category": "data-ai", "maxPrice": 400000, "duration": 30, "days": 3 },
+      { "bao-ngoc": 3, "demo-data-ai-01": 2 }
+    ],
+    [
+      "Tập trả lời câu hỏi phỏng vấn",
+      { "category": "nghe-nghiep" },
+      { "ha-linh": 3, "phuong-thao": 3, "demo-nghe-nghiep-02": 3 }
+    ],
+    [
+      "Xem lại bản thiết kế qua thử nghiệm với người dùng",
+      {},
+      { "demo-thiet-ke-08": 3, "hoang-long": 2 }
+    ],
+    ["Tôi muốn biết dự báo thời tiết ngày mai", {}, {}],
+    ["Đặt vé máy bay đi Huế", {}, {}],
+    ["Tư vấn React trong một giờ", { "duration": 60, "maxPrice": 150000 }, {}]
+  ],
+  "heldOut": [
+    ["chuyen nganh sang Data Analyst", { "category": "data-ai" }, { "minh-anh": 3, "bao-ngoc": 3 }],
+    ["Viết câu truy vấn SQL và làm dashboard", {}, { "bao-ngoc": 3, "demo-data-ai-01": 2 }],
+    [
+      "Đưa dữ liệu lên biểu đồ dễ hiểu",
+      { "category": "data-ai" },
+      { "demo-data-ai-06": 3, "bao-ngoc": 2 }
+    ],
+    ["Xây dựng hệ thống gom và xử lý dữ liệu", {}, { "demo-data-ai-03": 3, "demo-data-ai-08": 2 }],
+    [
+      "Dùng AI để tự động hóa công việc",
+      { "duration": 30, "days": 7 },
+      { "demo-data-ai-04": 3, "demo-data-ai-09": 3, "minh-anh": 2 }
+    ],
+    [
+      "viet API cho ung dung",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-06": 3, "demo-cong-nghe-02": 2, "gia-huy": 1 }
+    ],
+    ["Trang web tải quá chậm", {}, { "demo-cong-nghe-08": 3, "tuan-kiet": 2 }],
+    ["Chọn kiến trúc cho hệ thống phần mềm", {}, { "demo-cong-nghe-07": 3, "gia-huy": 3 }],
+    ["Lập kế hoạch kiểm thử phần mềm", { "category": "cong-nghe" }, { "demo-cong-nghe-03": 3 }],
+    ["Định vị thương hiệu cho đội nhỏ", {}, { "thanh-vy": 3, "demo-marketing-03": 3 }],
+    ["Lập lịch gửi thư quảng bá qua email", {}, { "demo-marketing-05": 3 }],
+    [
+      "Phân tích hiệu quả chiến dịch quảng cáo",
+      { "category": "marketing" },
+      { "demo-marketing-09": 3, "demo-marketing-08": 2 }
+    ],
+    ["SEO với ngân sách 350 nghìn", { "maxPrice": 350000, "duration": 30 }, { "my-duyen": 3 }],
+    [
+      "Tìm khách mua đầu tiên cho startup",
+      {},
+      { "quang-nam": 3, "demo-kinh-doanh-04": 3, "demo-kinh-doanh-07": 2 }
+    ],
+    [
+      "Sắp xếp quy trình vận hành khi đội lớn dần",
+      {},
+      { "khanh-toan": 3, "demo-kinh-doanh-03": 3, "demo-kinh-doanh-09": 2 }
+    ],
+    ["Xin góp ý cách bán hàng cho doanh nghiệp khác", {}, { "demo-kinh-doanh-05": 3 }],
+    [
+      "Lập kế hoạch ra mắt dịch vụ",
+      { "category": "kinh-doanh", "duration": 60, "days": 7 },
+      { "demo-kinh-doanh-10": 3, "quang-nam": 2 }
+    ],
+    [
+      "chuyen nganh va chuan bi CV",
+      { "category": "nghe-nghiep" },
+      { "phuong-thao": 3, "ha-linh": 3, "demo-nghe-nghiep-03": 3 }
+    ],
+    ["Muốn trao đổi về mức lương khi nhận việc", {}, { "demo-nghe-nghiep-05": 3 }],
+    ["Thực hành nói trước đông người", {}, { "demo-nghe-nghiep-07": 3 }],
+    [
+      "Tìm hướng nghề nghiệp sau khi tốt nghiệp",
+      {},
+      { "ha-linh": 3, "demo-nghe-nghiep-04": 3, "phuong-thao": 2 }
+    ],
+    ["Góp ý portfolio UI UX", {}, { "duc-phuc": 3, "hoang-long": 3, "demo-thiet-ke-10": 3 }],
+    [
+      "Tìm hiểu người dùng trước khi thiết kế",
+      {},
+      { "hoang-long": 3, "demo-thiet-ke-02": 3, "demo-thiet-ke-08": 2 }
+    ],
+    [
+      "Xây dựng bộ thành phần giao diện dùng chung",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-04": 3, "duc-phuc": 2 }
+    ],
+    ["Cần người tư vấn bố cục ứng dụng điện thoại", {}, { "demo-thiet-ke-09": 3, "duc-phuc": 2 }],
+    ["Tôi muốn nấu phở bò", {}, {}],
+    ["Tỉ số bóng đá hôm qua", {}, {}],
+    ["Tìm giúp tôi", {}, {}],
+    [
+      "Figma 60 phút nhưng cần trong 3 ngày tới",
+      { "category": "thiet-ke", "duration": 60, "days": 3 },
+      {}
+    ],
+    ["Python dưới 100 nghìn", { "category": "data-ai", "maxPrice": 100000, "duration": 30 }, {}]
+  ]
+}

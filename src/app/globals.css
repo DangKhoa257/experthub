@@ -2072,3 +2072,11 @@ summary:focus-visible {
 .detail-section .service-card + .service-card {
   margin-top: 10px;
 }
+.match-reason {
+  margin: 0 0 12px;
+  display: grid;
+  gap: 6px;
+}
+.match-reason p {
+  min-height: 0;
+}
