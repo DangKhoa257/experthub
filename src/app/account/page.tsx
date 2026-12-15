@@ -3,6 +3,14 @@ import { logout } from "@/app/auth/actions";
 import { requireAccount, roleNames } from "@/lib/supabase/account";
 import { updateProfile } from "./actions";
 
+const messages = {
+  saved: "Đã lưu hồ sơ.",
+  password: "Đã cập nhật mật khẩu.",
+  invalid: "Tên hiển thị cần từ 1 đến 80 ký tự.",
+  failed: "Chưa thực hiện được yêu cầu. Vui lòng thử lại.",
+  forbidden: "Tài khoản của bạn không có quyền truy cập khu vực này.",
+} as const;
+
 export default async function Account({
   searchParams,
 }: {
@@ -17,15 +25,7 @@ export default async function Account({
   if (error || !profile) throw new Error("Unable to load account profile.");
   const { status } = await searchParams;
   const message =
-    status === "saved"
-      ? "Đã lưu hồ sơ."
-      : status === "password"
-        ? "Đã cập nhật mật khẩu."
-        : status === "invalid"
-          ? "Tên hiển thị cần từ 1 đến 80 ký tự."
-          : status === "failed"
-            ? "Chưa thực hiện được yêu cầu. Vui lòng thử lại."
-            : null;
+    status && Object.hasOwn(messages, status) ? messages[status as keyof typeof messages] : null;
 
   return (
     <main className="wrap section account-page">

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { requireAccount, roleNames } from "@/lib/supabase/account";
 
 export default async function RoleArea({ params }: { params: Promise<{ area: string }> }) {
   const { area } = await params;
   if (area !== "expert" && area !== "admin") notFound();
   const { role } = await requireAccount();
-  if (area !== role) notFound();
+  if (area !== role) redirect("/account?status=forbidden");
 
   return (
     <main className="wrap section account-page">

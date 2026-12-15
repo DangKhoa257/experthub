@@ -131,7 +131,10 @@ test("email signup, verification, session cookies, profile, logout, recovery and
   await expect(page.getByRole("link", { name: "Tài khoản", exact: true })).toBeVisible();
   for (const area of ["admin", "expert"]) {
     await page.goto(`${origin}/account/${area}`);
-    await expect(page.getByRole("heading", { name: "404", exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/account\?status=forbidden$/);
+    await expect(page.getByRole("status")).toHaveText(
+      "Tài khoản của bạn không có quyền truy cập khu vực này.",
+    );
   }
   await page.goto(`${origin}/account`);
   await page.getByRole("button", { name: "Đăng xuất" }).click();
