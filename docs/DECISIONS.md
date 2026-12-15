@@ -1,0 +1,11 @@
+# Decision log
+- D001: Non-commercial demo; no real payments or advisors, no marketplace launch. User chose portfolio.
+- D002: Supabase + Vercel, Next.js/TypeScript monolith, no paid infra. User chose hosting/database; implementation choice proposed by lead.
+- D003: Vietnamese-first, six non-regulated categories; English P1. Lead default to reduce scope.
+- D004: ExpertHub working name only; no trademark clearance; easy rename.
+- D005: Seed 60–100 fictional profiles initially, rather than 300; prioritize quality and determinism.
+- D006: Separate semantic evaluation phase; explicit lexical fallback if hosting incompatible; no invented AI results.
+- D007: Defer realtime chat, analytics, video calls, external integrations until core verified.
+- D008: No public shared admin account. Owner approval required before deployment, spending, destructive actions or publication.
+- D009: The supplied landing page is archived in `references/index.html`. The first implementation keeps its warm paper and forest green visual language, with original initials in place of illustrated portraits.
+- D010: Initial preview uses 12 deterministic fictional experts and lexical keyword search. Booking and Supabase remain deferred; every booking entry point shows an explicit demo notice.
