@@ -42,7 +42,7 @@ npx playwright install chromium
 npm run test:auth
 ```
 
-Keep the app running on localhost:3000 when running the browser test. Export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell because Playwright is a separate process. The test generates its own local accounts and exercises the actual app with local mail. CI applies migrations and executes both suites on a fresh runner. To regenerate database types on a running local stack, run `supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts` and format the generated file with Prettier.
+Keep the app running on localhost:3000 when running the browser test. Export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell because Playwright is a separate process. The test generates its own local accounts and exercises the actual app with local mail. CI applies migrations and executes both suites on a fresh runner. To regenerate database types on a running local stack, run `supabase gen types typescript --schema public > src/lib/supabase/database.types.ts` and format the generated file with Prettier.
 
 ## Project structure
 

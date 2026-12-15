@@ -56,8 +56,14 @@ test("email signup, verification, session cookies, profile, logout, recovery and
   await page.getByRole("link", { name: "Tạo tài khoản" }).click();
   await page.getByLabel("Email").fill(address);
   await page.getByLabel("Mật khẩu").fill(password);
+  const registration = page.waitForResponse(
+    (response) =>
+      response.request().method() === "POST" &&
+      new URL(response.url()).pathname === "/auth/register",
+  );
   await page.getByRole("button", { name: "Tạo tài khoản" }).click();
-  await expect(page).toHaveURL(/status=email$/);
+  expect((await registration).status()).toBeLessThan(400);
+  await expect(page).toHaveURL(/status=email$/, { timeout: 15000 });
 
   const api = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const unverified = await api.auth.signInWithPassword({ email: address, password });
