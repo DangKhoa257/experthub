@@ -6,7 +6,7 @@ export default function ProfileLoading() {
       <noscript>
         <style>{`
           main[data-profile-loading] { display: none; }
-          div[hidden]:has(> main.detail, > main.notice-page) { display: contents; }
+          body > div[hidden]:has(> main.detail, > main.notice-page) { display: contents !important; }
         `}</style>
       </noscript>
       <ProfileSkeleton />
