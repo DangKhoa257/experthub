@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.0 – Review Preview
+
+- Added original category covers, more consistent surfaces across public and account pages, and a direct path from the landing page to Demo Mode.
+- Expanded the bilingual, browser-only walkthrough with customer and expert dashboards, discovery, favorites, simulated checkout, messaging, alerts, availability, completion and reviews.
+- Compared six matching policies and retained the verified v1.5 ranking and explicit keyword fallback after independent confirmation.
+- Added the bilingual case study, system maps, recorded walkthrough, responsive screenshots and release evidence. [Review status](docs/PROJECT_STATUS.md#status--v20-flagship)
+
 ## v1.5.0 – 2026-12-16
 
 - Stabilized expert profiles on mobile by rendering the completed profile and footer together. Profile links still announce pending navigation.

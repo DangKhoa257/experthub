@@ -2,12 +2,27 @@
 
 ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. It uses Next.js App Router, TypeScript and Supabase with a responsive interface, an original SVG identity and Vietnamese Inter typography.
 
+[Live v1.5 in Vietnamese](https://experthub-three.vercel.app) · [Live v1.5 in English](https://experthub-three.vercel.app/en) · [Protected v2.0 review](https://experthub-gp0q3aat0-khoa-nox.vercel.app/en) · [Flagship case study](docs/CASE_STUDY.md) · [Architecture and ERD](docs/V2_SYSTEM_MAPS.md)
+
+![ExpertHub v2.0 English landing and search](docs/screenshots/flagship-landing-en.png)
+
+The v2.0 Preview requires Vercel access. Demo Mode inside the preview requires no ExpertHub account. The walkthrough follows a customer who discovers and saves a fictional expert, books a consultation, and sends a message. It then switches to the expert view for completion and back to the customer for a review. This in-browser session can run offline after loading and clears when the page reloads. [Recorded walkthrough](docs/screenshots/flagship-walkthrough.webm) · [Desktop demo](docs/screenshots/flagship-demo-en.png) · [Vietnamese mobile demo](docs/screenshots/flagship-demo-vi-mobile.png)
+
 | Experience | What is implemented |
 | --- | --- |
-| Visitor | Six categories, 72 fictional profiles on Supabase, URL-backed catalog filters, public availability and up to five recommendations supported by profile and service facts. The disconnected preview includes 12 profiles. |
+| Visitor | Six categories, 72 fictional profiles on Supabase, URL-backed catalog filters, public availability and up to five recommendations supported by profile and service facts. The protected v2.0 Preview uses a separate 72-profile fixture catalog. The default offline catalog has 12 profiles. |
 | Customer | Email verification, password recovery, account settings, Vietnam-time booking, simulated checkout, receipts, cancellation, and one review per completed appointment. |
 | Expert | Assigned appointments, eligible completion, profile and expertise editing, services, time slots, and simulated earnings. |
 | Administrator | Protected aggregate charts and moderation of expert and review publication. Privileged accounts are provisioned privately by a database operator. |
+
+| Layer | Stack |
+| --- | --- |
+| Application | Next.js App Router, React, TypeScript, Tailwind CSS and self-hosted Inter |
+| Data and access | Supabase Auth, PostgreSQL, row-level security, atomic booking RPCs and private Realtime |
+| Matching | Multilingual E5 Small INT8, ONNX Runtime CPU, public-content fingerprints and explicit keyword fallback |
+| Verification | Vitest, pgTAP, Playwright, axe, Lighthouse, GitHub Actions and a disposable Supabase stack |
+
+The flagship benchmark compares policies on an independent bilingual cohort and a separate Vietnamese confirmation set. The candidate did not pass confirmation, so the verified v1.5 policy remains active. See [results and raw judgments](docs/AI_MATCHING.md#v20-ranking-experiments), [engineering boundaries](docs/V2_ENGINEERING_REVIEW.md), and [AI-assisted development](docs/CASE_STUDY.md#ai-assisted-development).
 
 Production runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use multilingual E5 on demand with current Supabase services and available slots. Keyword recommendations remain visible when semantic matching is unavailable. See the [production measurements and benchmark](docs/AI_MATCHING.md#v150-production-verification).
 

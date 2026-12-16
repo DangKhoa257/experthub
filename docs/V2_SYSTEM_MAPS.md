@@ -36,7 +36,8 @@ erDiagram
   SERVICES ||--o{ BOOKINGS : snapshots
   SLOTS ||--o{ BOOKINGS : allocates
   BOOKINGS ||--o| REVIEWS : permits
-  BOOKINGS ||--o{ BOOKING_MESSAGES : contains
+  BOOKINGS ||--o| BOOKING_THREADS : opens
+  BOOKING_THREADS ||--o{ BOOKING_MESSAGES : contains
   BOOKINGS ||--o{ ENGAGEMENT_NOTIFICATIONS : generates
   AUTH_USERS ||--o{ ENGAGEMENT_NOTIFICATIONS : receives
   AUTH_USERS ||--o{ FAVORITE_EXPERTS : saves

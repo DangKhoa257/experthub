@@ -10,7 +10,7 @@ ExpertHub is a Vietnamese-first portfolio application that lets someone find a f
 
 ### Walkthrough
 
-Start in [Vietnamese](https://experthub-three.vercel.app/) or [English](https://experthub-three.vercel.app/en) on the current production release. For the flagship flow, use the isolated review build linked in [project status](PROJECT_STATUS.md#status--v20-flagship). The [recorded walkthrough](screenshots/flagship-walkthrough.webm) opens the v2.0 English landing page, finds and saves a design specialist, confirms a simulated checkout, sends a message, switches to the expert view, marks the consultation complete, and submits a review from the customer view. The recorded mutations run offline.
+Start in [Vietnamese](https://experthub-three.vercel.app/) or [English](https://experthub-three.vercel.app/en) on the current production release. For the flagship flow, use the isolated review build linked in [project status](PROJECT_STATUS.md#status--v20-flagship). The [recorded walkthrough](screenshots/flagship-walkthrough.webm) opens the v2.0 English landing page, finds and saves a design specialist, confirms a simulated checkout, sends a message, switches to the expert view, marks the consultation complete, and submits a review from the customer view. The recorded mutations run offline. To reproduce the captures, serve the v2.0 production build on port 45523 and run `npx playwright install chromium` followed by `node scripts/record-portfolio.mjs http://localhost:45523 docs/screenshots` from the repository root.
 
 ### Engineering decisions
 

@@ -1,4 +1,5 @@
 # Decision log
+- D036: Retain the verified v1.5 matching policy for the flagship Preview. Gated fusion selected on tuning queries regressed on English ranking and independent Vietnamese confirmation. Treat the synonym-only holdout result as a lead for future independent evaluation. Keep the review deployment isolated with fictional fixtures and Vercel authentication.
 - D035: Render an expert profile at its final height with the shared footer. Keep link-level pending feedback and non-layout-affecting progress for navigation. A profile-sized loading swap displaced the visible footer on slow reads.
 - D034: Keep Vietnamese URLs stable and use an English URL prefix with the existing application handlers. Translate fictional seed content without cloning live records or changing reviewer-authored text. Index public pages only on production and keep hosted release approval separate.
 - D001: Non-commercial demo; no real payments or advisors, no marketplace launch. User chose portfolio.

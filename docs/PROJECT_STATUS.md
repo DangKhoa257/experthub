@@ -8,6 +8,21 @@ Phase C compared six policies on 12 tuning, 34 independent bilingual and 16 conf
 
 Phase D adds an isolated English discovery-to-review browser test and records the architecture, data access, access control, realtime and abuse-control review. Database and authentication paths are unchanged. [Engineering review](V2_ENGINEERING_REVIEW.md)
 
+Phase E documents the product for English- and Vietnamese-speaking recruiters, including the system map, relational diagram, evidence-backed resume bullets and AI-assisted development. The 9.12-second recording captures the discovery, checkout, messaging, completion and review loop with browser networking disabled during the demo interactions. Chromium decoded the recording at 1280 × 800. [Portfolio case study](CASE_STUDY.md) · [System maps](V2_SYSTEM_MAPS.md) · [English landing](screenshots/flagship-landing-en.png) · [English workspace](screenshots/flagship-demo-en.png) · [Vietnamese mobile workspace](screenshots/flagship-demo-vi-mobile.png) · [Video](screenshots/flagship-walkthrough.webm)
+
+Phase F verified the protected Vercel Hobby Preview at `1b3c7ac628875faaf3e6391cc109366d3ecda54d`. The deployment was Ready. A signed-in browser checked both demo roles and received a semantic recommendation against fictional catalog and availability fixtures. The Preview requires Vercel access, disables indexing, and has no production Supabase connection. Production remains on v1.5.0 with reviewer-only Supabase Free. [Review Preview](https://experthub-gp0q3aat0-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/EVoMPkdBAQ7wdKBGC6pyzf7D8aHd)
+
+Product CI at `1b3c7ac` passed lint, formatting, type checking, production build, dependency audits, 15 unit tests, 128 pgTAP checks and 17 Chromium tests against disposable Supabase. The latter cover reviewer workflows and the offline Demo Mode. Matching CI at `16e5ede` verified 72 English fingerprints and vectors, reproduced the v2.0 results and checked zero observed hard-constraint violations. Matching code, index and workflow inputs are unchanged at `1b3c7ac`. [Product CI](https://github.com/DangKhoa257/experthub/actions/runs/49766989885) · [Matching CI](https://github.com/DangKhoa257/experthub/actions/runs/49766616524) · [Raw matching CI report](https://github.com/DangKhoa257/experthub/actions/runs/49766616524/artifacts/16983631601) · [Dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49766989885/artifacts/16984870528)
+
+| Mobile Lighthouse in CI | Performance VI / EN | Accessibility VI / EN | LCP VI / EN (ms) | CLS VI / EN |
+| --- | ---: | ---: | ---: | ---: |
+| Landing | 98 / 100 | 100 / 100 | 731 / 680 | 0 / 0 |
+| Catalog | 100 / 100 | 100 / 100 | 947 / 958 | 0 / 0 |
+| Expert profile | 100 / 100 | 100 / 100 | 721 / 703 | 0 / 0 |
+| Demo | 100 / 100 | 100 / 100 | 760 / 758 | 0 / 0 |
+
+Responsive checks covered those routes in both languages at 360, 768, 1024 and 1440 CSS pixels. Four targeted axe scans reported zero violations. The Lighthouse results are lab measurements against CI production output. Production traffic performance, sustained inference capacity and real-user relevance remain unmeasured for v2.0. [Lighthouse reports](https://github.com/DangKhoa257/experthub/actions/runs/49766989885/artifacts/16984186725) · [Responsive evidence](https://github.com/DangKhoa257/experthub/actions/runs/49766989885/artifacts/16984640214)
+
 ---
 
 # Status — v1.5.0 production
