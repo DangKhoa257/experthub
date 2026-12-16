@@ -52,6 +52,9 @@ export default async function Account({
           {role === "expert" && <Link href="/account/expert">Bảng điều khiển chuyên gia</Link>}
           {role === "admin" && <Link href="/account/admin">Bảng điều khiển quản trị</Link>}
           <a href="#settings">Cài đặt tài khoản</a>
+          <Link href="/account/inbox">Hộp thư</Link>
+          <Link href="/account/notifications">Thông báo</Link>
+          <Link href="/account/favorites">Chuyên gia đã lưu</Link>
         </nav>
       </div>
       {message && (

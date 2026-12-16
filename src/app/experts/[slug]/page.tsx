@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, money } from "@/lib/experts";
 import { ExpertPortrait } from "@/components/expert-portrait";
+import { FavoriteButton } from "@/components/favorite-button";
 import { vietnamDay, vietnamDayLabel } from "@/lib/booking";
 import { loadAvailability, loadExpert, loadReviews } from "@/lib/supabase/catalog";
 export default async function ExpertDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,7 +30,10 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
             </div>
             <div>
               <div className="eyebrow">HỒ SƠ HƯ CẤU · {category?.name}</div>
-              <h1>{expert.name}</h1>
+              <div className="expert-title">
+                <h1>{expert.name}</h1>
+                {expert.id && <FavoriteButton id={expert.id} name={expert.name} />}
+              </div>
               <p className="intro">{expert.role}</p>
             </div>
           </div>

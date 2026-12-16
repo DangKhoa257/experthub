@@ -1,3 +1,9 @@
+# Status — v1.3 review branch
+
+The engagement branch adds booking messaging, a notification center, saved experts and an expanded browser-only demo. Preview hosting uses `EXPERTHUB_ISOLATED_PREVIEW=true`; authenticated browser and database verification use the disposable CI stack. Production remains v1.2.0 with reviewer-only access. Applying the new migration to the hosted database and promoting v1.3 require owner approval.
+
+---
+
 # Status — v1.2.0 production
 
 The owner approved `ccf87fddff589283f1ecee183410436e766211ed`. The release fast-forwarded `main` to that revision, built it with the existing Production environment, verified the staged build, and promoted it on December 16, 2026. The release preserves reviewer-only accounts, Supabase Free, and Vercel Hobby. No database migration, seed, or billing change was performed. [Production](https://experthub-three.vercel.app) · [v1.2.0 deployment](https://vercel.com/khoa-nox/experthub/8QvB5p1EA1sWsdyXTS7Rcg8XZgNv)

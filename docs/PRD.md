@@ -11,7 +11,7 @@ Working name ExpertHub (not trademark-cleared; use configurable brand constants)
 - Responsive UI, accessible keyboard interaction, demo disclaimer, onboarding for reviewers, tests and documentation, public non-commercial deployment after approval.
 
 ## P1 only after P0 passes
-Realtime booking-related chat, notifications, analytics (demo labeled), full English locale, richer admin, more seed data. No live payment, real medical/legal/investment advice, subscriptions, wallet, video hosting, user uploads or external calendar integration in MVP.
+Full English locale, richer admin, and more seed data. No live payment, real medical/legal/investment advice, subscriptions, wallet, video hosting, user uploads or external calendar integration in MVP.
 
 ## Acceptance
 A fresh user can discover, match, book, cancel and review a completed test booking; expert can manage own services/slots; unauthorized accesses are rejected; two simultaneous requests for same slot cannot both succeed. Demo checkout never asks card details. Every primary control works; fallback/error states honest. Test desktop/mobile, role boundaries and documented matching benchmark. Release only after actual build and tests recorded; unresolved blockers explicitly listed.
@@ -23,3 +23,11 @@ A fresh user can discover, match, book, cancel and review a completed test booki
 - Booking moves from service selection to actual availability and simulated checkout. The receipt shows status, confirms cancellation and offers a review when the existing authorization rules allow it. Transaction limits and RLS apply.
 - Recruiters can try both roles in a browser-only session. It uses fixed fictional data, collects no personal information and supports one active simulated booking at a time. No demo actions reach the database. Reloading clears the session.
 - Use a separate isolated Vercel Preview for owner review and disposable Supabase in CI for authenticated scenarios. Keep production on v1.1.0 until approval.
+
+## v1.3 preview acceptance
+
+- A booking customer and the assigned expert can exchange text, see delivery and read states, search conversations by participant label or service, and recover missed messages after reconnecting. An unassigned fictional expert cannot receive messages. No administrator inbox is available.
+- Booking creation, cancellation, completion, reviews and messages create recipient-owned, deduplicated notifications. A reader can mark a single notification or the whole list as read.
+- Signed-in users can add or remove their own saved experts and find published profiles in their saved list.
+- The public portfolio simulator demonstrates messaging, notifications and favorites entirely in the browser. Reload clears the simulation.
+- Exercise private channel authorization, independent browser sessions, retry idempotency, offline catch-up, mobile layouts and ownership in a disposable stack. Keep reviewer-only production on v1.2.0 before approval.

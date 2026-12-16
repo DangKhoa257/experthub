@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3 — Preview
+
+- Added booking conversations with private Realtime updates, search, message history, read receipts and retry.
+- Added a notification bell and center for booking, cancellation, completion, review and message events.
+- Added saved experts with animated hearts and a private favorites page.
+- Extended the offline-capable portfolio simulator with fictional chat, notifications and favorites.
+
 ## v1.2.0 – 2026-12-16
 
 - Improved Vietnamese account forms with password visibility, validation feedback, and pending states. Hosted email signup and recovery remain gated.

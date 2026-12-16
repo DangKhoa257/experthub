@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/supabase/server";
 import { Brand } from "./brand";
+import { NotificationBell } from "./notification-center";
+import { EngagementIcon } from "./engagement-icons";
 
 export async function SiteHeader() {
   const user = await currentUser();
@@ -22,6 +24,14 @@ export async function SiteHeader() {
             Bắt đầu ↗
           </Link>
         </div>
+        {user && (
+          <div className="engagement-header">
+            <Link href="/account/inbox" className="engagement-icon" aria-label="Hộp thư">
+              <EngagementIcon name="chat" />
+            </Link>
+            <NotificationBell />
+          </div>
+        )}
         <details className="mobile-menu">
           <summary aria-label="Mở menu">☰</summary>
           <nav aria-label="Điều hướng di động">
@@ -30,6 +40,7 @@ export async function SiteHeader() {
             <Link href="/#how">Cách hoạt động</Link>
             <Link href="/bookings">Lịch hẹn</Link>
             <Link href={accountHref}>{accountLabel}</Link>
+            {user && <Link href="/account/favorites">Chuyên gia đã lưu</Link>}
           </nav>
         </details>
       </div>

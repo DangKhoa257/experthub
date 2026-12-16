@@ -30,3 +30,4 @@
 - D029: Use a browser-local fictional simulator for public portfolio onboarding. Keep managed reviewer accounts and Supabase authorization in the existing workflows. Deploy v1.2 in the isolated Vercel Preview environment.
 - D030: Keep hosted self-service closed by default. Prepare Turnstile for hosted email forms. Require controlled verification and owner approval before activating any provider or implementing Google OAuth.
 - D031: Release the v1.2 simulator on the public production origin with client-only fictional sessions. Keep the existing Supabase environment for managed reviewer workflows. Stage the exact approved revision with the production configuration before domain promotion and retain the v1.1.0 deployment for rollback.
+- D032: Send empty invalidation signals on private per-user Realtime channels. Fetch durable data under RLS. Preserve the expert identity captured when a thread starts and apply new-owner restrictions on reassignment.

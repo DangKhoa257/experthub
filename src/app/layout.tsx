@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { EngagementProvider } from "@/components/engagement-context";
+import { currentUser } from "@/lib/supabase/server";
 import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -16,16 +18,28 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const user = await currentUser();
+  const content = (
+    <>
+      <SiteHeader />
+      <span id="main-content" tabIndex={-1} />
+      {children}
+    </>
+  );
   return (
     <html lang="vi" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main-content">
           Chuyển đến nội dung chính
         </a>
-        <SiteHeader />
-        <span id="main-content" tabIndex={-1} />
-        {children}
+        {user ? (
+          <EngagementProvider key={user.id} user={user.id}>
+            {content}
+          </EngagementProvider>
+        ) : (
+          content
+        )}
         <SiteFooter />
       </body>
     </html>

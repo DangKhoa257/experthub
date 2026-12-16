@@ -3,6 +3,66 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      booking_messages: {
+        Row: {
+          body: string;
+          booking_id: string;
+          created_at: string;
+          id: string;
+          read_at: string | null;
+          sender_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          booking_id: string;
+          created_at?: string;
+          id: string;
+          read_at?: string | null;
+          sender_id: string;
+        };
+        Update: {
+          body?: string;
+          booking_id?: string;
+          created_at?: string;
+          id?: string;
+          read_at?: string | null;
+          sender_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "booking_messages_booking_id_fkey";
+            columns: ["booking_id"];
+            isOneToOne: false;
+            referencedRelation: "booking_threads";
+            referencedColumns: ["booking_id"];
+          },
+        ];
+      };
+      booking_threads: {
+        Row: {
+          booking_id: string;
+          expert_user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          booking_id: string;
+          expert_user_id: string;
+        };
+        Update: {
+          booking_id?: string;
+          expert_user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "booking_threads_booking_id_fkey";
+            columns: ["booking_id"];
+            isOneToOne: true;
+            referencedRelation: "bookings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       bookings: {
         Row: {
           created_at: string;
@@ -119,6 +179,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      engagement_notifications: {
+        Row: {
+          booking_id: string;
+          created_at: string;
+          event_id: string;
+          event_kind: string;
+          id: string;
+          read_at: string | null;
+          recipient_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          booking_id: string;
+          created_at?: string;
+          event_id: string;
+          event_kind: string;
+          id?: string;
+          read_at?: string | null;
+          recipient_id: string;
+        };
+        Update: {
+          booking_id?: string;
+          created_at?: string;
+          event_id?: string;
+          event_kind?: string;
+          id?: string;
+          read_at?: string | null;
+          recipient_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "engagement_notifications_booking_id_fkey";
+            columns: ["booking_id"];
+            isOneToOne: false;
+            referencedRelation: "bookings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       experts: {
         Row: {
           bio: string;
@@ -166,6 +265,40 @@ export type Database = {
             columns: ["category_id"];
             isOneToOne: false;
             referencedRelation: "categories";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      favorite_experts: {
+        Row: {
+          created_at: string;
+          expert_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expert_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          expert_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "favorite_experts_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "catalog_experts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "favorite_experts_expert_id_fkey";
+            columns: ["expert_id"];
+            isOneToOne: false;
+            referencedRelation: "experts";
             referencedColumns: ["id"];
           },
         ];
@@ -428,7 +561,22 @@ export type Database = {
       booking_actions: { Args: { p_booking: string }; Returns: string[] };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       complete_booking: { Args: { p_booking: string }; Returns: undefined };
+      engagement_inbox: {
+        Args: { p_booking?: string; p_offset?: number; p_search?: string };
+        Returns: {
+          booking_id: string;
+          can_message: boolean;
+          last_at: string;
+          preview: string;
+          service_title: string;
+          starts_at: string;
+          title: string;
+          unread: number;
+        }[];
+      };
       my_expert_id: { Args: Record<PropertyKey, never>; Returns: string };
+      read_booking_messages: { Args: { p_booking: string; p_through: string }; Returns: undefined };
+      read_engagement_notifications: { Args: { p_id?: string }; Returns: undefined };
       reserve_booking: {
         Args: { p_key: string; p_service: string; p_slot: string };
         Returns: string;
@@ -437,6 +585,11 @@ export type Database = {
         Args: { p_body: string; p_booking: string; p_rating: number };
         Returns: undefined;
       };
+      send_booking_message: {
+        Args: { p_body: string; p_booking: string; p_id: string };
+        Returns: string;
+      };
+      set_favorite_expert: { Args: { p_expert: string; p_saved: boolean }; Returns: boolean };
       score_expert_embeddings: {
         Args: { p_experts: string[]; p_model: string; p_query: string };
         Returns: {

@@ -2,6 +2,19 @@
 
 Migrations implement accounts, catalog, availability, bookings, reviews, versioned embeddings and dashboard operations.
 
+## v1.3 engagement
+
+| Record | Access and invariants |
+| --- | --- |
+| `booking_threads` | One row per booking on first message. Stores the expert account assigned at that point. No direct client grants. |
+| `booking_messages` | Booking participants read under RLS. An expert must still own the profile and match the account captured in the thread. A replacement expert cannot read that thread. Writes and acknowledgements use RPCs. |
+| `engagement_notifications` | Recipient-only RLS. Booking and review triggers and the message RPC generate events. Uniqueness on recipient, event kind, and event ID makes retries safe. |
+| `favorite_experts` | Owner-only RLS, unique user/expert pair. The mutation RPC permits saving published fictional profiles and caps each account at 100 favorites. |
+
+The send RPC derives the sender from the authenticated session. It serializes retries, enforces a 1,000-character schema limit and allows at most 12 messages per rolling minute and 120 per rolling day per sender. No anonymous access or client-side write grants, and no message attachment storage. History indexes cover booking/time, sender/time and unread messages. Notification indexes cover recipient/time and unread state. The `realtime.messages` policy grants private Broadcast reception only on the caller's own topic. Payloads contain no data or booking identifiers.
+
+The migration starts collecting events when installed. Existing bookings appear in the inbox, with messages enabled when an eligible assigned expert exists. Historical notifications are not backfilled.
+
 ```mermaid
 erDiagram
     AUTH_USERS ||--|| PROFILES : owns

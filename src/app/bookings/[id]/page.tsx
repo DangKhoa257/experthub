@@ -148,6 +148,7 @@ export default async function Receipt({
           </form>
         )}
         <div className="account-links">
+          <Link href={`/account/inbox/${booking.id}`}>Tin nhắn lịch hẹn</Link>
           <Link href={`/experts/${booking.expert_slug}`}>Xem hồ sơ chuyên gia</Link>
           {booking.status === "cancelled" && (
             <Link href={`/book/${booking.expert_slug}?service=${booking.service_id}`}>

@@ -8,7 +8,8 @@ export default function DemoPage() {
       <h1>Trải nghiệm đặt lịch mẫu</h1>
       <p className="intro">
         Thử cả góc nhìn khách hàng và chuyên gia bằng dữ liệu hư cấu. Lịch, khoản thanh toán và đánh
-        giá chỉ tồn tại trong trang này và sẽ mất khi tải lại.
+        giá chỉ tồn tại trong trang này và sẽ mất khi tải lại. Bạn cũng có thể thử nhắn tin, nhận
+        thông báo và lưu chuyên gia ngay trong phiên hư cấu.
       </p>
       <noscript>
         <style>{".portfolio-simulator{display:none}"}</style>

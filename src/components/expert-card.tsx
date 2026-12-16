@@ -2,6 +2,7 @@ import { money } from "@/lib/experts";
 import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertPortrait } from "./expert-portrait";
 import { ProfileLink } from "./profile-link";
+import { FavoriteButton } from "./favorite-button";
 export function ExpertCard({
   expert,
   reason,
@@ -14,6 +15,7 @@ export function ExpertCard({
       <div className="expertimg">
         <ExpertPortrait expert={expert} />
         <span className="demo">HỒ SƠ DEMO</span>
+        {expert.id && <FavoriteButton id={expert.id} name={expert.name} />}
       </div>
       <div className="expertbody">
         <h3>{expert.name}</h3>
