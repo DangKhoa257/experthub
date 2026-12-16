@@ -32,19 +32,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
       - run: npm install --prefix .matching-local --no-audit --no-fund @huggingface/transformers@4.3.2
       - run: npm run matching:model
       - run: npm run matching:benchmark
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: matching-benchmark
           path: .matching-local/release-results.json
           include-hidden-files: true
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: "3.6.0"
       - run: npm ci
@@ -57,12 +59,12 @@ jobs:
         run: |
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate-matching-v20.mjs
           node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const x=JSON.parse(fs.readFileSync(".matching-local/v20-results.json")); for (const summaries of Object.values(x.summaries)) for (const row of Object.values(summaries)) assert.equal(row.violations,0); console.log("Zero observed constraint violations");'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: matching-v20
           path: .matching-local/v20-results.json
           include-hidden-files: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: matching-v14
           path: .matching-local/v14-results.json
@@ -73,9 +75,11 @@ jobs:
           supabase start > "$RUNNER_TEMP/matching-supabase.log"
           npm run matching:embeddings
           supabase db query --file .matching-local/embeddings.sql > "$RUNNER_TEMP/matching-import.log"
-          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
-          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
-          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          status=$(supabase status -o json)
+          NEXT_PUBLIC_SUPABASE_URL=$(jq -er '.API_URL' <<< "$status")
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' <<< "$status")
+          unset status
+          export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
           export EXPERTHUB_MATCHING_PORT=5318
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/matching-local.mjs > "$RUNNER_TEMP/matching-model.log" 2>&1 &
           worker_pid=$!
@@ -101,7 +105,7 @@ jobs:
           npm run start -- --hostname localhost --port 3015 > "$RUNNER_TEMP/e5-localized-http.log" 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3015/ -o /dev/null
           node scripts/probe-matching-v15.mjs http://localhost:3015 .matching-local/v15-http-ci.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: matching-v14-http
           path: |

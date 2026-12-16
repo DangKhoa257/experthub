@@ -1,9 +1,21 @@
 import { expect, it } from "vitest";
-import { matchingInput } from "../src/lib/matching-request";
+import { acceptsMatchingRequest, matchingInput } from "../src/lib/matching-request";
 import { matchingRateLimit } from "../src/lib/matching-rate";
 import { rankHosted } from "../src/lib/hosted-ranking";
 import { scoreMatches } from "../src/lib/matching";
 import { experts } from "../src/lib/experts";
+
+it("accepts JSON with parameters and checks the declared byte budget before reading", () => {
+  const headers = new Headers({ "content-type": "Application/JSON; charset=utf-8" });
+  expect(acceptsMatchingRequest(headers)).toBe(true);
+  headers.set("content-length", "2048");
+  expect(acceptsMatchingRequest(headers)).toBe(true);
+  headers.set("content-length", "2049");
+  expect(acceptsMatchingRequest(headers)).toBe(false);
+  headers.delete("content-length");
+  headers.set("content-type", "application/json-seq");
+  expect(acceptsMatchingRequest(headers)).toBe(false);
+});
 
 it("normalizes Vietnamese text and bounds matching fields", () => {
   expect(

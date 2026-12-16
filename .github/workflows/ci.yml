@@ -14,8 +14,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -31,12 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
           cache: npm
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           version: "3.6.0"
       - run: npm ci
@@ -56,7 +60,7 @@ jobs:
           supabase gen types typescript --schema public > src/lib/supabase/database.types.ts
           npm exec prettier -- --write src/lib/supabase/database.types.ts
           npm run typecheck
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: database-types
           path: src/lib/supabase/database.types.ts
@@ -64,17 +68,16 @@ jobs:
       - name: Test P0 workflows on the local stack
         shell: bash
         run: |
-          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
-          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
-          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          status=$(supabase status -o json)
+          NEXT_PUBLIC_SUPABASE_URL=$(jq -er '.API_URL' <<< "$status")
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' <<< "$status")
+          unset status
+          export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
           export EXPERTHUB_SITE_URL=http://localhost:3000
           npm run build
           npm run start -- --hostname localhost > "$RUNNER_TEMP/experthub-server.log" 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3000/ -o /dev/null
-          if ! npm run test:integration; then
-            sed -E 's/token_hash=[^ &]+/token_hash=[redacted]/g' "$RUNNER_TEMP/experthub-server.log" | tail -50
-            exit 1
-          fi
+          npm run test:integration
           EXPERTHUB_REVIEWER_ONLY=true EXPERTHUB_SITE_URL=http://localhost:3001 npm run start -- --hostname localhost --port 3001 > "$RUNNER_TEMP/experthub-reviewer.log" 2>&1 &
           for route in register recover; do
             curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent "http://localhost:3001/auth/$route" -o "$RUNNER_TEMP/reviewer-$route.html"
@@ -95,17 +98,17 @@ jobs:
               --output=json --output-path="test-results/performance/$name.json" --quiet
           done
           node scripts/report-performance.mjs test-results/performance
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: dashboard-screenshots
           path: test-results/**/dashboard-*.png
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: release-screenshots
           path: test-results/**/release-*.png
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: release-performance

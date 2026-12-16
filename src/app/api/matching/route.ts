@@ -3,7 +3,7 @@ import { eligibleMatches, scoreLocalizedMatches } from "@/lib/matching";
 import { getLanguage } from "@/lib/i18n";
 import { rankHosted } from "@/lib/hosted-ranking";
 import { hostedSimilarities, hostedVectors } from "@/lib/hosted-embedding";
-import { matchingInput } from "@/lib/matching-request";
+import { acceptsMatchingRequest, matchingInput } from "@/lib/matching-request";
 import { matchingRateLimit } from "@/lib/matching-rate";
 import { hostedMatchingEnabled, matchingCatalog } from "@/lib/supabase/matching-catalog";
 
@@ -20,8 +20,7 @@ const timing = (name: string, value: number) => `${name};dur=${value.toFixed(1)}
 const reply = (status: number) => Response.json({ source: "keyword" }, { status, headers });
 
 async function boundedJson(request: Request) {
-  if (!request.body || !request.headers.get("content-type")?.startsWith("application/json"))
-    return null;
+  if (!request.body || !acceptsMatchingRequest(request.headers)) return null;
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
   let json = "";
