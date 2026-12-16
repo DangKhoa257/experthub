@@ -74,6 +74,14 @@ test("expert workspace, customer history and admin moderation honor real role bo
     ), slot as (
       insert into public.slots (expert_id,starts_at,ends_at)
         select id,now()-interval '2 hours',now()-interval '90 minutes' from expert_profile returning *
+    ), former_slot as (
+      insert into public.slots (expert_id,starts_at,ends_at)
+        select id,now()-interval '4 hours',now()-interval '210 minutes' from public.experts where slug='gia-huy' returning *
+    ), former_booking as (
+      insert into public.bookings (customer_id,expert_id,service_id,slot_id,starts_at,ends_at,price_vnd,service_title,expert_name,expert_slug,idempotency_key,status)
+        select '${expert.id}',s.expert_id,s.id,t.id,t.starts_at,t.ends_at,330000,
+          'Lịch từng đặt với vai trò khách','Gia Huy','gia-huy',gen_random_uuid(),'completed'
+        from former_slot t join public.services s on s.expert_id=t.expert_id and s.duration_minutes=30
     )
     insert into public.bookings (id,customer_id,expert_id,service_id,slot_id,starts_at,ends_at,price_vnd,service_title,expert_name,expert_slug,idempotency_key)
       select '${booking}','${customer.id}','${profile}',service.id,slot.id,slot.starts_at,slot.ends_at,180000,
@@ -128,6 +136,10 @@ test("expert workspace, customer history and admin moderation honor real role bo
     await expect(expertPage.getByRole("status")).toHaveText("Đã đánh dấu lịch hẹn hoàn thành.");
     await expertPage.getByRole("link", { name: "← Lịch được phân công" }).click();
     await expect(expertPage.locator("#completed")).toContainText("Tư vấn kiểm thử");
+    await expect(expertPage.locator("#completed")).not.toContainText(
+      "Lịch từng đặt với vai trò khách",
+    );
+    await expect(expertPage.locator(".dashboard-counts")).toContainText("180.000đ");
     await checkLayout(expertPage, "expert", testInfo);
 
     await signIn(page, customer.email, "/bookings");

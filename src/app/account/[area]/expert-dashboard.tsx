@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookingGroups, DashboardCounts, DashboardSection } from "@/components/dashboard";
+import { DashboardSubmit } from "@/components/dashboard-submit";
 import { appointment } from "@/lib/booking";
 import { money } from "@/lib/experts";
 import { requireExpertArea } from "@/lib/supabase/account";
@@ -58,9 +59,7 @@ function ServiceForm({ service }: { service?: Tables<"services"> }) {
         <input type="checkbox" name="active" defaultChecked={service?.active ?? true} /> Khách có
         thể đặt dịch vụ này
       </label>
-      <button className="button" type="submit">
-        {service ? "Lưu dịch vụ" : "Thêm dịch vụ"}
-      </button>
+      <DashboardSubmit>{service ? "Lưu dịch vụ" : "Thêm dịch vụ"}</DashboardSubmit>
     </form>
   );
 }
@@ -85,9 +84,7 @@ function SlotForm({ slot }: { slot?: Tables<"slots"> }) {
         <input type="checkbox" name="active" defaultChecked={slot?.active ?? true} /> Mở khung giờ
         cho khách
       </label>
-      <button className="button" type="submit">
-        {slot ? "Lưu khung giờ" : "Thêm khung giờ"}
-      </button>
+      <DashboardSubmit>{slot ? "Lưu khung giờ" : "Thêm khung giờ"}</DashboardSubmit>
     </form>
   );
 }
@@ -136,7 +133,7 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
       .eq("expert_id", expertId)
       .gt("starts_at", new Date().toISOString())
       .order("starts_at"),
-    loadBookings(client),
+    loadBookings(client, expertId),
   ]);
   if (profile.error || services.error || slots.error)
     throw new Error("Unable to load expert workspace.");
@@ -200,9 +197,7 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
             Kỹ năng (mỗi dòng một kỹ năng, tối đa 20)
             <textarea name="skills" defaultValue={expert.skills.join("\n")} rows={3} required />
           </label>
-          <button className="button" type="submit">
-            Lưu hồ sơ chuyên môn
-          </button>
+          <DashboardSubmit>Lưu hồ sơ chuyên môn</DashboardSubmit>
         </form>
       </DashboardSection>
       <DashboardSection id="services" title="Dịch vụ tư vấn">

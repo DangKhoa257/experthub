@@ -428,7 +428,7 @@ export type Database = {
       booking_actions: { Args: { p_booking: string }; Returns: string[] };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       complete_booking: { Args: { p_booking: string }; Returns: undefined };
-      my_expert_id: { Args: never; Returns: string };
+      my_expert_id: { Args: Record<PropertyKey, never>; Returns: string };
       reserve_booking: {
         Args: { p_key: string; p_service: string; p_slot: string };
         Returns: string;

@@ -13,7 +13,7 @@ export default async function BookingDashboard() {
     <main className="wrap section dashboard booking-page">
       <div className="dashboard-head">
         <div className="eyebrow">Tài khoản · Bản demo</div>
-        <h1>{role === "expert" ? "Lịch được phân công" : "Lịch hẹn của tôi"}</h1>
+        <h1>{role === "expert" ? "Lịch hẹn của tài khoản" : "Lịch hẹn của tôi"}</h1>
         <p>
           Giờ Việt Nam (GMT+7). Mở chi tiết để hủy lịch trước giờ bắt đầu hoặc đánh giá lịch đã hoàn
           thành.
@@ -32,7 +32,7 @@ export default async function BookingDashboard() {
           </Link>
         )}
       </div>
-      <BookingGroups rows={rows} now={snapshotTime} expert={role === "expert"} />
+      <BookingGroups rows={rows} now={snapshotTime} />
     </main>
   );
 }

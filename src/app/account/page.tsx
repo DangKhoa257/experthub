@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/auth/actions";
 import { DashboardSection } from "@/components/dashboard";
+import { DashboardSubmit } from "@/components/dashboard-submit";
 import { appointment } from "@/lib/booking";
 import { requireAccount, roleNames } from "@/lib/supabase/account";
 import { updateProfile } from "./actions";
@@ -90,9 +91,7 @@ export default async function Account({
               required
             />
           </label>
-          <button className="button" type="submit">
-            Lưu hồ sơ
-          </button>
+          <DashboardSubmit>Lưu hồ sơ</DashboardSubmit>
         </form>
         <div className="account-links">
           <Link href="/auth/password">Đổi mật khẩu</Link>

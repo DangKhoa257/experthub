@@ -21,13 +21,13 @@ export type Booking = Pick<
   | "created_at"
 >;
 
-export async function loadBookings(client: SupabaseClient<Database>) {
+export async function loadBookings(client: SupabaseClient<Database>, expertId?: string) {
   const snapshotTime = Date.now();
   const rows: Booking[] = [];
   for (let offset = 0; ; offset += 500) {
-    const { data, error } = await client
-      .from("bookings")
-      .select(bookingColumns)
+    const query = client.from("bookings").select(bookingColumns);
+    if (expertId) query.eq("expert_id", expertId);
+    const { data, error } = await query
       .order("starts_at")
       .order("id")
       .range(offset, offset + 499);

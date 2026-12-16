@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DashboardCounts, DashboardSection } from "@/components/dashboard";
+import { DashboardSubmit } from "@/components/dashboard-submit";
 import { bookingStatus } from "@/lib/booking";
 import { money } from "@/lib/experts";
 import { requireRole } from "@/lib/supabase/account";
@@ -113,9 +114,9 @@ function Publication({
   const action = published ? "Ẩn" : "Công khai";
   return (
     <form action={moderate.bind(null, kind, id, !published, path)}>
-      <button className="book" type="submit" aria-label={`${action} ${subject}`}>
+      <DashboardSubmit className="book" label={`${action} ${subject}`}>
         {action}
-      </button>
+      </DashboardSubmit>
     </form>
   );
 }
