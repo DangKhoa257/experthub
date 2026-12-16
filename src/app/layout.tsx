@@ -8,6 +8,7 @@ import { getI18n } from "@/lib/i18n-server";
 import { requestMetadata, structuredData } from "@/lib/seo";
 import { preload } from "react-dom";
 import "./globals.css";
+import "./flagship.css";
 const brandMetadata: Metadata = {
   referrer: "strict-origin",
   applicationName: "ExpertHub",

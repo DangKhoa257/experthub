@@ -18,7 +18,7 @@ export default async function Home() {
     return expert ? [expert] : [];
   });
   return (
-    <main>
+    <main className="flagship-home">
       <div className="wrap hero" id="match">
         <div>
           <div className="eyebrow">
@@ -36,13 +36,14 @@ export default async function Home() {
             )}
           </p>
           <SearchForm />
+          <Link className="button outline demo-entry" href="/demo">
+            {t("Khám phá Demo Mode")} <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         <div className="heroart" aria-label={t("Minh họa hồ sơ chuyên gia hư cấu")}>
-          <div className="artgrid" />
-          <div className="orb" />
           <div className="arttop">
-            <span>{language === "en" ? "THE RIGHT PEOPLE." : "GẶP ĐÚNG NGƯỜI."}</span>
-            <span>{language === "en" ? "01 / DISCOVER" : "01 / KHÁM PHÁ"}</span>
+            <span>{t("Hồ sơ chuyên gia")}</span>
+            <span>{t("BẢN DEMO")}</span>
           </div>
           <div className="floatcards">
             {featured.map((expert, index) => (

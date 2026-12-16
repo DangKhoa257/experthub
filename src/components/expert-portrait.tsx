@@ -1,28 +1,19 @@
-import Image from "next/image";
 import type { Expert } from "@/lib/experts";
-
-const illustrated = new Set([
-  "minh-anh",
-  "gia-huy",
-  "thanh-vy",
-  "quang-nam",
-  "ha-linh",
-  "duc-phuc",
-]);
+import { SiteIcon } from "./site-icon";
 
 export function ExpertPortrait({ expert }: { expert: Expert }) {
+  const variant = [...expert.slug].reduce((sum, character) => sum + character.charCodeAt(0), 0) % 3;
   return (
-    <div className="portrait" style={{ backgroundColor: expert.color }} aria-hidden="true">
-      {illustrated.has(expert.slug) ? (
-        <Image
-          src={`/portraits/${expert.slug}.svg`}
-          alt=""
-          fill
-          sizes="(max-width: 720px) 100vw, 300px"
-        />
-      ) : (
-        <span>{expert.initials}</span>
-      )}
+    <div
+      className="portrait flagship-portrait"
+      data-category={expert.category}
+      data-variant={variant}
+      aria-hidden="true"
+    >
+      <span className="portrait-initials">{expert.initials}</span>
+      <span className="portrait-emblem">
+        <SiteIcon name={expert.category} size={24} />
+      </span>
     </div>
   );
 }

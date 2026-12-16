@@ -1,5 +1,11 @@
 # ExpertHub UI v1.1
 
+## v2.0 flagship
+
+The discovery page links directly to the walkthrough. Expert covers pair original geometric shapes with first-letter identities and the six category icons. Category colors and three geometry variations make cards easier to scan without implying that the fictional profiles have real headshots. Covers are drawn in CSS from the existing palette and require no new downloads. The existing brand, Inter, and motion preferences carry through.
+
+Desk research focused on softer visual separation and restrained navigation in Linear, and the prominence of expertise and availability in MentorCruise. The design uses those principles with ExpertHub's existing structure, palette and content. [Linear design notes](https://linear.app/now/behind-the-latest-design-refresh) · [MentorCruise directory](https://mentorcruise.com/mentor/browse/)
+
 The original v0.3 visual reference remains in `references/index.html`. Use self-hosted Inter Variable from Fontsource with Unicode ranges for Vietnamese and Latin text, `font-display: swap`, and Arial as the fallback. Use 400 for body text, 500 for medium emphasis, 600 for control labels, and 700 for headings and the wordmark. Heading line heights leave space for Vietnamese accents. Use type, spacing, and color to establish hierarchy.
 
 Forest green and cream ground the interface. Pink highlights the hero and call to action. Sage, lavender, peach, teal, and lime distinguish category cards, step cards, and benefit icons. The dark green benefits band uses individual icons, concise titles, and short descriptions. Expert illustrations from the reference represent fictional people. Additional catalog fixtures use initials.

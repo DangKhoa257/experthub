@@ -1,0 +1,155 @@
+/* Shared surfaces and original geometric covers for fictional profiles. */
+.flagship-home .hero {
+  align-items: center;
+}
+
+.flagship-home .demo-entry {
+  margin-top: 1rem;
+}
+
+.flagship-home .heroart {
+  background:
+    radial-gradient(ellipse at 100% 0, #f6dfe6, transparent 55%),
+    linear-gradient(135deg, #f4f5e9, #d8e7db);
+  border-radius: clamp(18px, 4vw, 36px);
+}
+
+.flagship-home .arttop,
+.flagship-home .artfoot {
+  color: #234940;
+}
+
+.flagship-home .floatcard {
+  box-shadow: 0 12px 22px #17382f12;
+  border-radius: 14px;
+}
+
+.flagship-home .steps .n {
+  color: #205e4b;
+}
+
+.expertcard,
+.filter-panel,
+.booking-preview,
+.dashboard-panel {
+  border-color: #d9e2d9;
+  box-shadow: 0 10px 28px #18362f09;
+}
+
+.detail-section h2,
+.dashboard h2,
+.account-panel h1 {
+  text-wrap: balance;
+}
+
+.detail-section .service-card,
+.dashboard .booking-list > li,
+.conversation-list > li,
+.notification-list > li {
+  border-radius: 12px;
+}
+
+.detail-section .service-card {
+  border-left: 3px solid #91afa0;
+}
+
+.match-reason,
+.booking-preview .notice {
+  background: #edf4eb;
+}
+
+.portrait.flagship-portrait {
+  --cover: #dbe9dc;
+  --ink-cover: #245244;
+  background-color: var(--cover);
+  color: var(--ink-cover);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.flagship-portrait[data-category="cong-nghe"] {
+  --cover: #d9e9ec;
+  --ink-cover: #244c56;
+}
+.flagship-portrait[data-category="marketing"] {
+  --cover: #f2dce5;
+  --ink-cover: #71405b;
+}
+.flagship-portrait[data-category="kinh-doanh"] {
+  --cover: #f1e1d2;
+  --ink-cover: #6e4934;
+}
+.flagship-portrait[data-category="nghe-nghiep"] {
+  --cover: #e9ebd4;
+  --ink-cover: #4e5730;
+}
+.flagship-portrait[data-category="thiet-ke"] {
+  --cover: #e9dff3;
+  --ink-cover: #554272;
+}
+
+.flagship-portrait::before,
+.flagship-portrait::after {
+  position: absolute;
+  content: "";
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.flagship-portrait::before {
+  inset: auto -16% -50% auto;
+  background: color-mix(in srgb, var(--ink-cover) 11%, transparent);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--ink-cover) 5%, transparent);
+}
+
+.flagship-portrait::after {
+  inset: -54% auto auto -17%;
+  border: 1px solid color-mix(in srgb, var(--ink-cover) 30%, transparent);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--ink-cover) 5%, transparent);
+}
+
+.flagship-portrait[data-variant="1"]::before {
+  right: auto;
+  left: -12%;
+}
+.flagship-portrait[data-variant="2"]::after {
+  left: auto;
+  right: -20%;
+}
+
+.flagship-portrait .portrait-initials {
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.flagship-portrait .portrait-emblem {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff70;
+}
+
+.float-avatar .portrait-emblem,
+.detail-avatar .portrait-emblem {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .flagship-home .demo-entry {
+    min-height: 44px;
+  }
+  .flagship-home .heroart {
+    min-height: 360px;
+  }
+  .flagship-home .artfoot {
+    font-size: 0.75rem;
+  }
+}

@@ -1,3 +1,9 @@
+# Status — v2.0 flagship
+
+Work starts from the v1.5.0 release and its production notes. Phase A has an original category-based cover system and a shared surface pass for public pages, booking, and account tools. The landing page links directly to the browser-only demo. The production deployment and database stay on v1.5.0 while this branch is reviewed. [Design rationale](DESIGN_SYSTEM.md#v20-flagship)
+
+---
+
 # Status — v1.5.0 production
 
 The owner approved the profile stability fix `25f4b87`, test follow-up `eafe10b` and documentation revision `8fa803b`. The last of these fast-forwarded into `main` and was built and promoted on Vercel Hobby. The existing reviewer-only Supabase Free project remained in place without migration, database writes or paid resources. v1.4.0 is the immediate rollback target. [Production in Vietnamese](https://experthub-three.vercel.app) · [Production in English](https://experthub-three.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/BV3VKnej3RhqyntpqTiaFEDWez63) · [Rollback runbook](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)

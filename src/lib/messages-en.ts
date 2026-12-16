@@ -1,4 +1,5 @@
 const english: Record<string, string> = {
+  "Khám phá Demo Mode": "Explore Demo Mode",
   "Trang {page} / {last}": "Page {page} / {last}",
   " Chưa tìm thấy gợi ý ngữ nghĩa phù hợp.": " No relevant semantic suggestions were found.",
   "Chưa tải được tài khoản": "Couldn't load your account",
