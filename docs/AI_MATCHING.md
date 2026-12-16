@@ -1,5 +1,17 @@
 # Expert matching
 
+## v1.5.0 production verification
+
+The approved build `8fa803b` serves both E5 indexes on the production domain. The API returned real Supabase catalog IDs and unreserved slots. English analytics and Vietnamese SQL requests ranked Bảo Ngọc first, and an English prototype request included Đức Phúc. Returned services met the requested category, maximum price, duration and seven-day availability horizon. An unrelated baking request and impossible constraints returned no cards. Browser tests on the production domain injected HTTP 429 and 503 to verify the visible keyword fallback. [Live matching](https://experthub-three.vercel.app/en/experts?mode=match)
+
+| Production observation | Result |
+| --- | --- |
+| First cold-model request (one sample) | 5,246.5 ms end to end, 3,676.2 ms model initialization, 117.9 ms inference |
+| Five eligible warm requests (VI and EN) | 473.0 ms p50, 549.9 ms p95 by nearest rank, 271.3–549.9 ms range |
+| Vercel cold-model invocation | Singapore, 4,886 ms function execution, 1,220 ms CPU and 647 MB peak memory, platform start type prewarmed |
+
+The v1.4 live cold sample was 6,187.9 ms. These are individual cold observations with different queries and small warm samples. They do not establish a population speedup or capacity limit. Vercel can prewarm the runtime independently of the model. The endpoint retains the same instance-level resource limits, and no scheduled warm-up traffic was added.
+
 ## v1.5 localized inference
 
 English requests use an E5 index built from the English seed translation. Its source fingerprints cover both the original fields and their English translations. The Vietnamese index, labeled holdouts, thresholds and historical metrics remain unchanged. If either set of source text is stale, the endpoint falls back to keyword results. Recreate the English index with `npm run matching:snapshot -- --english` after preparing the pinned model, then compare generated vector parity with `node scripts/verify-matching-index.mjs fixtures/matching/v15-index-en.json`.

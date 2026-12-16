@@ -1,11 +1,12 @@
 # Changelog
 
-## v1.5 — Preview
+## v1.5.0 – 2026-12-16
 
 - Stabilized expert profiles on mobile by rendering the completed profile and footer together. Profile links still announce pending navigation.
 - Added Vietnamese and English navigation, catalog content, booking, reviewer access, dashboards, messaging, notifications and Demo Mode. The language switch preserves the current route and filters.
 - Added localized titles, alternates, canonical links, structured data, and branded social cards. Private routes and isolated deployments use search indexing controls.
 - Added an English E5 index for the translated seed and retained the Vietnamese benchmark and model. The catalog keeps keyword recommendations visible during semantic inference.
+- Released the approved build `8fa803b` with both languages and live E5. Reviewer-only access and the v1.4.0 rollback target use the same Supabase schema. [Production verification](docs/PROJECT_STATUS.md#status--v150-production)
 
 ## v1.4.0 – 2026-12-16
 

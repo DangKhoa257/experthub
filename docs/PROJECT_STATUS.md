@@ -1,6 +1,24 @@
+# Status — v1.5.0 production
+
+The owner approved the profile stability fix `25f4b87`, test follow-up `eafe10b` and documentation revision `8fa803b`. The last of these fast-forwarded into `main` and was built and promoted on Vercel Hobby. The existing reviewer-only Supabase Free project remained in place without migration, database writes or paid resources. v1.4.0 is the immediate rollback target. [Production in Vietnamese](https://experthub-three.vercel.app) · [Production in English](https://experthub-three.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/BV3VKnej3RhqyntpqTiaFEDWez63) · [Rollback runbook](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)
+
+Chromium verified both languages, preference persistence, profiles at 360, 768 and 1440 CSS px, and reviewer-only registration, recovery and guest account gates. Production exposed 150 public sitemap URLs, reciprocal `hreflang`, canonicals, structured data and both Open Graph images. A crawler user agent received the metadata in the document head. Private account and auth pages returned noindex. Actual search indexing and third-party caching were outside the smoke test.
+
+| Lighthouse 13.8.0 mobile lab run on the production domain | Performance VI / EN | Accessibility VI / EN | LCP VI / EN | CLS VI / EN |
+| --- | ---: | ---: | ---: | ---: |
+| Landing | 100 / 100 | 100 / 100 | 1,416 / 953 ms | 0 / 0 |
+| Catalog | 100 / 100 | 100 / 100 | 1,219 / 1,171 ms | 0 / 0 |
+| Bảo Ngọc profile | 100 / 100 | 100 / 100 | 993 / 896 ms | 0 / 0 |
+
+Semantic quality smoke tests ran against live Supabase data in both languages. The production cold-model sample was 5.25 seconds end to end and five eligible warm requests had p50 473 ms and p95 550 ms. Chromium confirmed the keyword fallback with intercepted 429 and 503 responses on the production origin. These are lab and operator measurements. User field performance and sustained inference throughput remain unmeasured. [Matching measurements](AI_MATCHING.md#v150-production-verification)
+
+Application CI passed lint, formatting, type checking, build, 15 unit tests, 128 pgTAP checks and 16 Chromium tests at `eafe10b`. The E5 workflow passed at `34642b9`. Its API, model, ranking, index and workflow inputs are unchanged in the deployed revision. The final approved commit contains documentation only. [Application CI](https://github.com/DangKhoa257/experthub/actions/runs/49756562905) · [E5 CI](https://github.com/DangKhoa257/experthub/actions/runs/49751912260)
+
+---
+
 # Status — v1.5 review
 
-The review build `25f4b87` includes the localized v1.5 application and the profile stability fix described below. Production remains on v1.4.0. The isolated Preview uses fictional fixtures and requires Vercel authentication. No live Supabase settings or records changed. [Review Preview](https://experthub-i8f5wj0bz-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/D6GZ53RiWFDhFceoGVNqjyXmC5nw) · [Localized architecture](ARCHITECTURE.md#locales-and-discovery)
+The review build `25f4b87` included the localized v1.5 application and the profile stability fix described below. Its isolated Preview uses fictional fixtures and requires Vercel authentication. [Review Preview](https://experthub-i8f5wj0bz-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/D6GZ53RiWFDhFceoGVNqjyXmC5nw) · [Localized architecture](ARCHITECTURE.md#locales-and-discovery)
 
 ## Mobile profile regression
 
@@ -27,7 +45,7 @@ Both GitHub Actions workflows passed on `34642b9`. Product CI passed lint, forma
 | Catalog | 100 / 100 | 100 / 100 | 903 / 902 ms | 0 / 0 |
 | Bảo Ngọc profile | 100 / 77 | 100 / 100 | 694 / 3,317 ms | 0 / 0.304 |
 
-The English profile had previously reached 100 Performance with CLS 0. The intermittent regression in the table was traced to the streaming transition described above. Live crawler indexing, public social link unfurls, and production E5 latency remain to be verified after release approval. [Baseline Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16976049214) · [Preceding run](https://github.com/DangKhoa257/experthub/actions/runs/49751458084)
+The English profile had previously reached 100 Performance with CLS 0. The intermittent regression in the table was traced to the streaming transition described above. [Baseline Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16976049214) · [Preceding run](https://github.com/DangKhoa257/experthub/actions/runs/49751458084)
 
 ---
 
