@@ -1,6 +1,6 @@
 # ExpertHub
 
-ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. It uses Next.js App Router, TypeScript and Supabase with a responsive v0.3 interface.
+ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. Version 1.1 uses Next.js App Router, TypeScript and Supabase with a responsive interface, a redesigned SVG identity and Vietnamese Inter typography.
 
 | Experience | What is implemented |
 | --- | --- |
@@ -13,7 +13,7 @@ The production preview runs on Vercel Hobby and Supabase Free. Visitors can brow
 
 ## Demo and screenshots
 
-Open the [live ExpertHub preview](https://experthub-three.vercel.app). See the [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) captured on production. The [dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) use the disposable CI stack. See [production verification](docs/PROJECT_STATUS.md#status--phase-09-portfolio-release) and the [operations runbook](docs/RELEASE_CHECKLIST.md).
+Open the [live ExpertHub v1.1 demo](https://experthub-three.vercel.app). The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v110-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
 
 ## Run locally
 

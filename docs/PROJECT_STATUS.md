@@ -1,14 +1,16 @@
-# Status — v1.1 owner preview
+# Status — v1.1.0 production
 
-The latest logo revision redraws the owner's reference as SVG, with a tie, a pen, and a teal bridge. The same mark supplies the navigation, footer, tab and Apple icons. The revision is staged for owner review on the v1.1 branch.
+The owner approved `c1a91dc58d13f1ac51b9b2224895a2d82a512ed7`, which was fast-forwarded to `main` and promoted from the tested Vercel deployment. The production release redraws the owner's reference as SVG, with a tie, a pen, and a teal bridge. The same mark supplies the navigation, footer, tab and Apple icons. [Live demo](https://experthub-three.vercel.app) · [v1.1.0 deployment](https://vercel.com/khoa-nox/experthub/HRj5ekur5mxwP5m6L1JSgPgJB281)
 
-The owner-preview branch adds the original ExpertHub mark, Vietnamese Inter typography, CSS motion, four working social links, and profile navigation feedback. The catalog now folds the active-services lookup into its existing public PostgREST request. It uses the same RLS policies and booking, authentication and matching paths. See [the design system](DESIGN_SYSTEM.md).
+The release adds Vietnamese Inter typography, CSS motion, four working social links, and profile navigation feedback. The catalog folds the active-services lookup into its existing public PostgREST request. It uses the same RLS policies and booking, authentication and matching paths. See [the design system](DESIGN_SYSTEM.md).
 
 The review deployment uses one Vercel region in Singapore alongside Supabase. On the same workstation, Chrome measured Quang Nam profile navigation from the home card over five fresh contexts per condition. Median click-to-heading for first and repeat visits was 3,888 / 3,896 ms on v1.0 and 831 / 34 ms on the v1.1 Singapore build. With 150 ms simulated network latency it was 3,899 / 3,869 ms on v1.0 and 819 / 34 ms on v1.1. Median DOM feedback appeared in 1 ms on the v1.1 build. These are lab measurements from different Vercel deployments and include server, network, and browser rendering time. Reproduce with `node scripts/measure-navigation.mjs URL OUTPUT_DIR`.
 
 Lighthouse 13.8.0 mobile measured Performance / Accessibility of 100 / 100 on the landing page, catalog, and Bảo Ngọc profile on the v1.1 Singapore build. The recorded v1.0 production baseline was 97 / 100, 99 / 100, and 95 / 100 respectively. v1.1 LCP was 937, 1,083, and 859 ms, with CLS 0 on each page. An initial Lighthouse run found that scroll reveal opacity reduced contrast on mobile, so scroll reveals now use movement alone.
 
-The production domain points to the v1.0 deployment. Vercel access to the v1.1 review URL requires a signed-in workspace member. A missing profile uses the localized not-found page in an interactive browser. With scripts disabled, the profile fallback offers a link back to the catalog.
+After promotion, Chromium verified the logo at 360, 768 and 1440 px, tab and Apple icons, Inter, reduced motion, the four social destinations, catalog filtering, expert profiles, keyword recommendations, the calendar, the guest checkout redirect, and reviewer-only access gates. Hosted verification used public and read-only paths. Authenticated booking, cancellation and other database writes were exercised in the disposable CI stack. [Approved revision CI](https://github.com/DangKhoa257/experthub/actions/runs/49710008466)
+
+Production continues on Vercel Hobby and Supabase Free. The previous v1.0 deployment remains ready for Vercel rollback. [v1.0 rollback target](https://vercel.com/khoa-nox/experthub/eVhb3t7QN4gjrUdPnackKCjQnY19) · [Rollback procedure](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)
 
 ---
 
