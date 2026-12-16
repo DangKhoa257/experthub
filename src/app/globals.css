@@ -2374,39 +2374,14 @@ h3 {
   background: var(--sage);
   border-color: var(--green);
 }
-.route-progress {
+body:has(.profile-link-pending[data-pending])::after {
+  content: "";
   position: fixed;
   inset: 0 0 auto;
   height: 3px;
   z-index: 110;
   background: var(--green);
-}
-.route-skeleton {
-  min-height: 55vh;
-}
-.route-skeleton > .skeleton-short {
-  margin-bottom: 24px;
-}
-.skeleton-panel {
-  min-height: 180px;
-  padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: #fffdf9;
-}
-.skeleton-line {
-  height: 14px;
-  width: min(88%, 560px);
-  border-radius: 8px;
-  background: #e2e9dc;
-  margin-bottom: 12px;
-}
-.skeleton-title {
-  height: 30px;
-  width: min(72%, 380px);
-}
-.skeleton-short {
-  width: min(40%, 160px);
+  pointer-events: none;
 }
 
 @keyframes enter-content {
@@ -2475,7 +2450,7 @@ h3 {
   .expertgrid > .expertcard:nth-child(3n) {
     animation-delay: 84ms;
   }
-  .route-progress {
+  body:has(.profile-link-pending[data-pending])::after {
     transform-origin: left;
     animation: progress-track 700ms var(--ease-out) both;
   }

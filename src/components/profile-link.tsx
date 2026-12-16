@@ -7,10 +7,16 @@ import { useState } from "react";
 
 function ProfileLinkStatus() {
   const { pending } = useLinkStatus();
+  const { t } = useI18n();
   return (
-    <span aria-hidden="true" className="profile-link-pending" data-pending={pending || undefined}>
-      {pending ? "…" : "↗"}
-    </span>
+    <>
+      <span aria-hidden="true" className="profile-link-pending" data-pending={pending || undefined}>
+        {pending ? "…" : "↗"}
+      </span>
+      <span className="sr-only" role="status">
+        {pending ? t("Đang tải hồ sơ chuyên gia") : ""}
+      </span>
+    </>
   );
 }
 

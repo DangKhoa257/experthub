@@ -11,6 +11,7 @@ export default async function ProfileLayout({
 }) {
   const { slug } = await params;
   // Validate the route using the same request-scoped lookup as the page.
+  // The profile has no loading boundary: its varying height would move the shared footer.
   if (!(await loadExpert(slug))) notFound();
   return children;
 }

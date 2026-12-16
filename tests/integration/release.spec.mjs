@@ -146,11 +146,7 @@ test("brand assets, social destinations and pending profile navigation", async (
   });
   try {
     await quang.press("Enter");
-    await expect(
-      page
-        .locator('[data-profile-loading="true"], .profile-link-pending[data-pending="true"]')
-        .first(),
-    ).toBeVisible();
+    await expect(quang.locator('.profile-link-pending[data-pending="true"]')).toBeVisible();
     await page.screenshot({ path: info.outputPath("release-navigation-feedback-1440.png") });
   } finally {
     release();
@@ -167,7 +163,5 @@ test("brand assets, social destinations and pending profile navigation", async (
     profileLinks[1].click();
   });
   await expect(page.getByRole("heading", { name: "Thanh Vy", level: 1 })).toBeVisible();
-  await expect(
-    page.locator("[data-profile-loading], .profile-link-pending[data-pending]"),
-  ).toHaveCount(0);
+  await expect(page.locator(".profile-link-pending[data-pending]")).toHaveCount(0);
 });

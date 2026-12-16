@@ -71,11 +71,7 @@ try {
               () => {
                 performance.mark("profile-click");
                 const observer = new MutationObserver(() => {
-                  if (
-                    document.querySelector(
-                      "[data-profile-loading], .profile-link-pending[data-pending]",
-                    )
-                  ) {
+                  if (document.querySelector(".profile-link-pending[data-pending]")) {
                     performance.mark("profile-feedback");
                     observer.disconnect();
                   }
