@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/auth/actions";
+import { DashboardSection } from "@/components/dashboard";
+import { appointment } from "@/lib/booking";
 import { requireAccount, roleNames } from "@/lib/supabase/account";
 import { updateProfile } from "./actions";
 
@@ -17,27 +19,66 @@ export default async function Account({
   searchParams: Promise<{ status?: string }>;
 }) {
   const { client, user, role } = await requireAccount();
-  const { data: profile, error } = await client
-    .from("profiles")
-    .select("display_name")
-    .eq("id", user.id)
-    .single();
+  const [{ data: profile, error }, next] = await Promise.all([
+    client.from("profiles").select("display_name").eq("id", user.id).single(),
+    role === "customer"
+      ? client
+          .from("bookings")
+          .select("id,expert_name,service_title,starts_at,ends_at")
+          .eq("status", "confirmed")
+          .gt("starts_at", new Date().toISOString())
+          .order("starts_at")
+          .limit(1)
+          .maybeSingle()
+      : null,
+  ]);
   if (error || !profile) throw new Error("Unable to load account profile.");
+  if (next?.error) throw new Error("Unable to load next appointment.");
   const { status } = await searchParams;
   const message =
     status && Object.hasOwn(messages, status) ? messages[status as keyof typeof messages] : null;
 
   return (
-    <main className="wrap section account-page">
-      <section className="account-panel">
+    <main className="wrap section dashboard">
+      <div className="dashboard-head">
         <div className="eyebrow">{roleNames[role]}</div>
         <h1>Tài khoản của bạn</h1>
         <p>{user.email}</p>
-        {message && (
-          <p className="notice" role="status">
-            {message}
-          </p>
-        )}
+        <nav className="dashboard-nav" aria-label="Các mục tài khoản">
+          {role === "customer" && <Link href="/bookings">Lịch hẹn của tôi</Link>}
+          {role === "expert" && <Link href="/account/expert">Bảng điều khiển chuyên gia</Link>}
+          {role === "admin" && <Link href="/account/admin">Bảng điều khiển quản trị</Link>}
+          <a href="#settings">Cài đặt tài khoản</a>
+        </nav>
+      </div>
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
+      {role === "customer" && (
+        <DashboardSection id="next-booking" title="Lịch hẹn gần nhất sắp tới">
+          {next?.data ? (
+            <div className="dashboard-row">
+              <div>
+                <strong>
+                  {next.data.expert_name} · {next.data.service_title}
+                </strong>
+                <p>{appointment(next.data.starts_at, next.data.ends_at)}</p>
+              </div>
+              <Link className="book" href={`/bookings/${next.data.id}`}>
+                Xem chi tiết
+              </Link>
+            </div>
+          ) : (
+            <p className="dashboard-empty">Bạn chưa có lịch hẹn sắp tới.</p>
+          )}
+          <Link href="/bookings" className="textlink">
+            Xem lịch hẹn và lịch sử
+          </Link>
+        </DashboardSection>
+      )}
+      <DashboardSection id="settings" title="Cài đặt tài khoản">
         <form className="account-form" action={updateProfile}>
           <label>
             Tên hiển thị
@@ -54,17 +95,12 @@ export default async function Account({
           </button>
         </form>
         <div className="account-links">
-          <Link href="/bookings">
-            {role === "expert" ? "Lịch được phân công" : "Lịch hẹn của tôi"}
-          </Link>
           <Link href="/auth/password">Đổi mật khẩu</Link>
-          {role === "expert" && <Link href="/account/expert">Quyền chuyên gia</Link>}
-          {role === "admin" && <Link href="/account/admin">Quyền quản trị</Link>}
           <form action={logout}>
             <button type="submit">Đăng xuất</button>
           </form>
         </div>
-      </section>
+      </DashboardSection>
     </main>
   );
 }

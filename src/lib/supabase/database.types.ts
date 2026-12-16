@@ -416,9 +416,19 @@ export type Database = {
       };
     };
     Functions: {
+      admin_dashboard: { Args: { p_expert_page: number; p_review_page: number }; Returns: Json };
+      admin_set_expert_publication: {
+        Args: { p_id: string; p_published: boolean };
+        Returns: undefined;
+      };
+      admin_set_review_publication: {
+        Args: { p_id: string; p_published: boolean };
+        Returns: undefined;
+      };
       booking_actions: { Args: { p_booking: string }; Returns: string[] };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       complete_booking: { Args: { p_booking: string }; Returns: undefined };
+      my_expert_id: { Args: never; Returns: string };
       reserve_booking: {
         Args: { p_key: string; p_service: string; p_slot: string };
         Returns: string;

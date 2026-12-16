@@ -1,22 +1,17 @@
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { requireAccount, roleNames } from "@/lib/supabase/account";
+import { notFound } from "next/navigation";
+import { AdminDashboard } from "./admin-dashboard";
+import { ExpertDashboard } from "./expert-dashboard";
+import type { DashboardQuery } from "./management-ui";
 
-export default async function RoleArea({ params }: { params: Promise<{ area: string }> }) {
+export default async function RoleArea({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ area: string }>;
+  searchParams: Promise<DashboardQuery>;
+}) {
   const { area } = await params;
   if (area !== "expert" && area !== "admin") notFound();
-  const { role } = await requireAccount();
-  if (area !== role) redirect("/account?status=forbidden");
-
-  return (
-    <main className="wrap section account-page">
-      <section className="account-panel">
-        <h1>{roleNames[role]}</h1>
-        <p>Vai trò {roleNames[role].toLocaleLowerCase("vi")} đã được cấp cho tài khoản của bạn.</p>
-        <div className="account-links">
-          <Link href="/account">Về tài khoản</Link>
-        </div>
-      </section>
-    </main>
-  );
+  const query = await searchParams;
+  return area === "expert" ? <ExpertDashboard query={query} /> : <AdminDashboard query={query} />;
 }

@@ -24,3 +24,16 @@ export async function requireAccount() {
   if (error || !data) throw new Error("Unable to load account role.");
   return { client, user, role: data.role };
 }
+
+export async function requireRole(role: "expert" | "admin") {
+  const account = await requireAccount();
+  if (account.role !== role) redirect("/account?status=forbidden");
+  return account.client;
+}
+
+export async function requireExpertArea() {
+  const client = await requireRole("expert");
+  const { data: expertId, error } = await client.rpc("my_expert_id");
+  if (error) throw new Error("Unable to locate assigned expert profile.");
+  return { client, expertId };
+}

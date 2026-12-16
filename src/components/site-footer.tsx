@@ -7,7 +7,7 @@ import { SiteIcon } from "./site-icon";
 const topics = {
   help: [
     "Trung tâm trợ giúp",
-    "Mở hồ sơ chuyên gia, chọn dịch vụ và khung giờ GMT+7, rồi xác nhận đặt lịch demo. Bạn có thể xem biên nhận trong Lịch hẹn của tôi. Hệ thống không thu tiền.",
+    "Mở hồ sơ chuyên gia, chọn dịch vụ và khung giờ GMT+7, rồi xác nhận đặt lịch demo. Vào Lịch hẹn của tôi để xem biên nhận hoặc đánh giá buổi tư vấn đã hoàn thành. Nếu được cấp vai trò chuyên gia, bạn có thể quản lý hồ sơ, dịch vụ và khung giờ từ Tài khoản. Hệ thống không thu tiền.",
   ],
   cancel: [
     "Đổi lịch & hủy lịch",

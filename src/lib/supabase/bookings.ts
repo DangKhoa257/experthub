@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./database.types";
 
 export const bookingColumns =
-  "id,expert_id,expert_name,expert_slug,service_id,service_title,starts_at,ends_at,price_vnd,status,payment_status,created_at" as const;
+  "id,expert_id,expert_name,expert_slug,service_id,service_title,slot_id,starts_at,ends_at,price_vnd,status,payment_status,created_at" as const;
 export type Booking = Pick<
   Database["public"]["Tables"]["bookings"]["Row"],
   | "id"
@@ -12,6 +12,7 @@ export type Booking = Pick<
   | "expert_slug"
   | "service_id"
   | "service_title"
+  | "slot_id"
   | "starts_at"
   | "ends_at"
   | "price_vnd"

@@ -1,6 +1,6 @@
 # ExpertHub
 
-ExpertHub is a Vietnamese-first, non-commercial portfolio preview with fictional experts, a searchable catalog, recommendations, and simulated booking on local Supabase.
+ExpertHub is a Vietnamese-first, non-commercial portfolio preview with fictional experts, a searchable catalog, recommendations, simulated booking and role-specific management dashboards on local Supabase.
 
 ## Local preview
 
@@ -33,6 +33,12 @@ Without Supabase settings, the public preview uses the original 12 fictional fix
 4. To regenerate fictional seed SQL, run `npm run db:seed:generate`. A fresh isolated stack loads the regenerated seed.
 
 Set the same email templates and explicitly allow the application’s `/auth/confirm` URL in any future hosted Supabase project. Use an HTTPS application origin outside local development.
+
+### Management dashboards
+
+- Customers use `/account` for settings and the next booking, then `/bookings` for all appointment statuses and eligible cancellation or review actions.
+- A trusted local database operator may grant `expert` or `admin` in `public.user_roles` to an existing verified account. Expert accounts must be linked to a fictional profile through `experts.owner_id`. See the [database contract](docs/DATABASE_SCHEMA.md) for the ownership and moderation rules. Always use exact Auth UUIDs from your local instance.
+- `/account/expert` manages profile content, services, future Vietnam-time slots and assigned appointments. `/account/admin` shows demo-only aggregates and supports hiding/restoring public profile and review content. Registration always starts with a customer role. CI creates disposable privileged fixtures for browser checks.
 
 ### Integration checks
 

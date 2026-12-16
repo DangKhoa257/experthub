@@ -1,6 +1,6 @@
 # Database contract
 
-Migrations implement accounts, catalog, availability, bookings and reviews. Embeddings remain a future contract.
+Migrations implement accounts, catalog, availability, bookings, reviews, versioned embeddings and dashboard operations.
 
 - The private signup trigger creates one profile and a customer role per Auth user, including existing users at migration time. Client roles have no write grant on the roles table. Trusted database operators can provision a role by updating `public.user_roles` for the exact Auth user UUID. To enable expert content writes, that user must also be assigned to the relevant `experts.owner_id` by a trusted operator. Administrators get a server-gated account area and no blanket database bypass.
 - `catalog_experts` is a security-invoker view with explicitly projected columns. Public clients have column-level read access and cannot read `owner_id`. Direct expert/service/slot edits require both the expert role and ownership. Owners can edit only granted content fields. Publication, ownership, relation reassignment, removals, and privileged role changes require trusted access.
@@ -22,3 +22,9 @@ UUID PKs unless noted; timestamps timestamptz; monetary values integer VND >=0; 
 Anonymous: published catalog, public services, availability view, published reviews only. Customer: own profile/bookings/reviews; no cross-user access. Expert: own profile/services/slots and bookings assigned to own expert; no other customer details. Admin: server-validated limited actions; no public admin provisioning. Block direct role/status/price-snapshot modifications. Test as anon and two independent users, not only service role. Ensure views honor RLS (security_invoker or tightly scoped RPC). Use transactional operations and database constraints, not UI checks alone.
 
 Reservation locks the customer profile for idempotency, then the slot. Cancellation takes the same slot lock before changing the booking. A partial unique slot index and exclusion constraints prevent overlapping active bookings for both participants. Slot updates cannot invalidate confirmed or completed bookings. Receipts preserve expert name, service title and VND price snapshots. Booking list grants omit customer identifiers. Public review grants omit booking and customer identifiers.
+
+## Management
+
+- `my_expert_id()` resolves the authenticated user's assigned record only when the protected role is expert. Expert profile, service and slot writes still use existing constrained grants and RLS. An authenticated slot edit or insertion must use future times. The existing reservation guard and exclusion constraint protect reserved slots and active overlaps.
+- `admin_dashboard(expert_page, review_page)` returns aggregate demo metrics and 20 entries per moderation queue. The stable RPC projects no customer IDs, emails or booking IDs. It counts role records as users, groups bookings by the expert's category and current status, and uses Vietnam calendar boundaries for booking creation trends. Stored prices and payment status produce the paid and refunded sums.
+- `admin_set_expert_publication` and `admin_set_review_publication` change only the addressed publication flag. The database checks the protected admin role on each call. Public visibility follows existing RLS. Booking and review records retain their references and snapshots. Admin still has ordinary RLS for direct table reads.

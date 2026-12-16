@@ -26,7 +26,7 @@ export default async function Receipt({
   if (!supabaseConfig()) redirect("/demo");
   const { id } = await params;
   if (!uuid(id)) notFound();
-  const { client } = await requireAccount();
+  const { client, role } = await requireAccount();
   const { data: booking, error } = await client
     .from("bookings")
     .select(bookingColumns)
@@ -50,8 +50,11 @@ export default async function Receipt({
   return (
     <main className="wrap section account-page">
       <section className="account-panel booking-receipt">
-        <Link href="/bookings" className="textlink">
-          ← Lịch hẹn của tôi
+        <Link
+          href={role === "expert" ? "/account/expert#appointments" : "/bookings"}
+          className="textlink"
+        >
+          {role === "expert" ? "← Lịch được phân công" : "← Lịch hẹn của tôi"}
         </Link>
         <h1>Biên nhận đặt lịch demo</h1>
         {notice && (

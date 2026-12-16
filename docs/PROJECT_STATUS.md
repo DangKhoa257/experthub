@@ -1,3 +1,13 @@
+# Status — Phase 07 management and polish
+
+The customer account previews the next appointment and links to status-grouped history and the existing receipt actions. The assigned expert can edit public profile content, manage services and future availability, inspect appointments and complete eligible sessions. The overview sums only completed booking prices as simulated expert earnings. Administrators see database-derived demo totals and charts and can hide or restore expert profiles and reviews. No privileged account is seeded.
+
+Dashboard verification uses the local-stack `management.test.sql` and `management.spec.mjs`. The latter verifies responsive layouts at 360, 768, 1024 and 1440 CSS px and uploads customer, expert and admin screenshots at 360 and 1440. See [TESTING.md](TESTING.md) for reproduction. The workstation lacks Docker/Podman, so the disposable GitHub Actions database is the integration gate.
+
+Phase 07 keeps the local E5 worker and hosted keyword fallback. The [inference release assessment](AI_MATCHING.md#phase-07-hosted-inference-assessment) records the next verification gate. Phase 08 covers formal QA and release readiness.
+
+---
+
 # Status — Phase 06 matching (2026-12-16)
 
 Homepage and catalog recommendations reuse the v0.3 layout and live booking availability. Recommendations filter category, budget, duration and free slots before ranking and show at most five profiles. Explanations use actual skills, service prices and open times in Vietnam. The default is explicitly ranked keyword search. The optional E5 worker and pgvector database are restricted to loopback.

@@ -49,7 +49,7 @@ jobs:
           name: database-types
           path: src/lib/supabase/database.types.ts
       - run: npx playwright install --with-deps chromium
-      - name: Test authentication and booking on the local stack
+      - name: Test authentication, booking and dashboards on the local stack
         shell: bash
         run: |
           eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
@@ -63,5 +63,10 @@ jobs:
             sed -E 's/token_hash=[^ &]+/token_hash=[redacted]/g' "$RUNNER_TEMP/experthub-server.log" | tail -50
             exit 1
           fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-screenshots
+          path: test-results/**/dashboard-*.png
       - name: Verify committed database types
         run: git diff --exit-code -- src/lib/supabase/database.types.ts
