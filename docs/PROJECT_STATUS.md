@@ -1,3 +1,7 @@
+# Security branch review
+
+The security branch pins workflow actions, limits runner credential handling and tightens matching request admission. Both suites passed on `c5f8b83` with 18 unit tests, 128 database checks, 17 Chromium tests and zero observed benchmark constraint violations. Production remains at v2.0.0. No deployment, database change or credential rotation was performed. The report documents scan coverage and open assurance work. [Security review](SECURITY_AUDIT.md) · [Reporting procedure](../SECURITY.md)
+
 # Status — v2.0.0 production
 
 The owner approved `02413301fb0dc17f919cc16243145af322b6ed0b`, which fast-forwarded into `main`. Vercel built the approved source as a staged Production deployment using Node 24.x, the existing Production environment, and the existing multilingual E5 configuration. After the staged reviewer gate and Demo Mode were verified, the domain was promoted to `dpl_36TP9ksBPuKuHozs7UVPCHHXHzzx`. The existing reviewer-only Supabase Free project received no migrations, seeds, configuration changes or test writes. Vercel stayed on Hobby and no paid services were activated. The immediately previous v1.5.0 deployment was Ready before promotion and can be restored without changing the database. [Production VI](https://experthub-three.vercel.app) · [Production EN](https://experthub-three.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/36TP9ksBPuKuHozs7UVPCHHXHzzx) · [Rollback runbook](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)
