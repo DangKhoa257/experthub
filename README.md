@@ -13,7 +13,7 @@ Production runs on Vercel Hobby and Supabase Free. Visitors can browse anonymous
 
 ## Demo and screenshots
 
-The v1.5 branch adds English alongside Vietnamese. Existing URLs serve Vietnamese and their `/en` equivalents serve English. The language switch remembers your choice and keeps the current filters. Dates retain Vietnam time, and prices retain VND. The protected [v1.5 review build](https://experthub-oo6yxok8y-khoa-nox.vercel.app/en) uses fictional fixtures. See [release evidence](docs/PROJECT_STATUS.md#status--v15-review) and [matching measurements](docs/AI_MATCHING.md).
+The v1.5 branch adds English alongside Vietnamese. Existing URLs serve Vietnamese and their `/en` equivalents serve English. The language switch remembers your choice and keeps the current filters. Dates retain Vietnam time, and prices retain VND. The protected [v1.5 review build](https://experthub-i8f5wj0bz-khoa-nox.vercel.app/en) uses fictional fixtures. See [release evidence](docs/PROJECT_STATUS.md#status--v15-review) and [matching measurements](docs/AI_MATCHING.md).
 
 Open [ExpertHub v1.4.0](https://experthub-three.vercel.app) or try both roles in the [browser-only portfolio simulator](https://experthub-three.vercel.app/demo). The simulator uses fictional data and clears its session on reload. Reviewers with privately issued accounts can use booking conversations, notifications and saved experts. Expert profiles link to Demo Mode when direct booking is unavailable.
 

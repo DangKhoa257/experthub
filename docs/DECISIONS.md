@@ -1,4 +1,5 @@
 # Decision log
+- D035: Render an expert profile at its final height with the shared footer. Keep link-level pending feedback and non-layout-affecting progress for navigation. A profile-sized loading swap displaced the visible footer on slow reads.
 - D034: Keep Vietnamese URLs stable and use an English URL prefix with the existing application handlers. Translate fictional seed content without cloning live records or changing reviewer-authored text. Index public pages only on production and keep hosted release approval separate.
 - D001: Non-commercial demo; no real payments or advisors, no marketplace launch. User chose portfolio.
 - D002: Supabase + Vercel, Next.js/TypeScript monolith, no paid infra. User chose hosting/database; implementation choice proposed by lead.

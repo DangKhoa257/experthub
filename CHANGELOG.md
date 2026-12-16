@@ -2,6 +2,7 @@
 
 ## v1.5 — Preview
 
+- Stabilized expert profiles on mobile by rendering the completed profile and footer together. Profile links still announce pending navigation.
 - Added Vietnamese and English navigation, catalog content, booking, reviewer access, dashboards, messaging, notifications and Demo Mode. The language switch preserves the current route and filters.
 - Added localized titles, alternates, canonical links, structured data, and branded social cards. Private routes and isolated deployments use search indexing controls.
 - Added an English E5 index for the translated seed and retained the Vietnamese benchmark and model. The catalog keeps keyword recommendations visible during semantic inference.

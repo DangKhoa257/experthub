@@ -1,4 +1,12 @@
 # Quality gates
+
+## Mobile expert profile layout stability
+
+With the production build and disposable Supabase running as in CI, execute `npx playwright test tests/integration/profile-stability.spec.mjs tests/integration/release.spec.mjs`. The profile test checks the initial document, the localized profile and availability, the footer, and a mobile CLS ceiling of 0.1 for VI and EN. The release test holds the client-navigation response to verify that the profile link signals pending navigation.
+
+Run Lighthouse 13.8.0 with its default mobile settings on `/experts/bao-ngoc` and `/en/experts/bao-ngoc`. The release target is Performance at least 90 and CLS at most 0.1. Compare independent runs on the same build/runtime and data conditions. To stress the previously observed transition, add 650 ms of latency to the development PostgREST availability and reviews reads, then watch the loading markup, profile markup, and footer top position alongside Chromium's `layout-shift` entries. The release measurements use a read-only local seed fixture with that delay. [Measurements](PROJECT_STATUS.md#mobile-profile-regression)
+
+## General quality gates
 Every phase: lint, TypeScript check, targeted unit tests, production build where possible. Record commands, exit codes, failures and what is unverified. Use Vitest and Playwright or equivalent. Don't mark unrun tests passed. DB integration requires local/test Supabase, never production data.
 
 Required cases before release: public listing and filters including empty states; auth/session and role escalation attempts; customer A cannot read/modify B; expert A cannot manage B; anonymous cannot mutate; checkout price tampering denied/ignored; concurrent same slot only one succeeds; duplicate request idempotent; cancelled slot rebookable; past slot rejected; invalid state transitions rejected; review only once after completion; no real payment input; matching constraints and benchmark; mobile layouts, keyboard navigation, loading and error states. Verify secrets not in git/client bundle, no admin credential publication. Use screenshots for UI checks, record viewport. E2E smoke against deployed demo only after approved deployment; verify Supabase free project active. Report remaining risks.

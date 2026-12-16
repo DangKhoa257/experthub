@@ -1,6 +1,21 @@
 # Status — v1.5 review
 
-The review build `34642b9` adds `/en` alongside the existing Vietnamese URLs, localized fictional catalog data, a persisted language switch, bilingual matching and localized SEO. Production remains on v1.4.0. The isolated Preview uses only fictional fixtures and requires Vercel authentication. No live Supabase settings or records changed. [Review Preview](https://experthub-oo6yxok8y-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/DhF2DRErtt9wRgVkxNMtwmUHuNix) · [Localized architecture](ARCHITECTURE.md#locales-and-discovery)
+The review build `25f4b87` includes the localized v1.5 application and the profile stability fix described below. Production remains on v1.4.0. The isolated Preview uses fictional fixtures and requires Vercel authentication. No live Supabase settings or records changed. [Review Preview](https://experthub-i8f5wj0bz-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/D6GZ53RiWFDhFceoGVNqjyXmC5nw) · [Localized architecture](ARCHITECTURE.md#locales-and-discovery)
+
+## Mobile profile regression
+
+At 412 × 823 CSS px, a Chromium trace with 650 ms delays on the availability and reviews reads reproduced CLS 0.304 in all six baseline navigations (three per locale). The streamed route rendered a short skeleton above a visible footer. When the completed profile replaced it, the footer's top moved from 573 px to 2,406 px in the same frame as the layout shift. The fix renders the full profile above the footer in one pass and retains link-level pending feedback while navigating. This waits for the profile reads before first paint, so initial response time still depends on those reads. The profile, availability and footer also render with JavaScript disabled. [Reproduction](TESTING.md#mobile-expert-profile-layout-stability) · [Next.js loading behavior](https://nextjs.org/docs/app/api-reference/file-conventions/loading)
+
+| Lighthouse 13.8.0 mobile, 3 independent runs per cell | Performance | Accessibility | LCP median | CLS across runs |
+| --- | ---: | ---: | ---: | ---: |
+| EN before | 77 each | 100 each | 3,384 ms | 0.304 each |
+| EN after | 100 each | 100 each | 677 ms | 0 each |
+| VI before | 85 each | 100 each | 653 ms | 0.304 each |
+| VI after | 100 each | 100 each | 687 ms | 0 each |
+
+These controlled runs used local production builds and the same delayed, read-only dataset. The full CI run on `eafe10b` passed lint, format, type checks, the production build, 15 unit tests, 128 pgTAP checks and 16 Chromium tests. The follow-up revision adjusts only the test selector for the recommendation status. In CI with disposable Supabase, both localized profiles had Performance 100, Accessibility 100 and CLS 0, with LCP 693 ms in Vietnamese and 775 ms in English. Both localized landing pages and catalogs also scored 100 in Performance and Accessibility. Field performance on production remains unmeasured. [CI](https://github.com/DangKhoa257/experthub/actions/runs/49756562905) · [Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49756562905/artifacts/16978866380)
+
+### Earlier v1.5 localization and AI evidence
 
 The final Preview showed the English catalog title, the semantic recommendation label, and Bảo Ngọc with a qualifying service. Vercel recorded 1,704 ms and 649 MB peak memory for the cold function invocation. On the same API implementation in an earlier isolated deployment, two cold-model requests took 2,600.6–3,155.9 ms end to end and five warm calls measured p50 541.4 ms and p95 1,119.7 ms, with 660 MB maximum Vercel memory. The Preview runs without the live database. Chromium verified that keyword cards remain visible while inference runs and after HTTP 429 and 503. [Methods and sample limits](AI_MATCHING.md#v15-localized-inference)
 
@@ -12,7 +27,7 @@ Both GitHub Actions workflows passed on `34642b9`. Product CI passed lint, forma
 | Catalog | 100 / 100 | 100 / 100 | 903 / 902 ms | 0 / 0 |
 | Bảo Ngọc profile | 100 / 77 | 100 / 100 | 694 / 3,317 ms | 0 / 0.304 |
 
-The English profile reached 100 Performance with CLS 0 on the preceding CI run. The final run's trace attributed the measured shift to movement of the footer and did not identify the trigger. Reproduce that profile measurement against a production-mode app connected to disposable Supabase, using the Lighthouse command in the CI workflow, before any promotion. Live crawler indexing, public social link unfurls, and production E5 latency are still to be verified after release approval. [Final Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16976049214) · [Preceding run](https://github.com/DangKhoa257/experthub/actions/runs/49751458084)
+The English profile had previously reached 100 Performance with CLS 0. The intermittent regression in the table was traced to the streaming transition described above. Live crawler indexing, public social link unfurls, and production E5 latency remain to be verified after release approval. [Baseline Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16976049214) · [Preceding run](https://github.com/DangKhoa257/experthub/actions/runs/49751458084)
 
 ---
 
