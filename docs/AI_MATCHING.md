@@ -8,6 +8,15 @@ The hosted endpoint now requests only the selected category from Supabase, retai
 
 Run `node scripts/probe-matching-v15.mjs http://localhost:3015 test-results/v15-matching.json` against a fresh isolated app with E5 and matching fixtures enabled. The bounded probe reports raw cold and warm observations, p50 and p95, parallel requests, input guards and 429/503 behavior. The four-configuration workstation startup experiment found a median of 207 ms with the existing ONNX graph optimization, versus 202 ms extended, 381 ms basic and 161 ms disabled. These numbers exclude tokenizer setup. The default graph settings are retained for compatibility with the measured model behavior.
 
+| Environment | Cold HTTP | Warm HTTP p50 / p95 | Peak memory |
+| --- | ---: | ---: | ---: |
+| v1.5 Windows fixture, Node 24.24.0 | 747.3 ms (1 sample) | 8.7 / 10.6 ms (6 samples) | 579.3 MiB server peak working set |
+| v1.5 Singapore Vercel fixture | 2,600.6 / 3,155.9 ms (2 samples) | 541.4 / 1,119.7 ms (5 samples) | 660 MB Vercel peak memory |
+
+The hosted samples distinguish a cold model from warm instances using Server-Timing. Model initialization took 1,398.9–1,652.0 ms and the Vercel functions handling those requests ran for 1,762–1,984 ms. Warm Vercel function observations ranged from 15 to 32 ms. p95 uses the nearest rank and is the largest observation in these small samples. The v1.4 production cold sample was 6,187.9 ms with live Supabase. The v1.5 hosted run used the fixture catalog and a different HTTP client. This comparison cannot isolate production improvement.
+
+The local four-request cold burst returned one semantic response and three bounded HTTP 503 keyword responses. Subsequent requests reached the HTTP 429 limit. The hosted warm four-request burst returned four semantic responses in 535–819 ms. Chromium retained keyword results during inference and after injected 429 and 503 responses. The English SQL and Figma examples returned intended eligible profiles, and the unrelated baking request returned zero. A broader English ranking benchmark and sustained hosted capacity remain unmeasured.
+
 ## v1.4.0 production verification
 
 The approved deployment `42eb171` enables on-demand E5 with the existing Production Supabase environment. Read-only verification found 72 published fictional profiles and 216 active future slots. All 72 profile content hashes matched the published vector index. The SQL and unaccented Figma requests ranked Bảo Ngọc and Đức Phúc respectively. Returned services met the requested category, budget, 30-minute duration and seven-day unreserved slot limit. An unrelated baking request and a request with impossible filters returned no profiles. [Live matching](https://experthub-three.vercel.app/experts?mode=match) · [Deployment](https://vercel.com/khoa-nox/experthub/8Vefv75TAMxDXeRCf4um5xaQwR5C)

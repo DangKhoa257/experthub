@@ -11,6 +11,7 @@ test("stable localized URLs, page metadata and responsive language navigation", 
   await page.getByRole("link", { name: "EN · English", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/experts\?category=data-ai$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveTitle("Explore fictional experts | ExpertHub");
   await expect(
     page.getByRole("heading", { name: "Find someone who fits your goals." }),
   ).toBeVisible();

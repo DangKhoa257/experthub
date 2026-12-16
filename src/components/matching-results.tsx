@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { vietnamDate, vietnamTime } from "@/lib/booking";
 import { money } from "@/lib/experts";
 import { localizedProfile } from "@/lib/catalog-language";
+import { profileCount } from "@/lib/i18n";
 import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertCard } from "./expert-card";
 
@@ -96,10 +97,7 @@ export function MatchingResults({
         </p>
       )}
       <div className="result-meta">
-        <strong>
-          {cards.length}
-          {" " + t("hồ sơ minh họa")}
-        </strong>
+        <strong>{profileCount(cards.length, language)}</strong>
         <span>{t("Giá và dịch vụ chỉ để xem trước")}</span>
       </div>
       {cards.length ? (
@@ -125,7 +123,7 @@ export function MatchingResults({
                     return (
                       <p key={service.id}>
                         {t(service.title)} · {service.duration_minutes}
-                        {" " + t("phút ·")} {money(service.price_vnd, language)}
+                        {` ${t("phút ·")} ${money(service.price_vnd, language)}`}
                         {next && (
                           <>
                             <br />

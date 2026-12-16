@@ -1,4 +1,4 @@
-import { localPath } from "@/lib/i18n";
+import { localPath, profileCount } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import Link from "@/components/locale";
 import { ExpertCard } from "@/components/expert-card";
@@ -215,10 +215,7 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
               {t("Gợi ý theo nhu cầu ↗")}
             </Link>
             <div className="result-meta">
-              <strong>
-                {rows.length}
-                {" " + t("hồ sơ minh họa")}
-              </strong>
+              <strong>{profileCount(rows.length, language)}</strong>
               <span>{t("Giá và dịch vụ chỉ để xem trước")}</span>
             </div>
             {rows.length ? (

@@ -33,9 +33,9 @@ export async function publicPage() {
   const title = profile
     ? t("{name} — Hồ sơ chuyên gia hư cấu | ExpertHub", { name: profile.name })
     : path === "/experts"
-      ? t("Khám phá chuyên gia hư cấu | ExpertHub")
+      ? `${t("Khám phá chuyên gia hư cấu")} | ExpertHub`
       : path === "/demo"
-        ? t("Thử đặt lịch mô phỏng | ExpertHub")
+        ? `${t("Thử đặt lịch mô phỏng")} | ExpertHub`
         : t("ExpertHub — Gặp đúng người, đi xa hơn");
   const description =
     profile?.bio ??

@@ -22,6 +22,11 @@ export const translate = (
 
 export type Translator = (message: string, values?: Record<string, string | number>) => string;
 
+export function profileCount(count: number, language: Language) {
+  if (language === "vi") return `${count} hồ sơ minh họa`;
+  return `${count} fictional ${count === 1 ? "profile" : "profiles"}`;
+}
+
 export function localization(language: Language) {
   const t: Translator = (message, values) => translate(language, message, values);
   return { language, t };
