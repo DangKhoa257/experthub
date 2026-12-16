@@ -17,6 +17,6 @@ test("keyword matching uses real service and availability constraints", async ({
     `${origin}/experts?mode=match&q=Python&category=data-ai&duration=60&maxPrice=350000&availability=7`,
   );
   await expect(page.getByRole("heading", { name: "Chưa có hồ sơ phù hợp" })).toBeVisible();
-  await page.goto(`${origin}/experts?mode=match&q=b%C3%B3ng%20%C4%91%C3%A1`);
+  await page.goto(`${origin}/experts?mode=match&q=${encodeURIComponent("thủy triều")}`);
   await expect(page.getByRole("heading", { name: "Chưa có hồ sơ phù hợp" })).toBeVisible();
 });
