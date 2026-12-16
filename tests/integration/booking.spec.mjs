@@ -117,7 +117,7 @@ test("concurrent reservations, idempotency, overlap and release use PostgreSQL s
 
 async function signIn(page, email) {
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Mật khẩu").fill(password);
+  await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Đăng nhập" }).press("Enter");
 }
 

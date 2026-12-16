@@ -43,7 +43,7 @@ test("password visibility and UTF-8 validation work with a keyboard", async ({ p
   await page.goto(origin + "/auth/register");
   const input = page.getByLabel("Mật khẩu", { exact: true });
   await input.fill("ậ".repeat(30));
-  await expect(page.getByRole("alert")).toHaveText(/72 byte/);
+  await expect(page.locator(".password-field").getByRole("alert")).toHaveText(/72 byte/);
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await input.fill("Chuỗi thử mật khẩu");
   await expect(input).not.toHaveAttribute("aria-invalid", "true");

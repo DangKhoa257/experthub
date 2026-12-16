@@ -120,7 +120,8 @@ test("expert workspace, customer history and admin moderation honor real role bo
     await service.getByLabel("Giá mô phỏng (VND)").fill("225000");
     await service.getByLabel("Thời lượng").selectOption("60");
     await service.getByRole("button", { name: "Thêm dịch vụ" }).press("Enter");
-    await expect(expertPage.getByText(/Rà soát trải nghiệm · 225\.000đ/)).toBeVisible();
+    const serviceSummary = expertPage.getByText(/Rà soát trải nghiệm · \d+ phút · 225\.000đ/);
+    await expect(serviceSummary).toBeVisible();
     await expertPage.getByText("Tạo khung giờ", { exact: true }).click();
     const slot = expertPage.locator("details[open] form");
     const day = new Date(Date.now() + 20 * 86400_000).toISOString().slice(0, 10);
@@ -134,7 +135,7 @@ test("expert workspace, customer history and admin moderation honor real role bo
       "aria-current",
       "true",
     );
-    await expect(expertPage.getByText(/Rà soát trải nghiệm · 225\.000đ/)).toBeVisible();
+    await expect(serviceSummary).toBeVisible();
     const slotFilters = expertPage.getByRole("navigation", { name: "Lọc khung giờ" });
     await slotFilters.getByRole("link", { name: "Còn trống" }).click();
     await expect(slotFilters.getByRole("link", { name: "Còn trống" })).toHaveAttribute(

@@ -68,7 +68,7 @@ test("email signup, verification, session cookies, profile, logout, recovery and
   await page.getByRole("link", { name: "Tạo tài khoản" }).click();
   await expect(page).toHaveURL(/\/auth\/register$/);
   await page.getByLabel("Email").fill(address);
-  await page.getByLabel("Mật khẩu").fill(password);
+  await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   const signupForm = page.locator("main form");
   expect(await signupForm.evaluate((form) => form.checkValidity())).toBe(true);
   await signupForm.getByRole("button", { name: "Tạo tài khoản" }).press("Enter");
@@ -121,7 +121,7 @@ test("email signup, verification, session cookies, profile, logout, recovery and
   const oldLogin = await api.auth.signInWithPassword({ email: address, password });
   expect(oldLogin.error?.code).toBe("invalid_credentials");
   await page.getByLabel("Email").fill(address);
-  await page.getByLabel("Mật khẩu").fill(newPassword);
+  await page.getByLabel("Mật khẩu", { exact: true }).fill(newPassword);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/account$/);
   await page.goto(`${origin}/experts`);
