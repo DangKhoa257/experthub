@@ -1,8 +1,14 @@
-# Status — v1.3 review branch
+# Status — v1.3.0 production
 
-The engagement branch adds booking messaging, a notification center, saved experts and an expanded browser-only demo. Preview hosting uses `EXPERTHUB_ISOLATED_PREVIEW=true`; authenticated browser and database verification use the disposable CI stack. Production remains v1.2.0 with reviewer-only access. Applying the new migration to the hosted database and promoting v1.3 require owner approval.
+The owner approved engagement revision `c95e905` and requested a Demo Mode link on expert profiles. The follow-up `d9285bf` passed CI, fast-forwarded into `main`, and was deployed with the existing Production settings. Production continues on Supabase Free and Vercel Hobby. Public signup remains disabled. [Production](https://experthub-three.vercel.app) · [Deployment](https://vercel.com/khoa-nox/experthub/3FcrfRcwgBQa2nxiHK4hGmj8afec)
+
+Before applying the single pending migration `20261216100000_engagement.sql`, PostgreSQL 17.12 created an encrypted logical snapshot of application, managed Auth and Storage database schemas, and migration history. The archive was decrypted and decoded through `pg_restore` on the operator workstation for validation. It has 613 table-of-contents entries and stays outside Git. No restoration was performed. Post-migration counts matched the snapshot for 72 expert profiles, 144 services, 216 slots, two bookings, zero reviews and four account profiles. All four engagement tables had RLS enabled, the private Realtime channel policy was present, and the subsequent migration dry-run was clean.
 
 Two Chromium walkthroughs verified the browser-only demo with Supabase disabled, including offline messaging, notifications and favorites. At 360, 768, 1024 and 1440 px, the demo had no horizontal overflow. An axe WCAG 2.1 AA scan returned zero violations. A local Lighthouse 13.8.0 mobile lab run of the production build on `/demo` measured 100 Performance, 100 Accessibility, 762 ms LCP, and 0.001 CLS.
+
+Hosted Chromium verification used separate fictional customer and expert accounts in independent browser sessions. Checks passed for bidirectional WebSocket delivery, unread counts, read receipts, five notification event types, individual and bulk mark-read, persistent and account-isolated favorites, anonymous account redirects and the profile link to Demo Mode. Release-only fixtures and accounts were removed after the run.
+
+CI on `main` passed lint, formatting, type checking, build, nine unit tests, 128 pgTAP assertions and twelve Chromium tests. The v1.2.0 deployment continued serving catalog, profile, booking entry and reviewer-only routes against the migrated schema before v1.3.0 took over the domain. No database rollback is required to restore that application deployment. [Release CI](https://github.com/DangKhoa257/experthub/actions/runs/49727505329) · [v1.2.0 rollback target](https://vercel.com/khoa-nox/experthub/8QvB5p1EA1sWsdyXTS7Rcg8XZgNv) · [Rollback procedure](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)
 
 ---
 

@@ -1,11 +1,12 @@
 # Changelog
 
-## v1.3 — Preview
+## v1.3.0 – 2026-12-16
 
 - Added booking conversations with private Realtime updates, search, message history, read receipts and retry.
 - Added a notification bell and center for booking, cancellation, completion, review and message events.
 - Added saved experts with animated hearts and a private favorites page.
 - Extended the offline-capable portfolio simulator with fictional chat, notifications and favorites.
+- Linked expert profiles to Demo Mode when booking cannot be completed directly. Released the owner-approved engagement build with this follow-up on Vercel Hobby and reviewer-only Supabase Free.
 
 ## v1.2.0 – 2026-12-16
 
