@@ -80,6 +80,8 @@ jobs:
               exit 1
             fi
           done
+          curl --fail --silent "http://localhost:3001/experts/bao-ngoc" -o "$RUNNER_TEMP/reviewer-profile.html"
+          grep -q 'Thử đặt lịch trong Demo Mode' "$RUNNER_TEMP/reviewer-profile.html"
           export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
           mkdir -p test-results/performance
           for entry in "landing:/" "catalog:/experts" "profile:/experts/bao-ngoc"; do

@@ -5,6 +5,8 @@ import { ExpertPortrait } from "@/components/expert-portrait";
 import { FavoriteButton } from "@/components/favorite-button";
 import { vietnamDay, vietnamDayLabel } from "@/lib/booking";
 import { loadAvailability, loadExpert, loadReviews } from "@/lib/supabase/catalog";
+import { reviewerOnly } from "@/lib/supabase/config";
+import { currentUser } from "@/lib/supabase/server";
 export default async function ExpertDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const expert = await loadExpert(slug);
@@ -157,13 +159,19 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
           <div className="notice">
             Đặt lịch và thanh toán mô phỏng. Không có cuộc gọi hoặc khoản thu thực tế.
           </div>
-          {expert.id ? (
+          {days.size > 0 && (
             <Link href={`/book/${slug}`} className="button">
               Chọn lịch tư vấn
             </Link>
-          ) : (
-            <p>Lịch hẹn cần kết nối cơ sở dữ liệu.</p>
           )}
+          {!days.size || (reviewerOnly() && !(await currentUser())) ? (
+            <div className="account-links">
+              {!days.size && <p>Hồ sơ này hiện chưa có khung giờ có thể đặt.</p>}
+              <Link href="/demo" className="button outline">
+                Thử đặt lịch trong Demo Mode
+              </Link>
+            </div>
+          ) : null}
         </aside>
       </div>
     </main>
