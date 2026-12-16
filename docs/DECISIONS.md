@@ -16,3 +16,4 @@
 - D015: Email links use the configured site origin and an explicit confirmation action. Server-managed cookies carry sessions. Booking writes, reviews and embeddings remain separate changes.
 - D016: Reservations snapshot VND price and service details. PostgreSQL controls idempotency, collisions, cancellation, expert completion and one review per booking. The checkout is simulated.
 - D017: The calendar lists available dates up to 30 days ahead in Asia/Ho_Chi_Minh. Catalog price, duration and availability constraints must match the same service.
+- D018: Pin multilingual E5 Small ONNX INT8 for opt-in local hybrid recommendations. Store fictional public profile vectors privately with a model version and content hash. Keep hosted recommendations on the keyword ranker pending Vercel bundle, cold-start and concurrency verification.

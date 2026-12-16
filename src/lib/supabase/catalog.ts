@@ -13,7 +13,7 @@ type Service = Pick<
 export type Slot = { id: string; starts_at: string; ends_at: string; duration_minutes: number };
 export type CatalogExpert = Expert & { id?: string; experience?: number; services: Service[] };
 
-function publicClient() {
+export function publicClient() {
   const config = supabaseConfig();
   return (
     config &&

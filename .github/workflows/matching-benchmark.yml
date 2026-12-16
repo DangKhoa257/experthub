@@ -27,3 +27,30 @@ jobs:
         with:
           name: matching-benchmark
           path: fixtures/matching/results.json
+      - uses: supabase/setup-cli@v1
+        with:
+          version: "3.6.0"
+      - run: npm ci
+      - name: Verify real embeddings, pgvector and fallback
+        shell: bash
+        run: |
+          supabase start > "$RUNNER_TEMP/matching-supabase.log"
+          npm run matching:embeddings
+          supabase db query --file .matching-local/embeddings.sql > "$RUNNER_TEMP/matching-import.log"
+          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          export EXPERTHUB_MATCHING_PORT=5318
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/matching-local.mjs > "$RUNNER_TEMP/matching-model.log" 2>&1 &
+          worker_pid=$!
+          npm run build
+          npm run start -- --hostname localhost > "$RUNNER_TEMP/matching-next.log" 2>&1 &
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3000/ -o /dev/null
+          check_url='http://localhost:3000/experts?mode=match&q=Python&category=data-ai&duration=30&availability=7'
+          curl --fail --silent "$check_url" -o "$RUNNER_TEMP/matching-response.html"
+          grep -q 'AI chạy cục bộ' "$RUNNER_TEMP/matching-response.html"
+          grep -q 'Minh Anh' "$RUNNER_TEMP/matching-response.html"
+          kill "$worker_pid"
+          wait "$worker_pid" || true
+          curl --fail --silent "$check_url" -o "$RUNNER_TEMP/matching-fallback.html"
+          grep -q 'Gợi ý theo từ khóa (không dùng AI)' "$RUNNER_TEMP/matching-fallback.html"

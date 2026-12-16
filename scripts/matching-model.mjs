@@ -1,9 +1,8 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
-export const modelId = "Xenova/multilingual-e5-small";
-export const modelRevision = "761b726dd34fb83930e26aab4e9ac3899aa1fa78";
-export const modelVersion = `${modelId}@${modelRevision}:q8:v1`;
+import { modelId, validVector } from "../src/lib/matching-model.ts";
+export { modelId, modelRevision, modelVersion } from "../src/lib/matching-model.ts";
 
 export async function loadEmbedder() {
   const require = createRequire(new URL("../.matching-local/package.json", import.meta.url));
@@ -23,8 +22,7 @@ export async function loadEmbedder() {
       max_length: 128,
     });
     const vector = [...result.data];
-    if (vector.length !== 384 || !vector.every(Number.isFinite))
-      throw new Error("Unexpected E5 vector.");
+    if (!validVector(vector)) throw new Error("Unexpected E5 vector.");
     return vector;
   };
 }

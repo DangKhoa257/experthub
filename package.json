@@ -8,6 +8,8 @@
   "scripts": {
     "matching:model": "node scripts/download-matching-model.mjs",
     "matching:benchmark": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-matching.mjs",
+    "matching:embeddings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-matching-vectors.mjs",
+    "matching:local": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/matching-local.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

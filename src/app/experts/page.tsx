@@ -8,6 +8,7 @@ import { loadCatalog, loadMatchingAvailability, loadOpenDurations } from "@/lib/
 import { supabaseConfig } from "@/lib/supabase/config";
 import { money } from "@/lib/experts";
 import { vietnamDate, vietnamTime } from "@/lib/booking";
+import { localSimilarities } from "@/lib/supabase/semantic-matching";
 
 type Params = {
   q?: string;
@@ -21,7 +22,7 @@ type Params = {
 };
 export default async function Catalog({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams;
-  const category = categories.some((item) => item.slug === params.category)
+  const category: CategorySlug | "" = categories.some((item) => item.slug === params.category)
     ? (params.category as CategorySlug)
     : "";
   const sort: Sort = params.sort === "low" || params.sort === "high" ? params.sort : "default";
@@ -44,24 +45,22 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
     duration,
     skill,
   };
-  const open = matching && configured ? await loadMatchingAvailability(days ?? 30) : undefined;
-  const [experts, availability] = await Promise.all([
+  const [experts, availability, open] = await Promise.all([
     loadCatalog(),
     !matching && days ? loadOpenDurations(days) : undefined,
+    matching && configured ? loadMatchingAvailability(days ?? 30) : undefined,
   ]);
-  const matches =
+  const eligible =
     open && query
-      ? rankMatches(
-          scoreMatches(
-            query,
-            eligibleMatches(
-              experts,
-              filters,
-              new Map([...open].map(([id, schedule]) => [id, new Set(schedule.keys())])),
-            ),
-          ),
+      ? eligibleMatches(
+          experts,
+          filters,
+          new Map([...open].map(([id, schedule]) => [id, new Set(schedule.keys())])),
         )
       : [];
+  const scored = query ? scoreMatches(query, eligible) : [];
+  const semantic = query && scored.length ? await localSimilarities(query, eligible) : null;
+  const matches = rankMatches(scored, semantic ?? undefined, semantic ? 0.25 : 0, 0.8);
   const rows = matching
     ? matches.map(({ expert }) => expert)
     : filterCatalog(experts, filters, availability);
@@ -152,9 +151,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
         <section aria-label="Kết quả tìm kiếm">
           {matching ? (
             <p className="notice" role="status">
-              Gợi ý theo từ khóa · tối đa 5 hồ sơ có dịch vụ và lịch trống phù hợp. Vui lòng chọn
-              ngân sách, thời lượng và lĩnh vực bằng bộ lọc.{" "}
-              <Link href="/experts">Xem danh mục đầy đủ</Link>
+              {semantic
+                ? "Gợi ý kết hợp ngữ nghĩa và từ khóa (AI chạy cục bộ)"
+                : "Gợi ý theo từ khóa (không dùng AI)"}{" "}
+              · tối đa 5 hồ sơ có dịch vụ và lịch trống phù hợp. Vui lòng chọn ngân sách, thời lượng
+              và lĩnh vực bằng bộ lọc. <Link href="/experts">Xem danh mục đầy đủ</Link>
             </p>
           ) : (
             <Link className="textlink" href="/experts?mode=match">
@@ -178,7 +179,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
                           <p>Kỹ năng trùng từ khóa: {matches[index].tags.join(", ")}</p>
                         )}
                         {matches[index].tags.length === 0 && (
-                          <p>Từ khóa xuất hiện trong nội dung hồ sơ.</p>
+                          <p>
+                            {matches[index].lexical > 0
+                              ? "Từ khóa xuất hiện trong nội dung hồ sơ."
+                              : `Nội dung liên quan: ${expert.role} · ${expert.tags.join(", ")}`}
+                          </p>
                         )}
                         {expert.services.map((service) => {
                           const next = open?.get(expert.id ?? "")?.get(service.duration_minutes);

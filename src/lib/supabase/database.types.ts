@@ -416,6 +416,10 @@ export type Database = {
       };
     };
     Functions: {
+      score_expert_embeddings: {
+        Args: { p_query: string; p_model: string; p_experts: string[] };
+        Returns: { expert_id: string; content_hash: string; similarity: number }[];
+      };
       booking_actions: { Args: { p_booking: string }; Returns: string[] };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       complete_booking: { Args: { p_booking: string }; Returns: undefined };

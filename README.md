@@ -1,6 +1,6 @@
 # ExpertHub
 
-ExpertHub is a Vietnamese-first, non-commercial portfolio preview for discovering fictional experts. This first milestone includes a responsive landing page, searchable catalog, and profile previews. It does not connect to a database, offer real bookings, or accept payments.
+ExpertHub is a Vietnamese-first, non-commercial portfolio preview with fictional experts, a searchable catalog, recommendations, and simulated booking on local Supabase.
 
 ## Local preview
 
@@ -54,4 +54,8 @@ Keep the app running on localhost:3000 and export the same two `NEXT_PUBLIC_SUPA
 - `references/index.html`: original supplied visual reference
 - `docs`: product specifications, roadmap, decisions and status
 
-All people, prices, and services in this preview are fictional. Search is lexical; semantic matching is not implemented.
+All people, prices, and services in this preview are fictional.
+
+## Matching
+
+Homepage search opens recommendations ranked by keywords by default. Pick budget, category, duration and an availability horizon in the catalog to constrain the five results. Without a database, open ordinary catalog search to browse the demo fixtures. For optional loopback E5/pgvector setup, the labeled Vietnamese benchmark and raw results, see [AI matching](docs/AI_MATCHING.md).

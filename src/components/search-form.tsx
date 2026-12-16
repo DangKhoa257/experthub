@@ -30,7 +30,7 @@ export function SearchForm() {
         />
         <div className="searchbottom">
           <span role="status">
-            {pending ? "Đang tìm hồ sơ…" : "Gợi ý theo từ khóa · không dùng AI"}
+            {pending ? "Đang tìm hồ sơ…" : "Lọc theo dịch vụ và lịch trống"}
           </span>
           <button type="submit" className="button" disabled={pending}>
             Tìm chuyên gia ↗

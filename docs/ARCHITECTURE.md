@@ -1,5 +1,9 @@
 # Architecture
 
+## Expert matching
+
+Recommendation mode loads public fictional profiles, qualifying services and the first unreserved time per duration. It filters candidates before ranking and passes only their IDs into the optional pgvector score RPC. The default runtime ranks Vietnamese keywords. The optional local ONNX worker runs on loopback, and pgvector scoring is enabled only for a loopback database. Timeouts, missing rows and changed profile fingerprints all use the named keyword fallback. See [the benchmark and local setup](AI_MATCHING.md).
+
 ## Booking
 
 Server-rendered calendar and catalog pages read public availability through invoker views. Server Actions use the existing cookie-backed Supabase client and call typed booking RPCs. PostgreSQL enforces price, availability, role, state transitions and review eligibility. Authentication accepts a strictly validated relative checkout URL to resume after sign-in.
