@@ -1,7 +1,7 @@
 "use client";
 import { useI18n } from "@/components/locale";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EngagementIcon } from "./engagement-icons";
 import { ExpertPortrait } from "./expert-portrait";
 import { demoCatalog } from "@/lib/demo-catalog";
@@ -23,6 +23,7 @@ type DemoNotice = { text: string; recipient: DemoRole; read: boolean };
 export function PortfolioDemo() {
   const { t, language } = useI18n();
   const [role, setRole] = useState<DemoRole>("customer");
+  const appointmentPanel = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(0);
   const [query, setQuery] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
@@ -133,7 +134,7 @@ export function PortfolioDemo() {
       <p role="status" className="demo-status">
         {message}
       </p>
-      <div id="demo-appointment" className="demo-workspace">
+      <div id="demo-appointment" className="demo-workspace" ref={appointmentPanel} tabIndex={-1}>
         <div className="demo-main">
           {role === "expert" && (
             <div className="demo-actions">
@@ -527,6 +528,7 @@ export function PortfolioDemo() {
                         setSelected(index);
                         setService(null);
                         setTime("");
+                        appointmentPanel.current?.focus();
                       }}
                     >
                       {t("Chọn {name}", { name: expert.name })}

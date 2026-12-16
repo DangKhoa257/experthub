@@ -6,6 +6,8 @@ Phase B extends the browser-only simulator into a bilingual workspace with a rol
 
 Phase C compared six policies on 12 tuning, 34 independent bilingual and 16 confirmation queries. No alternative met the full release gate after language-level and confirmation review. Hosted E5 and the labeled keyword fallback retain the v1.5 policy. The tracked raw report preserves the alternative results and remaining false positives. [Benchmark and reproduction](AI_MATCHING.md#v20-ranking-experiments)
 
+Phase D adds an isolated English discovery-to-review browser test and records the architecture, data access, access control, realtime and abuse-control review. Database and authentication paths are unchanged. [Engineering review](V2_ENGINEERING_REVIEW.md)
+
 ---
 
 # Status — v1.5.0 production

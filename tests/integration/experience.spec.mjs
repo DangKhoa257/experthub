@@ -54,3 +54,37 @@ test("password visibility and UTF-8 validation work with a keyboard", async ({ p
   await toggle.press("Space");
   await expect(input).toHaveAttribute("type", "password");
 });
+
+test("English portfolio workspace discovers, saves and books a different fictional expert", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(origin + "/en/demo");
+  await expect(page.getByRole("heading", { name: "My appointments" })).toBeVisible();
+  await context.setOffline(true);
+  await page.getByLabel("Search by name or skill").fill("Figma");
+  const discovery = page.getByRole("region", { name: "Explore demo experts" });
+  await expect(discovery.getByRole("heading", { level: 3 })).toHaveCount(1);
+  await discovery.getByRole("button", { name: "Save Đức Phúc", exact: true }).click();
+  await discovery.getByRole("button", { name: "Saved experts", exact: true }).click();
+  await discovery.getByRole("button", { name: "Choose Đức Phúc", exact: true }).click();
+  await page.getByRole("button", { name: /Figma prototype feedback/ }).click();
+  await page.getByRole("button", { name: "09:00", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm sample booking", exact: true }).click();
+  await expect(page.getByText("Your appointment was booked in this simulation.")).toBeVisible();
+  await page.getByRole("button", { name: "Expert", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Expert dashboard", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Simulate the end of the consultation" }).click();
+  await page.getByRole("button", { name: "Customer", exact: true }).click();
+  await page.getByLabel("Sample rating").selectOption("5");
+  await page.getByRole("button", { name: "Submit sample rating" }).click();
+  await page.getByRole("button", { name: "Start a new booking" }).click();
+  await page.getByText(/Appointment history/).click();
+  await expect(
+    page.getByText(/Đức Phúc · Figma prototype feedback · Completed · 5\/5/),
+  ).toBeVisible();
+  expect(await page.locator("body").evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    360,
+  );
+});
