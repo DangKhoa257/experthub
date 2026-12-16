@@ -1,6 +1,6 @@
 # ExpertHub
 
-ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. Version 1.1 uses Next.js App Router, TypeScript and Supabase with a responsive interface, a redesigned SVG identity and Vietnamese Inter typography.
+ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. It uses Next.js App Router, TypeScript and Supabase with a responsive interface, an original SVG identity and Vietnamese Inter typography.
 
 | Experience | What is implemented |
 | --- | --- |
@@ -9,13 +9,13 @@ ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors
 | Expert | Assigned appointments, eligible completion, profile and expertise editing, services, time slots, and simulated earnings. |
 | Administrator | Protected aggregate charts and moderation of expert and review publication. Privileged accounts are provisioned privately by a database operator. |
 
-The production preview runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use ranked keywords. Optional E5 inference and pgvector were verified in a separate loopback-only integration. See the [benchmark and replication steps](docs/AI_MATCHING.md).
+Production runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use multilingual E5 on demand with current Supabase services and available slots. Keyword recommendations remain visible when semantic matching is unavailable. See the [production measurements and benchmark](docs/AI_MATCHING.md#v140-production-verification).
 
 ## Demo and screenshots
 
-Open [ExpertHub v1.3.0](https://experthub-three.vercel.app) or try both roles in the [browser-only portfolio simulator](https://experthub-three.vercel.app/demo). The simulator uses fictional data and clears its session on reload. Reviewers with privately issued accounts can use booking conversations, notifications and saved experts. Expert profiles link to Demo Mode when direct booking is unavailable.
+Open [ExpertHub v1.4.0](https://experthub-three.vercel.app) or try both roles in the [browser-only portfolio simulator](https://experthub-three.vercel.app/demo). The simulator uses fictional data and clears its session on reload. Reviewers with privately issued accounts can use booking conversations, notifications and saved experts. Expert profiles link to Demo Mode when direct booking is unavailable.
 
-The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [v1.3 dashboard and messaging screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49724749143/artifacts/16964499232) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v130-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
+The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [v1.3 dashboard and messaging screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49724749143/artifacts/16964499232) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v140-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
 
 ## Run locally
 

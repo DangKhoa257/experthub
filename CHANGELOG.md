@@ -1,10 +1,11 @@
 # Changelog
 
-## v1.4 — Preview
+## v1.4.0 – 2026-12-16
 
 - Added bounded on-demand semantic inference with the pinned multilingual E5 model, first-party CPU execution and a transparent keyword fallback.
 - Added ranked cards with qualifying services and a separate simulated catalog and schedule for the isolated review deployment.
 - Added a 64-query Vietnamese and bilingual benchmark and reproducible HTTP performance and rate-limit probes.
+- Enabled E5 in the approved production build `42eb171` with live Supabase constraints and reviewer-only access. The existing database is compatible with the v1.3.0 rollback. [Release verification](docs/PROJECT_STATUS.md#status--v140-production)
 
 ## v1.3.0 – 2026-12-16
 

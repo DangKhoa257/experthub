@@ -1,5 +1,18 @@
 # Expert matching
 
+## v1.4.0 production verification
+
+The approved deployment `42eb171` enables on-demand E5 with the existing Production Supabase environment. Read-only verification found 72 published fictional profiles and 216 active future slots. All 72 profile content hashes matched the published vector index. The SQL and unaccented Figma requests ranked Bảo Ngọc and Đức Phúc respectively. Returned services met the requested category, budget, 30-minute duration and seven-day unreserved slot limit. An unrelated baking request and a request with impossible filters returned no profiles. [Live matching](https://experthub-three.vercel.app/experts?mode=match) · [Deployment](https://vercel.com/khoa-nox/experthub/8Vefv75TAMxDXeRCf4um5xaQwR5C)
+
+| Production sample | Result |
+| --- | --- |
+| First request with cold model | 6,187.9 ms HTTP round trip, 3,853.8 ms model initialization, 110.4 ms inference |
+| Same request with warm model (4 sequential) | 437.0 ms median HTTP round trip, 311.7–558.6 ms range, 13.4–16.6 ms inference |
+| Vercel function telemetry for the first request | Singapore (`sin1`), platform start reported as prewarmed, 5,114 ms execution, 2,180 ms CPU, 715 MB peak memory |
+| Four parallel requests after the sequential probe | Two HTTP 200 semantic responses and two HTTP 429 keyword responses |
+
+Chromium verified the keyword label and retained results with injected 429 and 503 responses. Live requests received HTTP 400 for oversized queries or bodies and HTTP 403 for a cross-site request. Per-process limits apply to one function instance at a time. These small smoke samples leave sustained capacity and tail latency under production load unmeasured. The six-second application deadline covers model work and excludes HTTP transit and catalog reads. [Runtime evidence and rollback](PROJECT_STATUS.md#status--v140-production)
+
 ## v1.4 hosted semantic preview
 
 The v1.4 candidate runs the same revision-pinned, MIT-licensed multilingual E5 Small INT8 model in an isolated Vercel Node function. The build verifies SHA-256 before packaging the weights and tokenizer. Runtime uses the JavaScript tokenizer and a CPU-only ONNX Runtime session with one thread. Normal landing and catalog requests do not invoke the model. At runtime no model download or external inference endpoint is needed.
@@ -43,7 +56,7 @@ Homepage search opens the catalog's recommendation mode. Category, budget, durat
 
 ## Model and hosting decision
 
-The [public ExpertHub preview](https://experthub-three.vercel.app) was verified to show ranked keyword recommendations with live booking constraints. Hosted semantic inference is disabled. The local E5 measurements and pgvector integration below describe loopback execution.
+The v1.3 production deployment served ranked keyword recommendations with live booking constraints. The historical E5 measurements and pgvector integration below describe loopback execution. The v1.4 production measurements appear above.
 
 | Candidate | License and Vietnamese | Size and outcome |
 | --- | --- | --- |
