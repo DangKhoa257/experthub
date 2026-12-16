@@ -10,7 +10,7 @@ export default async function ProfileLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  // Resolve missing profiles before the segment's streaming fallback can be sent.
+  // Validate the route using the same request-scoped lookup as the page.
   if (!(await loadExpert(slug))) notFound();
   return children;
 }

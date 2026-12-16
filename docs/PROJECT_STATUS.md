@@ -2,6 +2,12 @@
 
 The owner-preview branch adds the original ExpertHub mark, Vietnamese Inter typography, CSS motion, four working social links, and profile navigation feedback. The catalog now folds the active-services lookup into its existing public PostgREST request. It uses the same RLS policies and booking, authentication and matching paths. See [the design system](DESIGN_SYSTEM.md).
 
+The review deployment uses one Vercel region in Singapore alongside Supabase. On the same workstation, Chrome measured Quang Nam profile navigation from the home card over five fresh contexts per condition. Median click-to-heading for first and repeat visits was 3,888 / 3,896 ms on v1.0 and 831 / 34 ms on the v1.1 Singapore build. With 150 ms simulated network latency it was 3,899 / 3,869 ms on v1.0 and 819 / 34 ms on v1.1. Median DOM feedback appeared in 1 ms on the v1.1 build. These are lab measurements from different Vercel deployments and include server, network, and browser rendering time. Reproduce with `node scripts/measure-navigation.mjs URL OUTPUT_DIR`.
+
+Lighthouse 13.8.0 mobile measured Performance / Accessibility of 100 / 100 on the landing page, catalog, and Bảo Ngọc profile on the v1.1 Singapore build. The recorded v1.0 production baseline was 97 / 100, 99 / 100, and 95 / 100 respectively. v1.1 LCP was 937, 1,083, and 859 ms, with CLS 0 on each page. An initial Lighthouse run found that scroll reveal opacity reduced contrast on mobile, so scroll reveals now use movement alone.
+
+The production domain points to the v1.0 deployment. Vercel access to the v1.1 review URL requires a signed-in workspace member. A missing profile uses the localized not-found page in an interactive browser. With scripts disabled, the profile fallback offers a link back to the catalog.
+
 ---
 
 # Status — Phase 09 portfolio release
