@@ -1,6 +1,18 @@
 # Status — v1.5 review
 
-The review branch adds `/en` alongside the existing Vietnamese URLs, localized fictional catalog data, a persisted language switch, bilingual matching and localized SEO. Production remains on v1.4.0. The isolated preview uses only the fictional fixtures. Live Supabase settings and records are outside this milestone. See the [localized architecture](ARCHITECTURE.md#locales-and-discovery) and [matching probe](AI_MATCHING.md#v15-localized-inference).
+The review build `34642b9` adds `/en` alongside the existing Vietnamese URLs, localized fictional catalog data, a persisted language switch, bilingual matching and localized SEO. Production remains on v1.4.0. The isolated Preview uses only fictional fixtures and requires Vercel authentication. No live Supabase settings or records changed. [Review Preview](https://experthub-oo6yxok8y-khoa-nox.vercel.app/en) · [Deployment](https://vercel.com/khoa-nox/experthub/DhF2DRErtt9wRgVkxNMtwmUHuNix) · [Localized architecture](ARCHITECTURE.md#locales-and-discovery)
+
+The final Preview showed the English catalog title, the semantic recommendation label, and Bảo Ngọc with a qualifying service. Vercel recorded 1,704 ms and 649 MB peak memory for the cold function invocation. On the same API implementation in an earlier isolated deployment, two cold-model requests took 2,600.6–3,155.9 ms end to end and five warm calls measured p50 541.4 ms and p95 1,119.7 ms, with 660 MB maximum Vercel memory. The Preview runs without the live database. Chromium verified that keyword cards remain visible while inference runs and after HTTP 429 and 503. [Methods and sample limits](AI_MATCHING.md#v15-localized-inference)
+
+Both GitHub Actions workflows passed on `34642b9`. Product CI passed lint, formatting, type checking, production build, 15 unit tests, 128 pgTAP checks and 14 Chromium tests against disposable Supabase, including authentication, booking and private realtime messaging. Matching CI checked both languages, 72 English index fingerprints and vectors, local pgvector and bounded fallback. [Product CI](https://github.com/DangKhoa257/experthub/actions/runs/49751912271) · [Matching CI](https://github.com/DangKhoa257/experthub/actions/runs/49751912260) · [Responsive screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16978020011)
+
+| Mobile Lighthouse 13.8.0, exact review revision | Performance VI / EN | Accessibility VI / EN | LCP VI / EN | CLS VI / EN |
+| --- | ---: | ---: | ---: | ---: |
+| Landing | 100 / 100 | 100 / 100 | 676 / 616 ms | 0 / 0 |
+| Catalog | 100 / 100 | 100 / 100 | 903 / 902 ms | 0 / 0 |
+| Bảo Ngọc profile | 100 / 77 | 100 / 100 | 694 / 3,317 ms | 0 / 0.304 |
+
+The English profile reached 100 Performance with CLS 0 on the preceding CI run. The final run's trace attributed the measured shift to movement of the footer and did not identify the trigger. Reproduce that profile measurement against a production-mode app connected to disposable Supabase, using the Lighthouse command in the CI workflow, before any promotion. Live crawler indexing, public social link unfurls, and production E5 latency are still to be verified after release approval. [Final Lighthouse artifact](https://github.com/DangKhoa257/experthub/actions/runs/49751912271/artifacts/16976049214) · [Preceding run](https://github.com/DangKhoa257/experthub/actions/runs/49751458084)
 
 ---
 

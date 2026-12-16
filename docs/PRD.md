@@ -1,5 +1,5 @@
 # Product requirements — v0.1
-Working name ExpertHub (not trademark-cleared; use configurable brand constants). Purpose: a demonstrable, non-commercial portfolio product, not a live marketplace. Primary audience: Vietnamese students, professionals, small-business operators seeking practical advice; fictional experts. Public UI Vietnamese first, English localization planned but not a release blocker. VND integer amounts; Asia/Ho_Chi_Minh display; UTC storage. Zero paid infrastructure target; do not assume quotas are guaranteed.
+Working name ExpertHub (not trademark-cleared; use configurable brand constants). The non-commercial portfolio demonstrates how students, professionals, and small-business operators can discover fictional experts. Vietnamese is the default language. English is part of v1.5 acceptance. The application stores integer VND amounts and UTC times and displays appointment times in Asia/Ho_Chi_Minh. The infrastructure target is zero paid services, subject to free-tier quotas.
 
 ## v1.5 acceptance
 
