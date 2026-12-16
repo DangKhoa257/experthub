@@ -8,9 +8,12 @@
   "scripts": {
     "matching:model": "node scripts/download-matching-model.mjs",
     "matching:benchmark": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-matching.mjs",
+    "matching:snapshot": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-matching-snapshot.mjs",
+    "matching:v14": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate-matching-v14.mjs",
     "matching:embeddings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-matching-vectors.mjs",
     "matching:local": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/matching-local.mjs",
     "dev": "next dev",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/download-matching-model.mjs --if-hosted",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -23,9 +26,11 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",
+    "@huggingface/tokenizers": "0.2.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "next": "16.5.1",
+    "onnxruntime-node": "1.30.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -6,12 +6,18 @@ on:
     paths:
       - "fixtures/matching/queries.json"
       - "fixtures/matching/release-queries.json"
+      - "fixtures/matching/v14-*.json"
       - "src/lib/matching.ts"
+      - "src/lib/e5-engine.ts"
+      - "src/lib/hosted-ranking.ts"
       - "scripts/*matching*.mjs"
       - ".github/workflows/matching-benchmark.yml"
 
 permissions:
   contents: read
+
+env:
+  ONNXRUNTIME_NODE_INSTALL: skip
 
 jobs:
   benchmark:
@@ -34,6 +40,12 @@ jobs:
         with:
           version: "3.6.0"
       - run: npm ci
+      - run: npm run matching:v14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-v14
+          path: .matching-local/v14-results.json
+          include-hidden-files: true
       - name: Verify real embeddings, pgvector and fallback
         shell: bash
         run: |
@@ -57,3 +69,16 @@ jobs:
           wait "$worker_pid" || true
           curl --fail --silent "$check_url" -o "$RUNNER_TEMP/matching-fallback.html"
           grep -q 'Gợi ý theo từ khóa (không dùng AI)' "$RUNNER_TEMP/matching-fallback.html"
+      - name: Verify the hosted CPU endpoint with an isolated preview
+        shell: bash
+        run: |
+          export EXPERTHUB_ISOLATED_PREVIEW=true EXPERTHUB_MATCHING_FIXTURES=true EXPERTHUB_HOSTED_SEMANTIC=true
+          npm run build
+          npm run start -- --hostname localhost --port 3014 > "$RUNNER_TEMP/e5-http.log" 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3014/ -o /dev/null
+          node scripts/probe-matching-v14.mjs http://localhost:3014 .matching-local/v14-http-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-v14-http
+          path: .matching-local/v14-http-ci.json
+          include-hidden-files: true

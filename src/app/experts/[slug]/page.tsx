@@ -72,9 +72,11 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <small>{service.duration_minutes} phút</small>
-                  <Link className="textlink" href={`/book/${slug}?service=${service.id}`}>
-                    Xem lịch trống
-                  </Link>
+                  {expert.id && (
+                    <Link className="textlink" href={`/book/${slug}?service=${service.id}`}>
+                      Xem lịch trống
+                    </Link>
+                  )}
                 </div>
                 <strong>{money(service.price_vnd)}</strong>
               </div>

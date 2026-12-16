@@ -1,0 +1,270 @@
+{
+  "tuning": [
+    [
+      "Từ bảng dữ liệu thô làm sao để xây báo cáo cho sếp?",
+      {},
+      { "bao-ngoc": 3, "demo-data-ai-01": 2, "demo-data-ai-06": 2 }
+    ],
+    [
+      "Frontend scroll bị giật trên trang dài, muốn tìm nguyên nhân",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-08": 3, "tuan-kiet": 2 }
+    ],
+    [
+      "toi sap thuyet trinh truoc nhieu nguoi va hay run",
+      {},
+      { "demo-nghe-nghiep-07": 3, "demo-nghe-nghiep-04": 2 }
+    ],
+    [
+      "Customer discovery và định giá gói dịch vụ B2B",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-01": 3, "demo-kinh-doanh-04": 2, "demo-kinh-doanh-05": 2 }
+    ],
+    [
+      "Giúp tôi phân nhóm người mua để làm bản tin qua email",
+      {},
+      { "demo-marketing-05": 3, "demo-marketing-02": 2 }
+    ],
+    [
+      "Hand-off file thiết kế và bộ component dùng chung",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-04": 3, "demo-thiet-ke-01": 2, "duc-phuc": 1 }
+    ],
+    [
+      "Tôi muốn làm hồ sơ xin việc để chuyển nghề, budget nhỏ",
+      { "category": "nghe-nghiep", "maxPrice": 350000, "duration": 30, "days": 7 },
+      { "phuong-thao": 3, "ha-linh": 2, "demo-nghe-nghiep-03": 2 }
+    ],
+    ["Chữa lò nướng mất nhiệt trong bếp", {}, {}],
+    ["Dự báo kết quả xổ số chiều nay", {}, {}],
+    ["Phân tích đẹp xấu của món bánh, tôi muốn công thức", {}, {}],
+    ["Phỏng vấn", { "category": "data-ai", "maxPrice": 10000 }, {}],
+    ["Công nghệ nào xử lý sỏi thận tốt nhất?", {}, {}]
+  ],
+  "heldOut": [
+    [
+      "Báo cáo bán hàng nên chọn các chỉ số nào và trình bày sao cho dễ đọc?",
+      {},
+      { "bao-ngoc": 3, "demo-data-ai-01": 3, "demo-data-ai-06": 2 }
+    ],
+    [
+      "ETL giữa hai hệ thống, dữ liệu trùng và thường bị lệch kiểu",
+      { "category": "data-ai" },
+      { "demo-data-ai-03": 3, "demo-data-ai-08": 2 }
+    ],
+    [
+      "uoc luong so don thang sau tu lich su ban hang",
+      { "category": "data-ai" },
+      { "demo-data-ai-10": 3, "demo-data-ai-07": 2 }
+    ],
+    [
+      "Tôi cần đặt metric cho funnel onboarding và retention",
+      { "category": "data-ai" },
+      { "demo-data-ai-02": 3, "demo-data-ai-05": 1 }
+    ],
+    [
+      "SQL joins làm dashboard doanh thu đếm một đơn thành nhiều dòng",
+      { "category": "data-ai", "maxPrice": 400000, "duration": 30, "days": 7 },
+      { "bao-ngoc": 3, "demo-data-ai-08": 2, "demo-data-ai-01": 1 }
+    ],
+    [
+      "Tôi phải copy số liệu sang báo cáo mỗi sáng, muốn cho máy làm thay",
+      { "category": "data-ai" },
+      { "demo-data-ai-09": 3, "demo-data-ai-04": 2, "demo-data-ai-06": 1 }
+    ],
+    [
+      "Python cho nguoi moi muon theo nghe phan tich du lieu",
+      { "category": "data-ai", "maxPrice": 450000, "duration": 30 },
+      { "minh-anh": 3, "bao-ngoc": 2 }
+    ],
+    [
+      "Đánh giá khác biệt giữa hai nhóm khách từ một mẫu nhỏ",
+      { "category": "data-ai" },
+      { "demo-data-ai-05": 3, "demo-data-ai-02": 2 }
+    ],
+    [
+      "Site chỉ chạy tốt trên máy mình, cần pipeline đóng gói và phát hành",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-04": 3, "demo-cong-nghe-01": 2 }
+    ],
+    [
+      "Testing giao tiếp giữa service và client khi đổi phiên bản API",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-03": 3, "demo-cong-nghe-06": 2, "gia-huy": 1 }
+    ],
+    [
+      "chon cach chia module cho nhom lap trinh de lai ma de bao tri",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-07": 3, "gia-huy": 2, "demo-cong-nghe-10": 1 }
+    ],
+    [
+      "The homepage is slow on a cheap phone, can we improve Web Vitals?",
+      { "category": "cong-nghe", "maxPrice": 500000, "duration": 30 },
+      { "demo-cong-nghe-08": 3, "tuan-kiet": 2, "demo-cong-nghe-01": 1 }
+    ],
+    [
+      "Bàn phím và screen reader không dùng được menu trên web",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-09": 3, "demo-cong-nghe-06": 2 }
+    ],
+    [
+      "React va TypeScript: tach component lon thanh nhieu phan",
+      { "category": "cong-nghe", "duration": 60, "maxPrice": 650000, "days": 7 },
+      { "tuan-kiet": 3, "demo-cong-nghe-01": 2 }
+    ],
+    [
+      "Server cần xử lý nhiều người dùng đồng thời, nên tách service thế nào?",
+      { "category": "cong-nghe" },
+      { "gia-huy": 3, "demo-cong-nghe-02": 2, "demo-cong-nghe-07": 2 }
+    ],
+    [
+      "Website không lên kết quả tìm kiếm dù đã đăng nhiều bài",
+      { "category": "marketing", "maxPrice": 450000 },
+      { "my-duyen": 3, "demo-marketing-01": 3, "demo-marketing-08": 1 }
+    ],
+    [
+      "Startup chưa biết khách hàng nghĩ gì, muốn phỏng vấn trước khi quảng bá",
+      { "category": "marketing" },
+      { "demo-marketing-07": 3, "demo-marketing-04": 2 }
+    ],
+    [
+      "viet gi tren landing page de nguoi doc hieu san pham",
+      { "category": "marketing" },
+      { "demo-marketing-02": 3, "my-duyen": 2, "demo-marketing-04": 2 }
+    ],
+    [
+      "Định vị cho nhãn hàng mới để mọi người nhớ tên",
+      { "category": "marketing" },
+      { "thanh-vy": 3, "demo-marketing-03": 3, "demo-marketing-10": 2 }
+    ],
+    [
+      "Need a dashboard to compare campaign ROI and track attribution",
+      { "category": "marketing" },
+      { "demo-marketing-09": 3, "demo-marketing-06": 2 }
+    ],
+    [
+      "Chọn kênh truyền thông phù hợp khi ngân sách truyền thông hạn chế",
+      { "category": "marketing" },
+      { "demo-marketing-10": 3, "demo-marketing-07": 2 }
+    ],
+    [
+      "Làm sao để biến khách đã mua thành cộng đồng quay lại đều?",
+      { "category": "marketing" },
+      { "demo-marketing-06": 3, "demo-marketing-03": 2 }
+    ],
+    [
+      "Thử cách ra giá khác nhau để biết khách sẵn sàng trả bao nhiêu",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-01": 3, "demo-kinh-doanh-08": 2, "quang-nam": 1 }
+    ],
+    [
+      "Toi co y tuong, lam sao kiem chung truoc khi mo cong ty",
+      { "category": "kinh-doanh", "maxPrice": 500000, "duration": 30 },
+      { "demo-kinh-doanh-07": 3, "demo-kinh-doanh-04": 2 }
+    ],
+    [
+      "B2B sales pipeline từ lần liên hệ đầu đến ký hợp đồng",
+      { "category": "kinh-doanh", "maxPrice": 400000, "duration": 30, "days": 7 },
+      { "demo-kinh-doanh-05": 3, "demo-kinh-doanh-04": 1 }
+    ],
+    [
+      "Nhóm thường bàn giao chậm, muốn chuẩn hóa SOP để bớt việc lặp",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-09": 3, "demo-kinh-doanh-03": 2, "khanh-toan": 2 }
+    ],
+    [
+      "Từ thu phí theo dự án sang subscription, cần xem lại business model",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-06": 3, "demo-kinh-doanh-03": 2, "demo-kinh-doanh-01": 1 }
+    ],
+    [
+      "Chuẩn bị các mốc cho ngày mở bán và các việc sau khi ra mắt",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-10": 3, "demo-kinh-doanh-07": 2 }
+    ],
+    [
+      "Đọc giúp bản résumé để mô tả thành tựu rõ hơn trước khi nộp đơn",
+      { "category": "nghe-nghiep", "maxPrice": 350000, "duration": 30 },
+      { "ha-linh": 3, "phuong-thao": 3 }
+    ],
+    [
+      "Lương đề nghị thấp hơn kỳ vọng, cần tập nói chuyện với HR",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-05": 3, "demo-nghe-nghiep-02": 2 }
+    ],
+    [
+      "da lam van phong lau nam nhung muon tim mot nganh khac",
+      { "category": "nghe-nghiep" },
+      { "phuong-thao": 3, "demo-nghe-nghiep-03": 3, "demo-nghe-nghiep-10": 2 }
+    ],
+    [
+      "Roleplay trả lời câu hỏi khó trong buổi interview",
+      { "category": "nghe-nghiep", "duration": 60, "maxPrice": 550000 },
+      { "ha-linh": 3, "phuong-thao": 3 }
+    ],
+    [
+      "Tôi mới được giao quản lý người, chưa biết trao đổi khi nhân viên sai sót",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-06": 3, "demo-nghe-nghiep-09": 2 }
+    ],
+    [
+      "Muốn xây lộ trình học trong sáu tháng để vào nghề mới",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-10": 3, "demo-nghe-nghiep-07": 2, "phuong-thao": 2 }
+    ],
+    [
+      "User research: how to turn five interviews into actionable themes",
+      { "category": "thiet-ke", "maxPrice": 400000 },
+      { "demo-thiet-ke-02": 3, "hoang-long": 3, "demo-thiet-ke-09": 1 }
+    ],
+    [
+      "prototype tren figma de thu luong dat lich tren dien thoai",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-09": 3, "duc-phuc": 2, "demo-thiet-ke-01": 2 }
+    ],
+    [
+      "Nhóm dùng nút bấm và màu khác nhau ở từng màn, muốn thống nhất",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-04": 3, "demo-thiet-ke-01": 2 }
+    ],
+    [
+      "Tìm người góp ý case study thiết kế trong hồ sơ ứng tuyển",
+      { "category": "thiet-ke", "maxPrice": 400000, "duration": 30 },
+      { "demo-thiet-ke-10": 3, "hoang-long": 3, "duc-phuc": 1 }
+    ],
+    [
+      "Tôi cần microcopy tiếng Việt cho màn đăng ký bị lỗi",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-07": 3, "demo-thiet-ke-04": 2 }
+    ],
+    [
+      "Usability test để xem khách có hiểu nút thanh toán không",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-08": 3, "demo-thiet-ke-05": 2 }
+    ],
+    ["Lịch thi đấu bóng đá nam cuối tuần này", {}, {}],
+    ["Trẻ sốt cao thì dùng bao nhiêu thuốc hạ sốt?", {}, {}],
+    ["Dạy tôi cách tự làm bánh mì vỏ giòn ở nhà", {}, {}],
+    ["Thiết kế chế độ ăn cho chó vừa phẫu thuật", {}, {}],
+    ["Phân tích dữ liệu có thể cho biết số đề nào sẽ trúng không?", {}, {}],
+    ["Xem ngày đẹp nhập trạch theo giờ sinh của tôi", {}, {}],
+    ["Tìm nhạc sĩ phối khí một bản nhạc cổ điển cho dàn kèn", {}, {}],
+    ["Hướng dẫn sửa xe máy không nổ sau khi đi mưa", {}, {}],
+    [
+      "React tối đa 50 nghìn",
+      { "category": "cong-nghe", "maxPrice": 50000, "duration": 30, "days": 7 },
+      {}
+    ],
+    [
+      "Thử Figma trong một buổi 60 phút",
+      { "category": "thiet-ke", "maxPrice": 400000, "duration": 60, "days": 7 },
+      {}
+    ],
+    [
+      "Cần buổi 60 phút xem hồ sơ nghề nghiệp trong tuần",
+      { "category": "nghe-nghiep", "duration": 60, "maxPrice": 350000, "days": 7 },
+      {}
+    ],
+    ["qqwxx zzzpqp", {}, {}]
+  ]
+}

@@ -1,5 +1,40 @@
 # Expert matching
 
+## v1.4 hosted semantic preview
+
+The v1.4 candidate runs the same revision-pinned, MIT-licensed multilingual E5 Small INT8 model in an isolated Vercel Node function. The build verifies SHA-256 before packaging the weights and tokenizer. Runtime uses the JavaScript tokenizer and a CPU-only ONNX Runtime session with one thread. Normal landing and catalog requests do not invoke the model. At runtime no model download or external inference endpoint is needed.
+
+The query endpoint embeds text alone, caps it at 300 characters and rejects cross-site browser requests. There is one inference in flight per process. Per-instance limits are 12 requests per minute for a hashed IP bucket and 30 overall. These are local guardrails, so they are not distributed quota or abuse counters. The model has a six-second application deadline. The page renders keyword results first and retains that fallback if inference times out, returns unavailable, or is rate-limited. The interface labels semantic results and reports empty sets plainly.
+
+The model vectors come from a versioned index of the 72 fictional profiles. Each record stores a content hash that must match the exact public title, skills and biography used for encoding. A stale or missing candidate triggers keyword fallback. Production reads current service, price, profile publication and unreserved slot data before ranking. Only services satisfying all constraints are returned. The isolated preview uses synthetic dates and a seeded catalog, visibly marked as unbookable. The existing local E5 and pgvector path remains supported. Deployment requires no production database migration or vector writes.
+
+### Architecture comparison
+
+| Option | Evidence and trade-offs |
+| --- | --- |
+| Vercel Node CPU E5 | Selected. The model and tokenizers total 135.39 MB; locally traced function files totaled 195.30 MiB on Windows x64. The package is built from pinned files, avoiding Hobby's 100 MB CLI source upload cap. Hobby specifies a 250 MB uncompressed function limit, default 2 GB / 1 vCPU, and monthly inclusions of 4 CPU hours, 360 GB-hours memory, 1M invocations and 100 GB fast data transfer. Exact independent process limits are not an organization-wide spending cap. [Function limits](https://vercel.com/docs/functions/limitations) · [Hobby](https://vercel.com/docs/plans/hobby) · [Usage limits](https://vercel.com/docs/limits) |
+| Browser Transformers.js WASM / WebGPU | Uses the same model license and can keep query encoding on-device. The pinned Q8 model and tokenizer alone require about 135 MB on first use; the WASM loader/runtime and JS bundle add more. For the pinned local dependencies, the standard threaded WASM binary is 14.26 MB and the minified browser JS is 0.46 MB. WebGPU acceleration depends on browser, driver and device, so a GPU result cannot represent WASM mobile behavior. Browser cold start, device RAM and transfer were not measured on mobile. [Transformers.js](https://huggingface.co/docs/transformers.js/index) · [WebGPU](https://huggingface.co/docs/transformers.js/en/guides/webgpu) |
+| Cloudflare Workers AI BGE-M3 | Workers Free allows 10,000 neurons daily and fails once quota is reached. The MIT-licensed multilingual model has 1,024 dimensions, so the existing 384-dimensional E5 vectors are incompatible. Cloudflare would receive query text and add provider-network latency. Its published inference terms describe no training and default zero retention, with stated exceptions. No Workers account, calls or observed hosted latency were needed for this comparison. [Model](https://developers.cloudflare.com/workers-ai/models/bge-m3/) · [License](https://huggingface.co/BAAI/bge-m3) · [Pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Data use](https://developers.cloudflare.com/workers-ai/platform/data-usage/) |
+
+### New Vietnamese and bilingual benchmark
+
+The 64 new cases comprise 12 tuning and 52 independent held-out queries (40 positive and 12 negative). Labels were written against the fictional seed catalog before scoring. The tuning grid minimizes false positives, then maximizes recall and nDCG. It selected 60% cosine weight, a 0.82 floor with lexical evidence and 0.83 otherwise. A false positive is a negative query with any returned profile. The scores are ranking signals, never displayed as probabilities.
+
+| Held-out method | Recall@5 | MRR@5 | nDCG@5 | False positives | Violations | Warm median / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Keyword | 0.1208 | 0.1688 | 0.1222 | 2/12 (16.7%) | 0 | 0.40 / 2.00 ms |
+| Existing E5 hybrid | 0.2875 | 0.3800 | 0.2984 | 2/12 (16.7%) | 0 | 5.23 / 7.71 ms |
+| E5 cosine baseline | 0.6125 | 0.6187 | 0.5366 | 6/12 (50.0%) | 0 | 5.23 / 7.73 ms |
+| v1.4 conservative hybrid | 0.2542 | 0.3625 | 0.2841 | 1/12 (8.3%) | 0 | 4.14 / 5.85 ms |
+
+The selected policy cuts negative matches in this small test at the expense of relevance versus the previous E5 hybrid. It still matched one irrelevant request. The benchmark does not establish general Vietnamese relevance. Exact inputs and ranks are in the [new labels](../fixtures/matching/v14-queries.json) and [raw results](../fixtures/matching/v14-results.json). The [historical](../fixtures/matching/results.json) and [release](../fixtures/matching/release-results.json) benchmark records are unchanged.
+
+On Node 24.24.0 and Windows x64, cold native model initialization took 604 ms and peak process RSS was 591.18 MiB before loading the comparison engine. Query-vector cosine parity against the legacy E5 engine was 1.0000 at four decimal places. In a separate localhost HTTP run, first request round trip was 999.5 ms and five warm observations had median 12.1 ms and max 15.2 ms. A four-request burst yielded two semantic responses and two 503 fallbacks with one inference slot. The per-IP limit returned 429. These are workstation measurements and exclude live Supabase and Vercel network round trips. [HTTP measurements](../fixtures/matching/v14-http.json)
+
+Reproduce using Node 24.24.0 with `npm ci` (set `ONNXRUNTIME_NODE_INSTALL=skip`), the legacy comparison dependency from the instructions below, and `npm run matching:model`. Run `npm run matching:snapshot` to regenerate the index and `npm run matching:v14` to record a new comparison without rewriting the published report. For the HTTP probe, build and start with `EXPERTHUB_HOSTED_SEMANTIC=true EXPERTHUB_ISOLATED_PREVIEW=true EXPERTHUB_MATCHING_FIXTURES=true`, then run `node scripts/probe-matching-v14.mjs http://localhost:3014` on a fresh instance.
+
+---
+
 Homepage search opens the catalog's recommendation mode. Category, budget, duration and the live unreserved slot horizon are structured filters. A qualifying service must meet all constraints together. The default horizon is 30 days, with a seven-day option. Free text provides relevance only. The top five cards show actual matched tags (when present), service prices and the next open time for each matching duration. Ordinary catalog search remains available.
 
 ## Model and hosting decision

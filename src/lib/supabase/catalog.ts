@@ -5,6 +5,7 @@ import { cache } from "react";
 import { categories, experts, type Expert } from "@/lib/experts";
 import { supabaseConfig } from "./config";
 import type { Database } from "./database.types";
+import { matchingFixtureCatalog, matchingFixtureEnabled } from "./matching-fixture";
 
 type Service = Pick<
   Database["public"]["Tables"]["services"]["Row"],
@@ -25,6 +26,9 @@ export function publicClient() {
 
 async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
   const client = publicClient();
+  if (!client && matchingFixtureEnabled()) {
+    return matchingFixtureCatalog().filter(({ slug }) => !slugs || slugs.includes(slug));
+  }
   if (!client)
     return experts
       .filter(({ slug }) => !slugs || slugs.includes(slug))

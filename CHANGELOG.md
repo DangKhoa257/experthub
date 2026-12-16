@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4 — Preview
+
+- Added bounded on-demand semantic inference with the pinned multilingual E5 model, first-party CPU execution and a transparent keyword fallback.
+- Added ranked cards with qualifying services and a separate simulated catalog and schedule for the isolated review deployment.
+- Added a 64-query Vietnamese and bilingual benchmark and reproducible HTTP performance and rate-limit probes.
+
 ## v1.3.0 – 2026-12-16
 
 - Added booking conversations with private Realtime updates, search, message history, read receipts and retry.

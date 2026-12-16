@@ -1,12 +1,14 @@
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { modelId, validVector } from "../src/lib/matching-model.ts";
 export { modelId, modelRevision, modelVersion } from "../src/lib/matching-model.ts";
 
 export async function loadEmbedder() {
   const require = createRequire(new URL("../.matching-local/package.json", import.meta.url));
-  const { pipeline, env } = await import(require.resolve("@huggingface/transformers"));
+  const { pipeline, env } = await import(
+    pathToFileURL(require.resolve("@huggingface/transformers")).href
+  );
   env.allowRemoteModels = false;
   env.localModelPath = fileURLToPath(new URL("../.matching-local/models/", import.meta.url));
   const engine = await pipeline("feature-extraction", modelId, {

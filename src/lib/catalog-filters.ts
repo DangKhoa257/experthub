@@ -10,7 +10,7 @@ export function filterCatalog(
   const matching = experts.flatMap((expert) => {
     if (skill && !expert.tags.some((tag) => normalize(tag).includes(skill))) return [];
     if (!expert.services.length) return filters.duration || availability ? [] : [expert];
-    const openDurations = expert.id ? availability?.get(expert.id) : undefined;
+    const openDurations = availability?.get(expert.id ?? expert.slug);
     const services = expert.services.filter(
       (service) =>
         (!filters.duration || service.duration_minutes === filters.duration) &&

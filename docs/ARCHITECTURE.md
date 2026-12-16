@@ -23,6 +23,8 @@ The catalog reads fictional published profiles and active services. The landing 
 
 Recommendations filter by category, available duration, budget and time horizon before ranking. A qualifying service must satisfy all constraints together. Keyword ranking is always available for a configured catalog. The optional local E5 ONNX worker accepts only matching queries over loopback. The database uses pgvector with a model version and a hash of public expert content. Missing vectors, stale fingerprints and timeout trigger the keyword fallback. See [reproduction and evaluation](AI_MATCHING.md).
 
+The v1.4 preview adds a separate Node route for CPU inference. The catalog renders keyword matches while the route loads independently. The endpoint rechecks constraints and hashes current public profile content before scoring against the versioned E5 index. The tokenizer and ONNX model are verified during the build and are absent from browser payloads. Bookings and other private data stay outside inference. The isolated deployment uses simulated availability only; enabling production requires owner approval.
+
 ## Accounts, booking and management
 
 Next.js Proxy refreshes Supabase sessions. Protected pages verify the user with Auth and fetch the caller's role under RLS. Account cookies are HttpOnly and SameSite=Lax and use Secure over HTTPS. Auth email permits a fixed site origin, accepted token types and an explicit confirmation POST. The optional return URL accepts only an internal checkout path with validated identifiers.

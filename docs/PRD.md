@@ -31,3 +31,10 @@ A fresh user can discover, match, book, cancel and review a completed test booki
 - Signed-in users can add or remove their own saved experts and find published profiles in their saved list.
 - The public portfolio simulator demonstrates messaging, notifications and favorites entirely in the browser. Reload clears the simulation.
 - Exercise private channel authorization, independent browser sessions, retry idempotency, offline catch-up, mobile layouts and ownership in a disposable stack. Keep reviewer-only production on v1.2.0 before approval.
+
+## v1.4 preview acceptance
+
+- Run actual Vietnamese multilingual semantic inference for an explicit request without loading a model on the homepage or exposing confidence percentages.
+- Show up to five ranked fictional profiles with factual service explanations. Category, budget, duration and availability must all hold. Show empty results for insufficient evidence and preserve a named keyword fallback for timeout, unsupported runtime or rate limits.
+- Verify quality on separated tuning and independent bilingual, unaccented, unrelated and hard-constraint cases. Publish the baseline comparison, latency, memory, bundle and concurrency evidence without replacing historical results.
+- Keep the Preview database-isolated and clearly label simulated availability. Keep production on v1.3.0 until approval.

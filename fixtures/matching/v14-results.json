@@ -1,0 +1,4886 @@
+{
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:q8:v1",
+  "tuningSize": 12,
+  "heldOutSize": 52,
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "threads": 1
+  },
+  "native": {
+    "loadMs": 603.7827,
+    "firstInferenceMs": 7.7486,
+    "peakRssMiB": 591.1758
+  },
+  "legacy": {
+    "loadMs": 1708.1977,
+    "firstInferenceMs": 5.9817,
+    "minQueryCosineWithNative": 1
+  },
+  "shippedSettings": {
+    "weight": 0.6,
+    "floor": 0.82,
+    "weakFloor": 0.83
+  },
+  "tuningWinner": {
+    "weight": 0.6,
+    "floor": 0.82,
+    "weakFloor": 0.83
+  },
+  "trials": [
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.82,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7143,
+        "ndcgAt5": 0.5219,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.5798,
+        "p95Ms": 12.9857
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.82,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7143,
+        "ndcgAt5": 0.5219,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.58,
+        "p95Ms": 12.9855
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.82,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5476,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5278,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.5799,
+        "p95Ms": 12.9854
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.82,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.1667,
+        "mrrAt5": 0.3571,
+        "ndcgAt5": 0.1534,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.58,
+        "p95Ms": 12.9856
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.82,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.1667,
+        "mrrAt5": 0.3571,
+        "ndcgAt5": 0.1534,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.5797,
+        "p95Ms": 12.9853
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.82,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.1667,
+        "mrrAt5": 0.3571,
+        "ndcgAt5": 0.1534,
+        "falsePositives": 1,
+        "negatives": 5,
+        "falsePositiveRate": 0.2,
+        "constraintViolations": 0,
+        "medianMs": 5.5818,
+        "p95Ms": 12.9877
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.73,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5894,
+        "p95Ms": 13.0035
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.76,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5809,
+        "p95Ms": 12.9859
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.79,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5803,
+        "p95Ms": 12.9862
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.73,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5834,
+        "p95Ms": 12.988
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.76,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5815,
+        "p95Ms": 12.9879
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.79,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6188,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5827,
+        "p95Ms": 12.9887
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.73,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5811,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5837,
+        "p95Ms": 12.9882
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.76,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5811,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5813,
+        "p95Ms": 12.986
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.79,
+        "weakFloor": 0.83
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5811,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5802,
+        "p95Ms": 12.9857
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.73,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5882,
+        "p95Ms": 12.992
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.76,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5808,
+        "p95Ms": 12.9856
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.79,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5802,
+        "p95Ms": 12.9861
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.73,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5834,
+        "p95Ms": 12.9878
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.76,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5806,
+        "p95Ms": 12.9856
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.79,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.2599,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5828,
+        "p95Ms": 12.989
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.73,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.4286,
+        "ndcgAt5": 0.2206,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5837,
+        "p95Ms": 12.988
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.76,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.4286,
+        "ndcgAt5": 0.2206,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5808,
+        "p95Ms": 12.9859
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.79,
+        "weakFloor": 0.86
+      },
+      "metrics": {
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.4286,
+        "ndcgAt5": 0.2206,
+        "falsePositives": 2,
+        "negatives": 5,
+        "falsePositiveRate": 0.4,
+        "constraintViolations": 0,
+        "medianMs": 5.5821,
+        "p95Ms": 12.9859
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.73,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.6005,
+        "p95Ms": 13.0124
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.76,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5818,
+        "p95Ms": 12.9894
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.6,
+        "floor": 0.79,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5809,
+        "p95Ms": 12.989
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.73,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5814,
+        "p95Ms": 12.989
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.76,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5849,
+        "p95Ms": 12.9922
+      }
+    },
+    {
+      "settings": {
+        "weight": 0.8,
+        "floor": 0.79,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.6667,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.6492,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5836,
+        "p95Ms": 12.993
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.73,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5659,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5812,
+        "p95Ms": 12.989
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.76,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5659,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5848,
+        "p95Ms": 12.9942
+      }
+    },
+    {
+      "settings": {
+        "weight": 1,
+        "floor": 0.79,
+        "weakFloor": 0.8
+      },
+      "metrics": {
+        "recallAt5": 0.5952,
+        "mrrAt5": 0.7857,
+        "ndcgAt5": 0.5659,
+        "falsePositives": 3,
+        "negatives": 5,
+        "falsePositiveRate": 0.6,
+        "constraintViolations": 0,
+        "medianMs": 5.5808,
+        "p95Ms": 12.9892
+      }
+    }
+  ],
+  "heldOut": {
+    "keyword": {
+      "metrics": {
+        "recallAt5": 0.1208,
+        "mrrAt5": 0.1688,
+        "ndcgAt5": 0.1222,
+        "falsePositives": 2,
+        "negatives": 12,
+        "falsePositiveRate": 0.1667,
+        "constraintViolations": 0,
+        "medianMs": 0.4013,
+        "p95Ms": 1.9954
+      },
+      "records": [
+        {
+          "query": "Báo cáo bán hàng nên chọn các chỉ số nào và trình bày sao cho dễ đọc?",
+          "filters": {},
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-01": 3,
+            "demo-data-ai-06": 2
+          },
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 2.1587
+        },
+        {
+          "query": "ETL giữa hai hệ thống, dữ liệu trùng và thường bị lệch kiểu",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-03": 3,
+            "demo-data-ai-08": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4562
+        },
+        {
+          "query": "uoc luong so don thang sau tu lich su ban hang",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-10": 3,
+            "demo-data-ai-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4219
+        },
+        {
+          "query": "Tôi cần đặt metric cho funnel onboarding và retention",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-02": 3,
+            "demo-data-ai-05": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3779
+        },
+        {
+          "query": "SQL joins làm dashboard doanh thu đếm một đơn thành nhiều dòng",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-08": 2,
+            "demo-data-ai-01": 1
+          },
+          "ranked": ["bao-ngoc"],
+          "eligible": 7,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3064
+        },
+        {
+          "query": "Tôi phải copy số liệu sang báo cáo mỗi sáng, muốn cho máy làm thay",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-09": 3,
+            "demo-data-ai-04": 2,
+            "demo-data-ai-06": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4104
+        },
+        {
+          "query": "Python cho nguoi moi muon theo nghe phan tich du lieu",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 450000,
+            "duration": 30
+          },
+          "labels": {
+            "minh-anh": 3,
+            "bao-ngoc": 2
+          },
+          "ranked": ["bao-ngoc", "minh-anh"],
+          "eligible": 8,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3663
+        },
+        {
+          "query": "Đánh giá khác biệt giữa hai nhóm khách từ một mẫu nhỏ",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-05": 3,
+            "demo-data-ai-02": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4221
+        },
+        {
+          "query": "Site chỉ chạy tốt trên máy mình, cần pipeline đóng gói và phát hành",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-04": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4152
+        },
+        {
+          "query": "Testing giao tiếp giữa service và client khi đổi phiên bản API",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-03": 3,
+            "demo-cong-nghe-06": 2,
+            "gia-huy": 1
+          },
+          "ranked": ["demo-cong-nghe-06", "demo-cong-nghe-03"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7895959410076381,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4181
+        },
+        {
+          "query": "chon cach chia module cho nhom lap trinh de lai ma de bao tri",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-07": 3,
+            "gia-huy": 2,
+            "demo-cong-nghe-10": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4009
+        },
+        {
+          "query": "The homepage is slow on a cheap phone, can we improve Web Vitals?",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-cong-nghe-08": 3,
+            "tuan-kiet": 2,
+            "demo-cong-nghe-01": 1
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 8,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.31939394323979897,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3379
+        },
+        {
+          "query": "Bàn phím và screen reader không dùng được menu trên web",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-09": 3,
+            "demo-cong-nghe-06": 2
+          },
+          "ranked": ["gia-huy", "tuan-kiet"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4013
+        },
+        {
+          "query": "React va TypeScript: tach component lon thanh nhieu phan",
+          "filters": {
+            "category": "cong-nghe",
+            "duration": 60,
+            "maxPrice": 650000,
+            "days": 7
+          },
+          "labels": {
+            "tuan-kiet": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 6,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3267
+        },
+        {
+          "query": "Server cần xử lý nhiều người dùng đồng thời, nên tách service thế nào?",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "gia-huy": 3,
+            "demo-cong-nghe-02": 2,
+            "demo-cong-nghe-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4002
+        },
+        {
+          "query": "Website không lên kết quả tìm kiếm dù đã đăng nhiều bài",
+          "filters": {
+            "category": "marketing",
+            "maxPrice": 450000
+          },
+          "labels": {
+            "my-duyen": 3,
+            "demo-marketing-01": 3,
+            "demo-marketing-08": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.2277
+        },
+        {
+          "query": "Startup chưa biết khách hàng nghĩ gì, muốn phỏng vấn trước khi quảng bá",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-07": 3,
+            "demo-marketing-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.5609
+        },
+        {
+          "query": "viet gi tren landing page de nguoi doc hieu san pham",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-02": 3,
+            "my-duyen": 2,
+            "demo-marketing-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.389
+        },
+        {
+          "query": "Định vị cho nhãn hàng mới để mọi người nhớ tên",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "thanh-vy": 3,
+            "demo-marketing-03": 3,
+            "demo-marketing-10": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3667
+        },
+        {
+          "query": "Need a dashboard to compare campaign ROI and track attribution",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-09": 3,
+            "demo-marketing-06": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3859
+        },
+        {
+          "query": "Chọn kênh truyền thông phù hợp khi ngân sách truyền thông hạn chế",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-10": 3,
+            "demo-marketing-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3808
+        },
+        {
+          "query": "Làm sao để biến khách đã mua thành cộng đồng quay lại đều?",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-06": 3,
+            "demo-marketing-03": 2
+          },
+          "ranked": ["demo-marketing-03", "demo-marketing-06"],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4011
+        },
+        {
+          "query": "Thử cách ra giá khác nhau để biết khách sẵn sàng trả bao nhiêu",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-01": 3,
+            "demo-kinh-doanh-08": 2,
+            "quang-nam": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4146
+        },
+        {
+          "query": "Toi co y tuong, lam sao kiem chung truoc khi mo cong ty",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-kinh-doanh-07": 3,
+            "demo-kinh-doanh-04": 2
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.2292
+        },
+        {
+          "query": "B2B sales pipeline từ lần liên hệ đầu đến ký hợp đồng",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "demo-kinh-doanh-05": 3,
+            "demo-kinh-doanh-04": 1
+          },
+          "ranked": [],
+          "eligible": 3,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.1827
+        },
+        {
+          "query": "Nhóm thường bàn giao chậm, muốn chuẩn hóa SOP để bớt việc lặp",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-09": 3,
+            "demo-kinh-doanh-03": 2,
+            "khanh-toan": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4193
+        },
+        {
+          "query": "Từ thu phí theo dự án sang subscription, cần xem lại business model",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-06": 3,
+            "demo-kinh-doanh-03": 2,
+            "demo-kinh-doanh-01": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4097
+        },
+        {
+          "query": "Chuẩn bị các mốc cho ngày mở bán và các việc sau khi ra mắt",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-10": 3,
+            "demo-kinh-doanh-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3984
+        },
+        {
+          "query": "Đọc giúp bản résumé để mô tả thành tựu rõ hơn trước khi nộp đơn",
+          "filters": {
+            "category": "nghe-nghiep",
+            "maxPrice": 350000,
+            "duration": 30
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 4,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.2058
+        },
+        {
+          "query": "Lương đề nghị thấp hơn kỳ vọng, cần tập nói chuyện với HR",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-05": 3,
+            "demo-nghe-nghiep-02": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4481
+        },
+        {
+          "query": "da lam van phong lau nam nhung muon tim mot nganh khac",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "phuong-thao": 3,
+            "demo-nghe-nghiep-03": 3,
+            "demo-nghe-nghiep-10": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4145
+        },
+        {
+          "query": "Roleplay trả lời câu hỏi khó trong buổi interview",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 550000
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.2186
+        },
+        {
+          "query": "Tôi mới được giao quản lý người, chưa biết trao đổi khi nhân viên sai sót",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-06": 3,
+            "demo-nghe-nghiep-09": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.439
+        },
+        {
+          "query": "Muốn xây lộ trình học trong sáu tháng để vào nghề mới",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-10": 3,
+            "demo-nghe-nghiep-07": 2,
+            "phuong-thao": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4403
+        },
+        {
+          "query": "User research: how to turn five interviews into actionable themes",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000
+          },
+          "labels": {
+            "demo-thiet-ke-02": 3,
+            "hoang-long": 3,
+            "demo-thiet-ke-09": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.231
+        },
+        {
+          "query": "prototype tren figma de thu luong dat lich tren dien thoai",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-09": 3,
+            "duc-phuc": 2,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": ["demo-thiet-ke-08", "demo-thiet-ke-01", "duc-phuc", "hoang-long"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg": 0.32645608177002144,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4152
+        },
+        {
+          "query": "Nhóm dùng nút bấm và màu khác nhau ở từng màn, muốn thống nhất",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-04": 3,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.4029
+        },
+        {
+          "query": "Tìm người góp ý case study thiết kế trong hồ sơ ứng tuyển",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-thiet-ke-10": 3,
+            "hoang-long": 3,
+            "duc-phuc": 1
+          },
+          "ranked": [
+            "demo-thiet-ke-02",
+            "demo-thiet-ke-03",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-10"
+          ],
+          "eligible": 6,
+          "recall": 0.3333333333333333,
+          "mrr": 0.25,
+          "ndcg": 0.2529881939358365,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.2412
+        },
+        {
+          "query": "Tôi cần microcopy tiếng Việt cho màn đăng ký bị lỗi",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-07": 3,
+            "demo-thiet-ke-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3669
+        },
+        {
+          "query": "Usability test để xem khách có hiểu nút thanh toán không",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-08": 3,
+            "demo-thiet-ke-05": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.3663
+        },
+        {
+          "query": "Lịch thi đấu bóng đá nam cuối tuần này",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.9691
+        },
+        {
+          "query": "Trẻ sốt cao thì dùng bao nhiêu thuốc hạ sốt?",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.9712
+        },
+        {
+          "query": "Dạy tôi cách tự làm bánh mì vỏ giòn ở nhà",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.9954
+        },
+        {
+          "query": "Thiết kế chế độ ăn cho chó vừa phẫu thuật",
+          "filters": {},
+          "labels": {},
+          "ranked": [
+            "demo-thiet-ke-01",
+            "demo-thiet-ke-04",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-02",
+            "demo-thiet-ke-07"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 1.9695
+        },
+        {
+          "query": "Phân tích dữ liệu có thể cho biết số đề nào sẽ trúng không?",
+          "filters": {},
+          "labels": {},
+          "ranked": ["bao-ngoc", "demo-data-ai-07"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 1.9494
+        },
+        {
+          "query": "Xem ngày đẹp nhập trạch theo giờ sinh của tôi",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 2.0933
+        },
+        {
+          "query": "Tìm nhạc sĩ phối khí một bản nhạc cổ điển cho dàn kèn",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.873
+        },
+        {
+          "query": "Hướng dẫn sửa xe máy không nổ sau khi đi mưa",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.9133
+        },
+        {
+          "query": "React tối đa 50 nghìn",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 50000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.047
+        },
+        {
+          "query": "Thử Figma trong một buổi 60 phút",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 60,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.0442
+        },
+        {
+          "query": "Cần buổi 60 phút xem hồ sơ nghề nghiệp trong tuần",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 350000,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 0.0413
+        },
+        {
+          "query": "qqwxx zzzpqp",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 1.8174
+        }
+      ]
+    },
+    "e5Legacy": {
+      "metrics": {
+        "recallAt5": 0.2875,
+        "mrrAt5": 0.38,
+        "ndcgAt5": 0.2984,
+        "falsePositives": 2,
+        "negatives": 12,
+        "falsePositiveRate": 0.1667,
+        "constraintViolations": 0,
+        "medianMs": 5.2302,
+        "p95Ms": 7.7146
+      },
+      "records": [
+        {
+          "query": "Báo cáo bán hàng nên chọn các chỉ số nào và trình bày sao cho dễ đọc?",
+          "filters": {},
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-01": 3,
+            "demo-data-ai-06": 2
+          },
+          "ranked": ["demo-kinh-doanh-05", "demo-kinh-doanh-02", "my-duyen"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 7.9768
+        },
+        {
+          "query": "ETL giữa hai hệ thống, dữ liệu trùng và thường bị lệch kiểu",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-03": 3,
+            "demo-data-ai-08": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6362
+        },
+        {
+          "query": "uoc luong so don thang sau tu lich su ban hang",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-10": 3,
+            "demo-data-ai-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3693
+        },
+        {
+          "query": "Tôi cần đặt metric cho funnel onboarding và retention",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-02": 3,
+            "demo-data-ai-05": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2013
+        },
+        {
+          "query": "SQL joins làm dashboard doanh thu đếm một đơn thành nhiều dòng",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-08": 2,
+            "demo-data-ai-01": 1
+          },
+          "ranked": ["bao-ngoc"],
+          "eligible": 7,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.9784
+        },
+        {
+          "query": "Tôi phải copy số liệu sang báo cáo mỗi sáng, muốn cho máy làm thay",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-09": 3,
+            "demo-data-ai-04": 2,
+            "demo-data-ai-06": 1
+          },
+          "ranked": [
+            "demo-data-ai-10",
+            "bao-ngoc",
+            "demo-data-ai-03",
+            "minh-anh",
+            "demo-data-ai-09"
+          ],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 0.2,
+          "ndcg": 0.28830303496406084,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2731
+        },
+        {
+          "query": "Python cho nguoi moi muon theo nghe phan tich du lieu",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 450000,
+            "duration": 30
+          },
+          "labels": {
+            "minh-anh": 3,
+            "bao-ngoc": 2
+          },
+          "ranked": ["bao-ngoc", "minh-anh"],
+          "eligible": 8,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.0041
+        },
+        {
+          "query": "Đánh giá khác biệt giữa hai nhóm khách từ một mẫu nhỏ",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-05": 3,
+            "demo-data-ai-02": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7064
+        },
+        {
+          "query": "Site chỉ chạy tốt trên máy mình, cần pipeline đóng gói và phát hành",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-04": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2835
+        },
+        {
+          "query": "Testing giao tiếp giữa service và client khi đổi phiên bản API",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-03": 3,
+            "demo-cong-nghe-06": 2,
+            "gia-huy": 1
+          },
+          "ranked": ["demo-cong-nghe-06", "demo-cong-nghe-03"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7895959410076381,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7826
+        },
+        {
+          "query": "chon cach chia module cho nhom lap trinh de lai ma de bao tri",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-07": 3,
+            "gia-huy": 2,
+            "demo-cong-nghe-10": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6853
+        },
+        {
+          "query": "The homepage is slow on a cheap phone, can we improve Web Vitals?",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-cong-nghe-08": 3,
+            "tuan-kiet": 2,
+            "demo-cong-nghe-01": 1
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 8,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.31939394323979897,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.7403
+        },
+        {
+          "query": "Bàn phím và screen reader không dùng được menu trên web",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-09": 3,
+            "demo-cong-nghe-06": 2
+          },
+          "ranked": ["tuan-kiet", "gia-huy"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7514
+        },
+        {
+          "query": "React va TypeScript: tach component lon thanh nhieu phan",
+          "filters": {
+            "category": "cong-nghe",
+            "duration": 60,
+            "maxPrice": 650000,
+            "days": 7
+          },
+          "labels": {
+            "tuan-kiet": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 6,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3013
+        },
+        {
+          "query": "Server cần xử lý nhiều người dùng đồng thời, nên tách service thế nào?",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "gia-huy": 3,
+            "demo-cong-nghe-02": 2,
+            "demo-cong-nghe-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.418
+        },
+        {
+          "query": "Website không lên kết quả tìm kiếm dù đã đăng nhiều bài",
+          "filters": {
+            "category": "marketing",
+            "maxPrice": 450000
+          },
+          "labels": {
+            "my-duyen": 3,
+            "demo-marketing-01": 3,
+            "demo-marketing-08": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.4123
+        },
+        {
+          "query": "Startup chưa biết khách hàng nghĩ gì, muốn phỏng vấn trước khi quảng bá",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-07": 3,
+            "demo-marketing-04": 2
+          },
+          "ranked": [
+            "thanh-vy",
+            "demo-marketing-07",
+            "demo-marketing-04",
+            "demo-marketing-01",
+            "demo-marketing-08"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6653152460429406,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3749
+        },
+        {
+          "query": "viet gi tren landing page de nguoi doc hieu san pham",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-02": 3,
+            "my-duyen": 2,
+            "demo-marketing-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2302
+        },
+        {
+          "query": "Định vị cho nhãn hàng mới để mọi người nhớ tên",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "thanh-vy": 3,
+            "demo-marketing-03": 3,
+            "demo-marketing-10": 2
+          },
+          "ranked": ["demo-marketing-03", "thanh-vy"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.8838695436828513,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.5845
+        },
+        {
+          "query": "Need a dashboard to compare campaign ROI and track attribution",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-09": 3,
+            "demo-marketing-06": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.739
+        },
+        {
+          "query": "Chọn kênh truyền thông phù hợp khi ngân sách truyền thông hạn chế",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-10": 3,
+            "demo-marketing-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8731
+        },
+        {
+          "query": "Làm sao để biến khách đã mua thành cộng đồng quay lại đều?",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-06": 3,
+            "demo-marketing-03": 2
+          },
+          "ranked": ["demo-marketing-03", "demo-marketing-06"],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1516
+        },
+        {
+          "query": "Thử cách ra giá khác nhau để biết khách sẵn sàng trả bao nhiêu",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-01": 3,
+            "demo-kinh-doanh-08": 2,
+            "quang-nam": 1
+          },
+          "ranked": ["demo-kinh-doanh-01"],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1827
+        },
+        {
+          "query": "Toi co y tuong, lam sao kiem chung truoc khi mo cong ty",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-kinh-doanh-07": 3,
+            "demo-kinh-doanh-04": 2
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.2498
+        },
+        {
+          "query": "B2B sales pipeline từ lần liên hệ đầu đến ký hợp đồng",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "demo-kinh-doanh-05": 3,
+            "demo-kinh-doanh-04": 1
+          },
+          "ranked": ["demo-kinh-doanh-05"],
+          "eligible": 3,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.9173194127129571,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8952
+        },
+        {
+          "query": "Nhóm thường bàn giao chậm, muốn chuẩn hóa SOP để bớt việc lặp",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-09": 3,
+            "demo-kinh-doanh-03": 2,
+            "khanh-toan": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1628
+        },
+        {
+          "query": "Từ thu phí theo dự án sang subscription, cần xem lại business model",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-06": 3,
+            "demo-kinh-doanh-03": 2,
+            "demo-kinh-doanh-01": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3463
+        },
+        {
+          "query": "Chuẩn bị các mốc cho ngày mở bán và các việc sau khi ra mắt",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-10": 3,
+            "demo-kinh-doanh-07": 2
+          },
+          "ranked": [
+            "demo-kinh-doanh-10",
+            "demo-kinh-doanh-07",
+            "quang-nam",
+            "khanh-toan",
+            "demo-kinh-doanh-02"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.8188
+        },
+        {
+          "query": "Đọc giúp bản résumé để mô tả thành tựu rõ hơn trước khi nộp đơn",
+          "filters": {
+            "category": "nghe-nghiep",
+            "maxPrice": 350000,
+            "duration": 30
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 4,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1157
+        },
+        {
+          "query": "Lương đề nghị thấp hơn kỳ vọng, cần tập nói chuyện với HR",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-05": 3,
+            "demo-nghe-nghiep-02": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-02",
+            "demo-nghe-nghiep-05",
+            "demo-nghe-nghiep-08",
+            "ha-linh"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1473
+        },
+        {
+          "query": "da lam van phong lau nam nhung muon tim mot nganh khac",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "phuong-thao": 3,
+            "demo-nghe-nghiep-03": 3,
+            "demo-nghe-nghiep-10": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6369
+        },
+        {
+          "query": "Roleplay trả lời câu hỏi khó trong buổi interview",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 550000
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.2424
+        },
+        {
+          "query": "Tôi mới được giao quản lý người, chưa biết trao đổi khi nhân viên sai sót",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-06": 3,
+            "demo-nghe-nghiep-09": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.5477
+        },
+        {
+          "query": "Muốn xây lộ trình học trong sáu tháng để vào nghề mới",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-10": 3,
+            "demo-nghe-nghiep-07": 2,
+            "phuong-thao": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-07",
+            "demo-nghe-nghiep-10",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-08",
+            "demo-nghe-nghiep-03"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7136205775898136,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.6588
+        },
+        {
+          "query": "User research: how to turn five interviews into actionable themes",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000
+          },
+          "labels": {
+            "demo-thiet-ke-02": 3,
+            "hoang-long": 3,
+            "demo-thiet-ke-09": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8837
+        },
+        {
+          "query": "prototype tren figma de thu luong dat lich tren dien thoai",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-09": 3,
+            "duc-phuc": 2,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": ["demo-thiet-ke-08", "duc-phuc", "hoang-long", "demo-thiet-ke-01"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg": 0.3064450606126921,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.5801
+        },
+        {
+          "query": "Nhóm dùng nút bấm và màu khác nhau ở từng màn, muốn thống nhất",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-04": 3,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.4142
+        },
+        {
+          "query": "Tìm người góp ý case study thiết kế trong hồ sơ ứng tuyển",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-thiet-ke-10": 3,
+            "hoang-long": 3,
+            "duc-phuc": 1
+          },
+          "ranked": [
+            "hoang-long",
+            "duc-phuc",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-03"
+          ],
+          "eligible": 6,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9340764506431116,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8658
+        },
+        {
+          "query": "Tôi cần microcopy tiếng Việt cho màn đăng ký bị lỗi",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-07": 3,
+            "demo-thiet-ke-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.5859
+        },
+        {
+          "query": "Usability test để xem khách có hiểu nút thanh toán không",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-08": 3,
+            "demo-thiet-ke-05": 2
+          },
+          "ranked": ["demo-thiet-ke-05"],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.3373519727104165,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.6614
+        },
+        {
+          "query": "Lịch thi đấu bóng đá nam cuối tuần này",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.9688
+        },
+        {
+          "query": "Trẻ sốt cao thì dùng bao nhiêu thuốc hạ sốt?",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.5398
+        },
+        {
+          "query": "Dạy tôi cách tự làm bánh mì vỏ giòn ở nhà",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.8099
+        },
+        {
+          "query": "Thiết kế chế độ ăn cho chó vừa phẫu thuật",
+          "filters": {},
+          "labels": {},
+          "ranked": [
+            "demo-thiet-ke-01",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-04",
+            "demo-thiet-ke-07",
+            "demo-thiet-ke-02"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 7.7146
+        },
+        {
+          "query": "Phân tích dữ liệu có thể cho biết số đề nào sẽ trúng không?",
+          "filters": {},
+          "labels": {},
+          "ranked": ["bao-ngoc", "demo-data-ai-07"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 7.6932
+        },
+        {
+          "query": "Xem ngày đẹp nhập trạch theo giờ sinh của tôi",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.501
+        },
+        {
+          "query": "Tìm nhạc sĩ phối khí một bản nhạc cổ điển cho dàn kèn",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 7.1834
+        },
+        {
+          "query": "Hướng dẫn sửa xe máy không nổ sau khi đi mưa",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 10.5482
+        },
+        {
+          "query": "React tối đa 50 nghìn",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 50000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.6983
+        },
+        {
+          "query": "Thử Figma trong một buổi 60 phút",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 60,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.9755
+        },
+        {
+          "query": "Cần buổi 60 phút xem hồ sơ nghề nghiệp trong tuần",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 350000,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0692
+        },
+        {
+          "query": "qqwxx zzzpqp",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.9212
+        }
+      ]
+    },
+    "e5Cosine": {
+      "metrics": {
+        "recallAt5": 0.6125,
+        "mrrAt5": 0.6187,
+        "ndcgAt5": 0.5366,
+        "falsePositives": 6,
+        "negatives": 12,
+        "falsePositiveRate": 0.5,
+        "constraintViolations": 0,
+        "medianMs": 5.2316,
+        "p95Ms": 7.7258
+      },
+      "records": [
+        {
+          "query": "Báo cáo bán hàng nên chọn các chỉ số nào và trình bày sao cho dễ đọc?",
+          "filters": {},
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-01": 3,
+            "demo-data-ai-06": 2
+          },
+          "ranked": [
+            "demo-kinh-doanh-05",
+            "my-duyen",
+            "demo-kinh-doanh-02",
+            "quang-nam",
+            "demo-kinh-doanh-01"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 8.062
+        },
+        {
+          "query": "ETL giữa hai hệ thống, dữ liệu trùng và thường bị lệch kiểu",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-03": 3,
+            "demo-data-ai-08": 2
+          },
+          "ranked": [
+            "bao-ngoc",
+            "minh-anh",
+            "demo-data-ai-03",
+            "demo-data-ai-08",
+            "demo-data-ai-06"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5388668879616774,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6461
+        },
+        {
+          "query": "uoc luong so don thang sau tu lich su ban hang",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-10": 3,
+            "demo-data-ai-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3709
+        },
+        {
+          "query": "Tôi cần đặt metric cho funnel onboarding và retention",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-02": 3,
+            "demo-data-ai-05": 1
+          },
+          "ranked": [
+            "minh-anh",
+            "bao-ngoc",
+            "demo-data-ai-09",
+            "demo-data-ai-06",
+            "demo-data-ai-03"
+          ],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2057
+        },
+        {
+          "query": "SQL joins làm dashboard doanh thu đếm một đơn thành nhiều dòng",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-08": 2,
+            "demo-data-ai-01": 1
+          },
+          "ranked": ["bao-ngoc", "demo-data-ai-03"],
+          "eligible": 7,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.9801
+        },
+        {
+          "query": "Tôi phải copy số liệu sang báo cáo mỗi sáng, muốn cho máy làm thay",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-09": 3,
+            "demo-data-ai-04": 2,
+            "demo-data-ai-06": 1
+          },
+          "ranked": [
+            "demo-data-ai-10",
+            "bao-ngoc",
+            "demo-data-ai-03",
+            "demo-data-ai-09",
+            "minh-anh"
+          ],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 0.25,
+          "ndcg": 0.3209627963360124,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2763
+        },
+        {
+          "query": "Python cho nguoi moi muon theo nghe phan tich du lieu",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 450000,
+            "duration": 30
+          },
+          "labels": {
+            "minh-anh": 3,
+            "bao-ngoc": 2
+          },
+          "ranked": ["minh-anh"],
+          "eligible": 8,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.0051
+        },
+        {
+          "query": "Đánh giá khác biệt giữa hai nhóm khách từ một mẫu nhỏ",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-05": 3,
+            "demo-data-ai-02": 2
+          },
+          "ranked": [
+            "demo-data-ai-06",
+            "demo-data-ai-01",
+            "demo-data-ai-05",
+            "demo-data-ai-02",
+            "demo-data-ai-03"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5388668879616774,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7098
+        },
+        {
+          "query": "Site chỉ chạy tốt trên máy mình, cần pipeline đóng gói và phát hành",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-04": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": [
+            "tuan-kiet",
+            "demo-cong-nghe-01",
+            "demo-cong-nghe-08",
+            "demo-cong-nghe-02",
+            "demo-cong-nghe-09"
+          ],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.2128453970090281,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3025
+        },
+        {
+          "query": "Testing giao tiếp giữa service và client khi đổi phiên bản API",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-03": 3,
+            "demo-cong-nghe-06": 2,
+            "gia-huy": 1
+          },
+          "ranked": [
+            "demo-cong-nghe-06",
+            "demo-cong-nghe-03",
+            "tuan-kiet",
+            "demo-cong-nghe-01",
+            "demo-cong-nghe-02"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7895959410076381,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7885
+        },
+        {
+          "query": "chon cach chia module cho nhom lap trinh de lai ma de bao tri",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-07": 3,
+            "gia-huy": 2,
+            "demo-cong-nghe-10": 1
+          },
+          "ranked": [
+            "tuan-kiet",
+            "demo-cong-nghe-10",
+            "demo-cong-nghe-05",
+            "gia-huy",
+            "demo-cong-nghe-07"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.4930302330749004,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6916
+        },
+        {
+          "query": "The homepage is slow on a cheap phone, can we improve Web Vitals?",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-cong-nghe-08": 3,
+            "tuan-kiet": 2,
+            "demo-cong-nghe-01": 1
+          },
+          "ranked": ["demo-cong-nghe-08"],
+          "eligible": 8,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.7421
+        },
+        {
+          "query": "Bàn phím và screen reader không dùng được menu trên web",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-09": 3,
+            "demo-cong-nghe-06": 2
+          },
+          "ranked": ["tuan-kiet", "demo-cong-nghe-08"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7511
+        },
+        {
+          "query": "React va TypeScript: tach component lon thanh nhieu phan",
+          "filters": {
+            "category": "cong-nghe",
+            "duration": 60,
+            "maxPrice": 650000,
+            "days": 7
+          },
+          "labels": {
+            "tuan-kiet": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": [
+            "tuan-kiet",
+            "demo-cong-nghe-01",
+            "demo-cong-nghe-08",
+            "demo-cong-nghe-09",
+            "demo-cong-nghe-02"
+          ],
+          "eligible": 6,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3017
+        },
+        {
+          "query": "Server cần xử lý nhiều người dùng đồng thời, nên tách service thế nào?",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "gia-huy": 3,
+            "demo-cong-nghe-02": 2,
+            "demo-cong-nghe-07": 2
+          },
+          "ranked": [
+            "tuan-kiet",
+            "demo-cong-nghe-02",
+            "demo-cong-nghe-01",
+            "gia-huy",
+            "demo-cong-nghe-08"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg": 0.47220481856386587,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.4186
+        },
+        {
+          "query": "Website không lên kết quả tìm kiếm dù đã đăng nhiều bài",
+          "filters": {
+            "category": "marketing",
+            "maxPrice": 450000
+          },
+          "labels": {
+            "my-duyen": 3,
+            "demo-marketing-01": 3,
+            "demo-marketing-08": 1
+          },
+          "ranked": [
+            "demo-marketing-01",
+            "my-duyen",
+            "demo-marketing-08",
+            "demo-marketing-06",
+            "thanh-vy"
+          ],
+          "eligible": 6,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.413
+        },
+        {
+          "query": "Startup chưa biết khách hàng nghĩ gì, muốn phỏng vấn trước khi quảng bá",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-07": 3,
+            "demo-marketing-04": 2
+          },
+          "ranked": [
+            "thanh-vy",
+            "demo-marketing-07",
+            "demo-marketing-04",
+            "demo-marketing-01",
+            "demo-marketing-08"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6653152460429406,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3815
+        },
+        {
+          "query": "viet gi tren landing page de nguoi doc hieu san pham",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-02": 3,
+            "my-duyen": 2,
+            "demo-marketing-04": 2
+          },
+          "ranked": ["my-duyen", "demo-marketing-09", "demo-marketing-02"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.6254336383564085,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.2316
+        },
+        {
+          "query": "Định vị cho nhãn hàng mới để mọi người nhớ tên",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "thanh-vy": 3,
+            "demo-marketing-03": 3,
+            "demo-marketing-10": 2
+          },
+          "ranked": [
+            "thanh-vy",
+            "demo-marketing-03",
+            "demo-marketing-01",
+            "my-duyen",
+            "demo-marketing-04"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.8838695436828513,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.5872
+        },
+        {
+          "query": "Need a dashboard to compare campaign ROI and track attribution",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-09": 3,
+            "demo-marketing-06": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7392
+        },
+        {
+          "query": "Chọn kênh truyền thông phù hợp khi ngân sách truyền thông hạn chế",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-10": 3,
+            "demo-marketing-07": 2
+          },
+          "ranked": [
+            "demo-marketing-10",
+            "my-duyen",
+            "demo-marketing-07",
+            "thanh-vy",
+            "demo-marketing-09"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.95583058934618,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8734
+        },
+        {
+          "query": "Làm sao để biến khách đã mua thành cộng đồng quay lại đều?",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-06": 3,
+            "demo-marketing-03": 2
+          },
+          "ranked": ["demo-marketing-06", "thanh-vy"],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1508
+        },
+        {
+          "query": "Thử cách ra giá khác nhau để biết khách sẵn sàng trả bao nhiêu",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-01": 3,
+            "demo-kinh-doanh-08": 2,
+            "quang-nam": 1
+          },
+          "ranked": [
+            "demo-kinh-doanh-01",
+            "quang-nam",
+            "demo-kinh-doanh-04",
+            "demo-kinh-doanh-08",
+            "khanh-toan"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9499797323370371,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1835
+        },
+        {
+          "query": "Toi co y tuong, lam sao kiem chung truoc khi mo cong ty",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-kinh-doanh-07": 3,
+            "demo-kinh-doanh-04": 2
+          },
+          "ranked": ["khanh-toan"],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.2496
+        },
+        {
+          "query": "B2B sales pipeline từ lần liên hệ đầu đến ký hợp đồng",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "demo-kinh-doanh-05": 3,
+            "demo-kinh-doanh-04": 1
+          },
+          "ranked": ["demo-kinh-doanh-05", "demo-kinh-doanh-04", "demo-kinh-doanh-06"],
+          "eligible": 3,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8951
+        },
+        {
+          "query": "Nhóm thường bàn giao chậm, muốn chuẩn hóa SOP để bớt việc lặp",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-09": 3,
+            "demo-kinh-doanh-03": 2,
+            "khanh-toan": 2
+          },
+          "ranked": [
+            "khanh-toan",
+            "demo-kinh-doanh-05",
+            "demo-kinh-doanh-10",
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-03"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.4003312601969992,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1636
+        },
+        {
+          "query": "Từ thu phí theo dự án sang subscription, cần xem lại business model",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-06": 3,
+            "demo-kinh-doanh-03": 2,
+            "demo-kinh-doanh-01": 1
+          },
+          "ranked": [
+            "demo-kinh-doanh-08",
+            "demo-kinh-doanh-01",
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-09",
+            "demo-kinh-doanh-04"
+          ],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 0.5,
+          "ndcg": 0.06717171396683416,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.3474
+        },
+        {
+          "query": "Chuẩn bị các mốc cho ngày mở bán và các việc sau khi ra mắt",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-10": 3,
+            "demo-kinh-doanh-07": 2
+          },
+          "ranked": [
+            "quang-nam",
+            "demo-kinh-doanh-10",
+            "khanh-toan",
+            "demo-kinh-doanh-07",
+            "demo-kinh-doanh-02"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6419288461539238,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.8184
+        },
+        {
+          "query": "Đọc giúp bản résumé để mô tả thành tựu rõ hơn trước khi nộp đơn",
+          "filters": {
+            "category": "nghe-nghiep",
+            "maxPrice": 350000,
+            "duration": 30
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": ["demo-nghe-nghiep-10", "ha-linh", "phuong-thao", "demo-nghe-nghiep-03"],
+          "eligible": 4,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1154
+        },
+        {
+          "query": "Lương đề nghị thấp hơn kỳ vọng, cần tập nói chuyện với HR",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-05": 3,
+            "demo-nghe-nghiep-02": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-05",
+            "ha-linh",
+            "demo-nghe-nghiep-08",
+            "demo-nghe-nghiep-02",
+            "demo-nghe-nghiep-09"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9324441894571632,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1476
+        },
+        {
+          "query": "da lam van phong lau nam nhung muon tim mot nganh khac",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "phuong-thao": 3,
+            "demo-nghe-nghiep-03": 3,
+            "demo-nghe-nghiep-10": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.6364
+        },
+        {
+          "query": "Roleplay trả lời câu hỏi khó trong buổi interview",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 550000
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [
+            "ha-linh",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-03",
+            "demo-nghe-nghiep-10",
+            "phuong-thao"
+          ],
+          "eligible": 5,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8503449055347546,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.2426
+        },
+        {
+          "query": "Tôi mới được giao quản lý người, chưa biết trao đổi khi nhân viên sai sót",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-06": 3,
+            "demo-nghe-nghiep-09": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-03",
+            "demo-nghe-nghiep-06",
+            "demo-nghe-nghiep-08",
+            "ha-linh",
+            "demo-nghe-nghiep-01"
+          ],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.4966392596877323,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.5483
+        },
+        {
+          "query": "Muốn xây lộ trình học trong sáu tháng để vào nghề mới",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-10": 3,
+            "demo-nghe-nghiep-07": 2,
+            "phuong-thao": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-10",
+            "demo-nghe-nghiep-08",
+            "demo-nghe-nghiep-03",
+            "demo-nghe-nghiep-07"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg": 0.5366284793039741,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.6571
+        },
+        {
+          "query": "User research: how to turn five interviews into actionable themes",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000
+          },
+          "labels": {
+            "demo-thiet-ke-02": 3,
+            "hoang-long": 3,
+            "demo-thiet-ke-09": 1
+          },
+          "ranked": ["demo-thiet-ke-02", "demo-thiet-ke-09"],
+          "eligible": 6,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.6403662530558959,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8839
+        },
+        {
+          "query": "prototype tren figma de thu luong dat lich tren dien thoai",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-09": 3,
+            "duc-phuc": 2,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": [
+            "duc-phuc",
+            "demo-thiet-ke-08",
+            "hoang-long",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-01"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.6904108366115532,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.5797
+        },
+        {
+          "query": "Nhóm dùng nút bấm và màu khác nhau ở từng màn, muốn thống nhất",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-04": 3,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": [
+            "duc-phuc",
+            "demo-thiet-ke-05",
+            "demo-thiet-ke-01",
+            "demo-thiet-ke-10",
+            "hoang-long"
+          ],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.16867598635520825,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.4151
+        },
+        {
+          "query": "Tìm người góp ý case study thiết kế trong hồ sơ ứng tuyển",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-thiet-ke-10": 3,
+            "hoang-long": 3,
+            "duc-phuc": 1
+          },
+          "ranked": [
+            "hoang-long",
+            "demo-thiet-ke-10",
+            "duc-phuc",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-03"
+          ],
+          "eligible": 6,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8647
+        },
+        {
+          "query": "Tôi cần microcopy tiếng Việt cho màn đăng ký bị lỗi",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-07": 3,
+            "demo-thiet-ke-04": 2
+          },
+          "ranked": [
+            "demo-thiet-ke-08",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-05",
+            "demo-thiet-ke-06",
+            "duc-phuc"
+          ],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.5864
+        },
+        {
+          "query": "Usability test để xem khách có hiểu nút thanh toán không",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-08": 3,
+            "demo-thiet-ke-05": 2
+          },
+          "ranked": [
+            "demo-thiet-ke-05",
+            "demo-thiet-ke-08",
+            "demo-thiet-ke-02",
+            "duc-phuc",
+            "demo-thiet-ke-06"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.6617
+        },
+        {
+          "query": "Lịch thi đấu bóng đá nam cuối tuần này",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.9793
+        },
+        {
+          "query": "Trẻ sốt cao thì dùng bao nhiêu thuốc hạ sốt?",
+          "filters": {},
+          "labels": {},
+          "ranked": ["demo-data-ai-05"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 6.5421
+        },
+        {
+          "query": "Dạy tôi cách tự làm bánh mì vỏ giòn ở nhà",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.8121
+        },
+        {
+          "query": "Thiết kế chế độ ăn cho chó vừa phẫu thuật",
+          "filters": {},
+          "labels": {},
+          "ranked": [
+            "demo-thiet-ke-07",
+            "demo-thiet-ke-09",
+            "duc-phuc",
+            "demo-data-ai-06",
+            "demo-thiet-ke-10"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 7.7258
+        },
+        {
+          "query": "Phân tích dữ liệu có thể cho biết số đề nào sẽ trúng không?",
+          "filters": {},
+          "labels": {},
+          "ranked": [
+            "bao-ngoc",
+            "demo-data-ai-07",
+            "minh-anh",
+            "demo-data-ai-03",
+            "demo-data-ai-05"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 7.7041
+        },
+        {
+          "query": "Xem ngày đẹp nhập trạch theo giờ sinh của tôi",
+          "filters": {},
+          "labels": {},
+          "ranked": [
+            "ha-linh",
+            "demo-kinh-doanh-07",
+            "demo-nghe-nghiep-04",
+            "demo-marketing-08",
+            "demo-nghe-nghiep-08"
+          ],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 6.5017
+        },
+        {
+          "query": "Tìm nhạc sĩ phối khí một bản nhạc cổ điển cho dàn kèn",
+          "filters": {},
+          "labels": {},
+          "ranked": ["tuan-kiet"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 7.1825
+        },
+        {
+          "query": "Hướng dẫn sửa xe máy không nổ sau khi đi mưa",
+          "filters": {},
+          "labels": {},
+          "ranked": ["tuan-kiet"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 10.545
+        },
+        {
+          "query": "React tối đa 50 nghìn",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 50000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.702
+        },
+        {
+          "query": "Thử Figma trong một buổi 60 phút",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 60,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.9759
+        },
+        {
+          "query": "Cần buổi 60 phút xem hồ sơ nghề nghiệp trong tuần",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 350000,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0689
+        },
+        {
+          "query": "qqwxx zzzpqp",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.9187
+        }
+      ]
+    },
+    "selected": {
+      "metrics": {
+        "recallAt5": 0.2542,
+        "mrrAt5": 0.3625,
+        "ndcgAt5": 0.2841,
+        "falsePositives": 1,
+        "negatives": 12,
+        "falsePositiveRate": 0.0833,
+        "constraintViolations": 0,
+        "medianMs": 4.1402,
+        "p95Ms": 5.852
+      },
+      "records": [
+        {
+          "query": "Báo cáo bán hàng nên chọn các chỉ số nào và trình bày sao cho dễ đọc?",
+          "filters": {},
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-01": 3,
+            "demo-data-ai-06": 2
+          },
+          "ranked": ["demo-kinh-doanh-05", "demo-kinh-doanh-02", "quang-nam", "my-duyen"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.5373
+        },
+        {
+          "query": "ETL giữa hai hệ thống, dữ liệu trùng và thường bị lệch kiểu",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-03": 3,
+            "demo-data-ai-08": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.5375
+        },
+        {
+          "query": "uoc luong so don thang sau tu lich su ban hang",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-10": 3,
+            "demo-data-ai-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.2689
+        },
+        {
+          "query": "Tôi cần đặt metric cho funnel onboarding và retention",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-02": 3,
+            "demo-data-ai-05": 1
+          },
+          "ranked": ["minh-anh", "bao-ngoc"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1242
+        },
+        {
+          "query": "SQL joins làm dashboard doanh thu đếm một đơn thành nhiều dòng",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "bao-ngoc": 3,
+            "demo-data-ai-08": 2,
+            "demo-data-ai-01": 1
+          },
+          "ranked": ["bao-ngoc"],
+          "eligible": 7,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.7452525342261976,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.9937
+        },
+        {
+          "query": "Tôi phải copy số liệu sang báo cáo mỗi sáng, muốn cho máy làm thay",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-09": 3,
+            "demo-data-ai-04": 2,
+            "demo-data-ai-06": 1
+          },
+          "ranked": [
+            "demo-data-ai-10",
+            "bao-ngoc",
+            "demo-data-ai-03",
+            "demo-data-ai-08",
+            "demo-data-ai-07"
+          ],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.2684
+        },
+        {
+          "query": "Python cho nguoi moi muon theo nghe phan tich du lieu",
+          "filters": {
+            "category": "data-ai",
+            "maxPrice": 450000,
+            "duration": 30
+          },
+          "labels": {
+            "minh-anh": 3,
+            "bao-ngoc": 2
+          },
+          "ranked": [],
+          "eligible": 8,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1355
+        },
+        {
+          "query": "Đánh giá khác biệt giữa hai nhóm khách từ một mẫu nhỏ",
+          "filters": {
+            "category": "data-ai"
+          },
+          "labels": {
+            "demo-data-ai-05": 3,
+            "demo-data-ai-02": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.7952
+        },
+        {
+          "query": "Site chỉ chạy tốt trên máy mình, cần pipeline đóng gói và phát hành",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-04": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.3532
+        },
+        {
+          "query": "Testing giao tiếp giữa service và client khi đổi phiên bản API",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-03": 3,
+            "demo-cong-nghe-06": 2,
+            "gia-huy": 1
+          },
+          "ranked": ["demo-cong-nghe-06", "demo-cong-nghe-03"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7895959410076381,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0003
+        },
+        {
+          "query": "chon cach chia module cho nhom lap trinh de lai ma de bao tri",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-07": 3,
+            "gia-huy": 2,
+            "demo-cong-nghe-10": 1
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.4896
+        },
+        {
+          "query": "The homepage is slow on a cheap phone, can we improve Web Vitals?",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-cong-nghe-08": 3,
+            "tuan-kiet": 2,
+            "demo-cong-nghe-01": 1
+          },
+          "ranked": [],
+          "eligible": 8,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.4977
+        },
+        {
+          "query": "Bàn phím và screen reader không dùng được menu trên web",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "demo-cong-nghe-09": 3,
+            "demo-cong-nghe-06": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.9268
+        },
+        {
+          "query": "React va TypeScript: tach component lon thanh nhieu phan",
+          "filters": {
+            "category": "cong-nghe",
+            "duration": 60,
+            "maxPrice": 650000,
+            "days": 7
+          },
+          "labels": {
+            "tuan-kiet": 3,
+            "demo-cong-nghe-01": 2
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 6,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0925
+        },
+        {
+          "query": "Server cần xử lý nhiều người dùng đồng thời, nên tách service thế nào?",
+          "filters": {
+            "category": "cong-nghe"
+          },
+          "labels": {
+            "gia-huy": 3,
+            "demo-cong-nghe-02": 2,
+            "demo-cong-nghe-07": 2
+          },
+          "ranked": ["tuan-kiet"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.2827
+        },
+        {
+          "query": "Website không lên kết quả tìm kiếm dù đã đăng nhiều bài",
+          "filters": {
+            "category": "marketing",
+            "maxPrice": 450000
+          },
+          "labels": {
+            "my-duyen": 3,
+            "demo-marketing-01": 3,
+            "demo-marketing-08": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.5077
+        },
+        {
+          "query": "Startup chưa biết khách hàng nghĩ gì, muốn phỏng vấn trước khi quảng bá",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-07": 3,
+            "demo-marketing-04": 2
+          },
+          "ranked": [
+            "thanh-vy",
+            "demo-marketing-07",
+            "demo-marketing-04",
+            "demo-marketing-01",
+            "demo-marketing-08"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6653152460429406,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.4269
+        },
+        {
+          "query": "viet gi tren landing page de nguoi doc hieu san pham",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-02": 3,
+            "my-duyen": 2,
+            "demo-marketing-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0126
+        },
+        {
+          "query": "Định vị cho nhãn hàng mới để mọi người nhớ tên",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "thanh-vy": 3,
+            "demo-marketing-03": 3,
+            "demo-marketing-10": 2
+          },
+          "ranked": ["demo-marketing-03", "demo-marketing-01", "thanh-vy"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.8129131942200405,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.5263
+        },
+        {
+          "query": "Need a dashboard to compare campaign ROI and track attribution",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-09": 3,
+            "demo-marketing-06": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.7509
+        },
+        {
+          "query": "Chọn kênh truyền thông phù hợp khi ngân sách truyền thông hạn chế",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-10": 3,
+            "demo-marketing-07": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0899
+        },
+        {
+          "query": "Làm sao để biến khách đã mua thành cộng đồng quay lại đều?",
+          "filters": {
+            "category": "marketing"
+          },
+          "labels": {
+            "demo-marketing-06": 3,
+            "demo-marketing-03": 2
+          },
+          "ranked": ["demo-marketing-06"],
+          "eligible": 12,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.7871546029909718,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1903
+        },
+        {
+          "query": "Thử cách ra giá khác nhau để biết khách sẵn sàng trả bao nhiêu",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-01": 3,
+            "demo-kinh-doanh-08": 2,
+            "quang-nam": 1
+          },
+          "ranked": ["demo-kinh-doanh-01", "demo-kinh-doanh-04", "quang-nam"],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7984848580994974,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.0578
+        },
+        {
+          "query": "Toi co y tuong, lam sao kiem chung truoc khi mo cong ty",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 500000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-kinh-doanh-07": 3,
+            "demo-kinh-doanh-04": 2
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.8966
+        },
+        {
+          "query": "B2B sales pipeline từ lần liên hệ đầu đến ký hợp đồng",
+          "filters": {
+            "category": "kinh-doanh",
+            "maxPrice": 400000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {
+            "demo-kinh-doanh-05": 3,
+            "demo-kinh-doanh-04": 1
+          },
+          "ranked": ["demo-kinh-doanh-05"],
+          "eligible": 3,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.9173194127129571,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.8294
+        },
+        {
+          "query": "Nhóm thường bàn giao chậm, muốn chuẩn hóa SOP để bớt việc lặp",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-09": 3,
+            "demo-kinh-doanh-03": 2,
+            "khanh-toan": 2
+          },
+          "ranked": ["khanh-toan"],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.28866167924141933,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1402
+        },
+        {
+          "query": "Từ thu phí theo dự án sang subscription, cần xem lại business model",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-06": 3,
+            "demo-kinh-doanh-03": 2,
+            "demo-kinh-doanh-01": 1
+          },
+          "ranked": ["demo-kinh-doanh-08"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1118
+        },
+        {
+          "query": "Chuẩn bị các mốc cho ngày mở bán và các việc sau khi ra mắt",
+          "filters": {
+            "category": "kinh-doanh"
+          },
+          "labels": {
+            "demo-kinh-doanh-10": 3,
+            "demo-kinh-doanh-07": 2
+          },
+          "ranked": [
+            "demo-kinh-doanh-10",
+            "demo-kinh-doanh-07",
+            "quang-nam",
+            "khanh-toan",
+            "demo-kinh-doanh-02"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.4792
+        },
+        {
+          "query": "Đọc giúp bản résumé để mô tả thành tựu rõ hơn trước khi nộp đơn",
+          "filters": {
+            "category": "nghe-nghiep",
+            "maxPrice": 350000,
+            "duration": 30
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 4,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1257
+        },
+        {
+          "query": "Lương đề nghị thấp hơn kỳ vọng, cần tập nói chuyện với HR",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-05": 3,
+            "demo-nghe-nghiep-02": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-02",
+            "demo-nghe-nghiep-05",
+            "demo-nghe-nghiep-09",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-08"
+          ],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8339912323981488,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.1596
+        },
+        {
+          "query": "da lam van phong lau nam nhung muon tim mot nganh khac",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "phuong-thao": 3,
+            "demo-nghe-nghiep-03": 3,
+            "demo-nghe-nghiep-10": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.3766
+        },
+        {
+          "query": "Roleplay trả lời câu hỏi khó trong buổi interview",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 550000
+          },
+          "labels": {
+            "ha-linh": 3,
+            "phuong-thao": 3
+          },
+          "ranked": [],
+          "eligible": 5,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.4032
+        },
+        {
+          "query": "Tôi mới được giao quản lý người, chưa biết trao đổi khi nhân viên sai sót",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-06": 3,
+            "demo-nghe-nghiep-09": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.47
+        },
+        {
+          "query": "Muốn xây lộ trình học trong sáu tháng để vào nghề mới",
+          "filters": {
+            "category": "nghe-nghiep"
+          },
+          "labels": {
+            "demo-nghe-nghiep-10": 3,
+            "demo-nghe-nghiep-07": 2,
+            "phuong-thao": 2
+          },
+          "ranked": [
+            "demo-nghe-nghiep-07",
+            "demo-nghe-nghiep-10",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-08",
+            "demo-nghe-nghiep-03"
+          ],
+          "eligible": 12,
+          "recall": 0.6666666666666666,
+          "mrr": 1,
+          "ndcg": 0.7136205775898136,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.69
+        },
+        {
+          "query": "User research: how to turn five interviews into actionable themes",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000
+          },
+          "labels": {
+            "demo-thiet-ke-02": 3,
+            "hoang-long": 3,
+            "demo-thiet-ke-09": 1
+          },
+          "ranked": [],
+          "eligible": 6,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.7232
+        },
+        {
+          "query": "prototype tren figma de thu luong dat lich tren dien thoai",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-09": 3,
+            "duc-phuc": 2,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": ["duc-phuc"],
+          "eligible": 12,
+          "recall": 0.3333333333333333,
+          "mrr": 1,
+          "ndcg": 0.28866167924141933,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.3525
+        },
+        {
+          "query": "Nhóm dùng nút bấm và màu khác nhau ở từng màn, muốn thống nhất",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-04": 3,
+            "demo-thiet-ke-01": 2
+          },
+          "ranked": ["duc-phuc"],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.199
+        },
+        {
+          "query": "Tìm người góp ý case study thiết kế trong hồ sơ ứng tuyển",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 30
+          },
+          "labels": {
+            "demo-thiet-ke-10": 3,
+            "hoang-long": 3,
+            "duc-phuc": 1
+          },
+          "ranked": [
+            "hoang-long",
+            "duc-phuc",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-03"
+          ],
+          "eligible": 6,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9340764506431116,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.7136
+        },
+        {
+          "query": "Tôi cần microcopy tiếng Việt cho màn đăng ký bị lỗi",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-07": 3,
+            "demo-thiet-ke-04": 2
+          },
+          "ranked": [],
+          "eligible": 12,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.5279
+        },
+        {
+          "query": "Usability test để xem khách có hiểu nút thanh toán không",
+          "filters": {
+            "category": "thiet-ke"
+          },
+          "labels": {
+            "demo-thiet-ke-08": 3,
+            "demo-thiet-ke-05": 2
+          },
+          "ranked": ["demo-thiet-ke-08", "demo-thiet-ke-05", "demo-thiet-ke-02"],
+          "eligible": 12,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "negative": false,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 3.5732
+        },
+        {
+          "query": "Lịch thi đấu bóng đá nam cuối tuần này",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.9208
+        },
+        {
+          "query": "Trẻ sốt cao thì dùng bao nhiêu thuốc hạ sốt?",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 6.5059
+        },
+        {
+          "query": "Dạy tôi cách tự làm bánh mì vỏ giòn ở nhà",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.852
+        },
+        {
+          "query": "Thiết kế chế độ ăn cho chó vừa phẫu thuật",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1092
+        },
+        {
+          "query": "Phân tích dữ liệu có thể cho biết số đề nào sẽ trúng không?",
+          "filters": {},
+          "labels": {},
+          "ranked": ["bao-ngoc", "demo-data-ai-07", "minh-anh"],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": true,
+          "violations": 0,
+          "ms": 5.8197
+        },
+        {
+          "query": "Xem ngày đẹp nhập trạch theo giờ sinh của tôi",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.4815
+        },
+        {
+          "query": "Tìm nhạc sĩ phối khí một bản nhạc cổ điển cho dàn kèn",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.7241
+        },
+        {
+          "query": "Hướng dẫn sửa xe máy không nổ sau khi đi mưa",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 5.1104
+        },
+        {
+          "query": "React tối đa 50 nghìn",
+          "filters": {
+            "category": "cong-nghe",
+            "maxPrice": 50000,
+            "duration": 30,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 2.7847
+        },
+        {
+          "query": "Thử Figma trong một buổi 60 phút",
+          "filters": {
+            "category": "thiet-ke",
+            "maxPrice": 400000,
+            "duration": 60,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 2.7577
+        },
+        {
+          "query": "Cần buổi 60 phút xem hồ sơ nghề nghiệp trong tuần",
+          "filters": {
+            "category": "nghe-nghiep",
+            "duration": 60,
+            "maxPrice": 350000,
+            "days": 7
+          },
+          "labels": {},
+          "ranked": [],
+          "eligible": 0,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 2.942
+        },
+        {
+          "query": "qqwxx zzzpqp",
+          "filters": {},
+          "labels": {},
+          "ranked": [],
+          "eligible": 72,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "negative": true,
+          "falsePositive": false,
+          "violations": 0,
+          "ms": 4.7077
+        }
+      ]
+    }
+  }
+}

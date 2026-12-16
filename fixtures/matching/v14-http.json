@@ -1,0 +1,93 @@
+{
+  "url": "http://localhost:3014",
+  "cold": {
+    "source": "semantic",
+    "status": 200,
+    "timeMs": 999.5,
+    "serverTiming": "model_cold;dur=713.1, inference;dur=23.9, matching;dur=740.5",
+    "ranked": [
+      "bao-ngoc"
+    ]
+  },
+  "warm": [
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 15.2,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.4, matching;dur=6.7",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 13.3,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.1, matching;dur=6.5",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 11.6,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.2, matching;dur=6.4",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 12.1,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.4, matching;dur=6.6",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 11.3,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.8, matching;dur=6.6",
+      "ranked": [
+        "duc-phuc"
+      ]
+    }
+  ],
+  "concurrent": [
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 29.2,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=5.0, matching;dur=6.0",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "semantic",
+      "status": 200,
+      "timeMs": 30.4,
+      "serverTiming": "model_warm;dur=0.0, inference;dur=12.4, matching;dur=13.6",
+      "ranked": [
+        "bao-ngoc"
+      ]
+    },
+    {
+      "source": "keyword",
+      "status": 503,
+      "timeMs": 29.4,
+      "serverTiming": null,
+      "ranked": []
+    },
+    {
+      "source": "keyword",
+      "status": 503,
+      "timeMs": 30,
+      "serverTiming": null,
+      "ranked": []
+    }
+  ]
+}

@@ -2,6 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["onnxruntime-node"],
+  outputFileTracingIncludes: {
+    "/api/matching":
+      process.env.EXPERTHUB_HOSTED_SEMANTIC === "true"
+        ? [
+            "./.matching-local/models/Xenova/multilingual-e5-small/**/*",
+            `./node_modules/onnxruntime-node/bin/napi-v6/${process.platform}/${process.arch}/*`,
+          ]
+        : [],
+  },
+  outputFileTracingExcludes: {
+    "/api/matching": ["linux", "win32", "darwin"]
+      .filter((platform) => platform !== process.platform)
+      .map((platform) => `./node_modules/onnxruntime-node/bin/napi-v6/${platform}/**/*`),
+  },
   async headers() {
     const protectedRoutes = [
       "/auth/:path*",

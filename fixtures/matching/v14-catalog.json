@@ -1,0 +1,753 @@
+{
+  "experts": [
+    {
+      "name": "Minh Anh",
+      "role": "Cố vấn Data & AI",
+      "category": "data-ai",
+      "tags": ["Data Analyst", "Python", "AI"],
+      "price": 450000,
+      "bio": "Cùng bạn xây dựng lộ trình học dữ liệu từ nền tảng đến dự án đầu tiên.",
+      "color": "#dce6d1",
+      "slug": "minh-anh",
+      "initials": "MA",
+      "years": 4
+    },
+    {
+      "name": "Gia Huy",
+      "role": "Kỹ sư phần mềm",
+      "category": "cong-nghe",
+      "tags": ["Full-stack", "Web", "System Design"],
+      "price": 550000,
+      "bio": "Trao đổi về kỹ năng lập trình, kiến trúc ứng dụng và phát triển nghề nghiệp.",
+      "color": "#eadbc8",
+      "slug": "gia-huy",
+      "initials": "GH",
+      "years": 5
+    },
+    {
+      "name": "Thanh Vy",
+      "role": "Cố vấn thương hiệu",
+      "category": "marketing",
+      "tags": ["Marketing", "Thương hiệu", "Growth"],
+      "price": 400000,
+      "bio": "Biến định vị thương hiệu thành những bước thử nghiệm có thể thực hiện.",
+      "color": "#e4dbeb",
+      "slug": "thanh-vy",
+      "initials": "TV",
+      "years": 6
+    },
+    {
+      "name": "Quang Nam",
+      "role": "Cố vấn kinh doanh",
+      "category": "kinh-doanh",
+      "tags": ["Startup", "Kinh doanh", "Chiến lược"],
+      "price": 650000,
+      "bio": "Thảo luận mô hình kinh doanh, khách hàng mục tiêu và kế hoạch ra mắt.",
+      "color": "#dce3df",
+      "slug": "quang-nam",
+      "initials": "QN",
+      "years": 7
+    },
+    {
+      "name": "Hà Linh",
+      "role": "Cố vấn nghề nghiệp",
+      "category": "nghe-nghiep",
+      "tags": ["CV", "Phỏng vấn", "Hướng nghiệp"],
+      "price": 300000,
+      "bio": "Cùng chuẩn bị CV, luyện phỏng vấn và tìm hướng đi phù hợp.",
+      "color": "#e7e7ce",
+      "slug": "ha-linh",
+      "initials": "HL",
+      "years": 8
+    },
+    {
+      "name": "Đức Phúc",
+      "role": "Nhà thiết kế sản phẩm",
+      "category": "thiet-ke",
+      "tags": ["UI/UX", "Figma", "Product Design"],
+      "price": 350000,
+      "bio": "Góp ý portfolio và cách tiếp cận bài toán thiết kế sản phẩm.",
+      "color": "#d9e5e6",
+      "slug": "duc-phuc",
+      "initials": "ĐP",
+      "years": 9
+    },
+    {
+      "name": "Bảo Ngọc",
+      "role": "Cố vấn phân tích dữ liệu",
+      "category": "data-ai",
+      "tags": ["SQL", "Dashboard", "Data Analyst"],
+      "price": 380000,
+      "bio": "Luyện tư duy phân tích và kể chuyện bằng dữ liệu qua ví dụ thực hành.",
+      "color": "#dfe9dd",
+      "slug": "bao-ngoc",
+      "initials": "BN",
+      "years": 10
+    },
+    {
+      "name": "Tuấn Kiệt",
+      "role": "Kỹ sư frontend",
+      "category": "cong-nghe",
+      "tags": ["React", "TypeScript", "Web"],
+      "price": 420000,
+      "bio": "Xây dựng nền tảng frontend vững chắc và cải thiện chất lượng mã nguồn.",
+      "color": "#e8dfd1",
+      "slug": "tuan-kiet",
+      "initials": "TK",
+      "years": 4
+    },
+    {
+      "name": "Mỹ Duyên",
+      "role": "Chuyên gia nội dung",
+      "category": "marketing",
+      "tags": ["Content", "SEO", "Marketing"],
+      "price": 320000,
+      "bio": "Lập kế hoạch nội dung rõ mục tiêu và phù hợp nguồn lực nhỏ.",
+      "color": "#ece1e8",
+      "slug": "my-duyen",
+      "initials": "MD",
+      "years": 5
+    },
+    {
+      "name": "Khánh Toàn",
+      "role": "Cố vấn vận hành",
+      "category": "kinh-doanh",
+      "tags": ["Vận hành", "Quản trị", "Startup"],
+      "price": 480000,
+      "bio": "Sắp xếp quy trình và xác định ưu tiên khi đội nhóm đang phát triển.",
+      "color": "#e2e8db",
+      "slug": "khanh-toan",
+      "initials": "KT",
+      "years": 6
+    },
+    {
+      "name": "Phương Thảo",
+      "role": "Cố vấn chuyển ngành",
+      "category": "nghe-nghiep",
+      "tags": ["Chuyển ngành", "CV", "Phỏng vấn"],
+      "price": 350000,
+      "bio": "Xác định kỹ năng chuyển đổi và lập kế hoạch ứng tuyển thực tế.",
+      "color": "#eae6d5",
+      "slug": "phuong-thao",
+      "initials": "PT",
+      "years": 7
+    },
+    {
+      "name": "Hoàng Long",
+      "role": "Nhà thiết kế UX",
+      "category": "thiet-ke",
+      "tags": ["UX Research", "Figma", "Portfolio"],
+      "price": 390000,
+      "bio": "Xem lại quy trình nghiên cứu và cách trình bày một case study thiết kế.",
+      "color": "#dce6e9",
+      "slug": "hoang-long",
+      "initials": "HL",
+      "years": 8
+    },
+    {
+      "slug": "demo-data-ai-01",
+      "category": "data-ai",
+      "name": "Nguyễn An",
+      "role": "Cố vấn Business Intelligence",
+      "tags": ["Business Intelligence", "Data & AI", "Ứng dụng AI"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về Business Intelligence trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 280000,
+      "years": 3
+    },
+    {
+      "slug": "demo-data-ai-02",
+      "category": "data-ai",
+      "name": "Nguyễn Bình",
+      "role": "Cố vấn Phân tích sản phẩm",
+      "tags": ["Phân tích sản phẩm", "Data & AI", "Thống kê"],
+      "bio": "Hồ sơ hư cấu minh họa 4 năm kinh nghiệm về Phân tích sản phẩm trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 340000,
+      "years": 4
+    },
+    {
+      "slug": "demo-data-ai-03",
+      "category": "data-ai",
+      "name": "Nguyễn Chi",
+      "role": "Cố vấn Kỹ thuật dữ liệu",
+      "tags": ["Kỹ thuật dữ liệu", "Data & AI", "Trực quan hóa"],
+      "bio": "Hồ sơ hư cấu minh họa 5 năm kinh nghiệm về Kỹ thuật dữ liệu trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 400000,
+      "years": 5
+    },
+    {
+      "slug": "demo-data-ai-04",
+      "category": "data-ai",
+      "name": "Nguyễn Dũng",
+      "role": "Cố vấn Ứng dụng AI",
+      "tags": ["Ứng dụng AI", "Data & AI", "Phân tích vận hành"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Ứng dụng AI trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 460000,
+      "years": 6
+    },
+    {
+      "slug": "demo-data-ai-05",
+      "category": "data-ai",
+      "name": "Nguyễn Giang",
+      "role": "Cố vấn Thống kê",
+      "tags": ["Thống kê", "Data & AI", "Chất lượng dữ liệu"],
+      "bio": "Hồ sơ hư cấu minh họa 7 năm kinh nghiệm về Thống kê trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 520000,
+      "years": 7
+    },
+    {
+      "slug": "demo-data-ai-06",
+      "category": "data-ai",
+      "name": "Nguyễn Hân",
+      "role": "Cố vấn Trực quan hóa",
+      "tags": ["Trực quan hóa", "Data & AI", "Tự động hóa"],
+      "bio": "Hồ sơ hư cấu minh họa 8 năm kinh nghiệm về Trực quan hóa trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 580000,
+      "years": 8
+    },
+    {
+      "slug": "demo-data-ai-07",
+      "category": "data-ai",
+      "name": "Nguyễn Khôi",
+      "role": "Cố vấn Phân tích vận hành",
+      "tags": ["Phân tích vận hành", "Data & AI", "Dự báo"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về Phân tích vận hành trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 640000,
+      "years": 9
+    },
+    {
+      "slug": "demo-data-ai-08",
+      "category": "data-ai",
+      "name": "Nguyễn Lan",
+      "role": "Cố vấn Chất lượng dữ liệu",
+      "tags": ["Chất lượng dữ liệu", "Data & AI", "Business Intelligence"],
+      "bio": "Hồ sơ hư cấu minh họa 10 năm kinh nghiệm về Chất lượng dữ liệu trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 280000,
+      "years": 10
+    },
+    {
+      "slug": "demo-data-ai-09",
+      "category": "data-ai",
+      "name": "Nguyễn Mai",
+      "role": "Cố vấn Tự động hóa",
+      "tags": ["Tự động hóa", "Data & AI", "Phân tích sản phẩm"],
+      "bio": "Hồ sơ hư cấu minh họa 11 năm kinh nghiệm về Tự động hóa trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 340000,
+      "years": 11
+    },
+    {
+      "slug": "demo-data-ai-10",
+      "category": "data-ai",
+      "name": "Nguyễn Như",
+      "role": "Cố vấn Dự báo",
+      "tags": ["Dự báo", "Data & AI", "Kỹ thuật dữ liệu"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Dự báo trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định câu hỏi, chọn chỉ số và xây dựng một phân tích có thể kiểm chứng. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 400000,
+      "years": 12
+    },
+    {
+      "slug": "demo-cong-nghe-01",
+      "category": "cong-nghe",
+      "name": "Trần An",
+      "role": "Cố vấn Frontend",
+      "tags": ["Frontend", "Công nghệ", "DevOps"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Frontend trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 360000,
+      "years": 6
+    },
+    {
+      "slug": "demo-cong-nghe-02",
+      "category": "cong-nghe",
+      "name": "Trần Bình",
+      "role": "Cố vấn Backend",
+      "tags": ["Backend", "Công nghệ", "Mobile"],
+      "bio": "Hồ sơ hư cấu minh họa 7 năm kinh nghiệm về Backend trong các dự án nội bộ. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 420000,
+      "years": 7
+    },
+    {
+      "slug": "demo-cong-nghe-03",
+      "category": "cong-nghe",
+      "name": "Trần Chi",
+      "role": "Cố vấn Kiểm thử",
+      "tags": ["Kiểm thử", "Công nghệ", "API"],
+      "bio": "Hồ sơ hư cấu minh họa 8 năm kinh nghiệm về Kiểm thử trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 480000,
+      "years": 8
+    },
+    {
+      "slug": "demo-cong-nghe-04",
+      "category": "cong-nghe",
+      "name": "Trần Dũng",
+      "role": "Cố vấn DevOps",
+      "tags": ["DevOps", "Công nghệ", "Kiến trúc phần mềm"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về DevOps trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 540000,
+      "years": 9
+    },
+    {
+      "slug": "demo-cong-nghe-05",
+      "category": "cong-nghe",
+      "name": "Trần Giang",
+      "role": "Cố vấn Mobile",
+      "tags": ["Mobile", "Công nghệ", "Hiệu năng web"],
+      "bio": "Hồ sơ hư cấu minh họa 10 năm kinh nghiệm về Mobile trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 600000,
+      "years": 10
+    },
+    {
+      "slug": "demo-cong-nghe-06",
+      "category": "cong-nghe",
+      "name": "Trần Hân",
+      "role": "Cố vấn API",
+      "tags": ["API", "Công nghệ", "Khả năng tiếp cận"],
+      "bio": "Hồ sơ hư cấu minh họa 11 năm kinh nghiệm về API trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 660000,
+      "years": 11
+    },
+    {
+      "slug": "demo-cong-nghe-07",
+      "category": "cong-nghe",
+      "name": "Trần Khôi",
+      "role": "Cố vấn Kiến trúc phần mềm",
+      "tags": ["Kiến trúc phần mềm", "Công nghệ", "Quản lý kỹ thuật"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Kiến trúc phần mềm trong các dự án nội bộ. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 300000,
+      "years": 12
+    },
+    {
+      "slug": "demo-cong-nghe-08",
+      "category": "cong-nghe",
+      "name": "Trần Lan",
+      "role": "Cố vấn Hiệu năng web",
+      "tags": ["Hiệu năng web", "Công nghệ", "Frontend"],
+      "bio": "Hồ sơ hư cấu minh họa 13 năm kinh nghiệm về Hiệu năng web trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 360000,
+      "years": 13
+    },
+    {
+      "slug": "demo-cong-nghe-09",
+      "category": "cong-nghe",
+      "name": "Trần Mai",
+      "role": "Cố vấn Khả năng tiếp cận",
+      "tags": ["Khả năng tiếp cận", "Công nghệ", "Backend"],
+      "bio": "Hồ sơ hư cấu minh họa 14 năm kinh nghiệm về Khả năng tiếp cận trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 420000,
+      "years": 14
+    },
+    {
+      "slug": "demo-cong-nghe-10",
+      "category": "cong-nghe",
+      "name": "Trần Như",
+      "role": "Cố vấn Quản lý kỹ thuật",
+      "tags": ["Quản lý kỹ thuật", "Công nghệ", "Kiểm thử"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về Quản lý kỹ thuật trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách chia nhỏ vấn đề kỹ thuật, đánh giá phương án và lập kế hoạch thử nghiệm. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 480000,
+      "years": 3
+    },
+    {
+      "slug": "demo-marketing-01",
+      "category": "marketing",
+      "name": "Lê An",
+      "role": "Cố vấn SEO",
+      "tags": ["SEO", "Marketing", "Marketing sản phẩm"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về SEO trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 440000,
+      "years": 9
+    },
+    {
+      "slug": "demo-marketing-02",
+      "category": "marketing",
+      "name": "Lê Bình",
+      "role": "Cố vấn Nội dung",
+      "tags": ["Nội dung", "Marketing", "Email marketing"],
+      "bio": "Hồ sơ hư cấu minh họa 10 năm kinh nghiệm về Nội dung trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 500000,
+      "years": 10
+    },
+    {
+      "slug": "demo-marketing-03",
+      "category": "marketing",
+      "name": "Lê Chi",
+      "role": "Cố vấn Thương hiệu",
+      "tags": ["Thương hiệu", "Marketing", "Cộng đồng"],
+      "bio": "Hồ sơ hư cấu minh họa 11 năm kinh nghiệm về Thương hiệu trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 560000,
+      "years": 11
+    },
+    {
+      "slug": "demo-marketing-04",
+      "category": "marketing",
+      "name": "Lê Dũng",
+      "role": "Cố vấn Marketing sản phẩm",
+      "tags": ["Marketing sản phẩm", "Marketing", "Nghiên cứu thị trường"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Marketing sản phẩm trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 620000,
+      "years": 12
+    },
+    {
+      "slug": "demo-marketing-05",
+      "category": "marketing",
+      "name": "Lê Giang",
+      "role": "Cố vấn Email marketing",
+      "tags": ["Email marketing", "Marketing", "Growth"],
+      "bio": "Hồ sơ hư cấu minh họa 13 năm kinh nghiệm về Email marketing trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 680000,
+      "years": 13
+    },
+    {
+      "slug": "demo-marketing-06",
+      "category": "marketing",
+      "name": "Lê Hân",
+      "role": "Cố vấn Cộng đồng",
+      "tags": ["Cộng đồng", "Marketing", "Đo lường chiến dịch"],
+      "bio": "Hồ sơ hư cấu minh họa 14 năm kinh nghiệm về Cộng đồng trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 320000,
+      "years": 14
+    },
+    {
+      "slug": "demo-marketing-07",
+      "category": "marketing",
+      "name": "Lê Khôi",
+      "role": "Cố vấn Nghiên cứu thị trường",
+      "tags": ["Nghiên cứu thị trường", "Marketing", "Chiến lược kênh"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về Nghiên cứu thị trường trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 380000,
+      "years": 3
+    },
+    {
+      "slug": "demo-marketing-08",
+      "category": "marketing",
+      "name": "Lê Lan",
+      "role": "Cố vấn Growth",
+      "tags": ["Growth", "Marketing", "SEO"],
+      "bio": "Hồ sơ hư cấu minh họa 4 năm kinh nghiệm về Growth trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 440000,
+      "years": 4
+    },
+    {
+      "slug": "demo-marketing-09",
+      "category": "marketing",
+      "name": "Lê Mai",
+      "role": "Cố vấn Đo lường chiến dịch",
+      "tags": ["Đo lường chiến dịch", "Marketing", "Nội dung"],
+      "bio": "Hồ sơ hư cấu minh họa 5 năm kinh nghiệm về Đo lường chiến dịch trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 500000,
+      "years": 5
+    },
+    {
+      "slug": "demo-marketing-10",
+      "category": "marketing",
+      "name": "Lê Như",
+      "role": "Cố vấn Chiến lược kênh",
+      "tags": ["Chiến lược kênh", "Marketing", "Thương hiệu"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Chiến lược kênh trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định đối tượng, xây dựng thông điệp và đo hiệu quả của một thử nghiệm nhỏ. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 560000,
+      "years": 6
+    },
+    {
+      "slug": "demo-kinh-doanh-01",
+      "category": "kinh-doanh",
+      "name": "Phạm An",
+      "role": "Cố vấn Định giá",
+      "tags": ["Định giá", "Kinh doanh", "Phát triển khách hàng"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Định giá trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 520000,
+      "years": 12
+    },
+    {
+      "slug": "demo-kinh-doanh-02",
+      "category": "kinh-doanh",
+      "name": "Phạm Bình",
+      "role": "Cố vấn Quản trị",
+      "tags": ["Quản trị", "Kinh doanh", "Bán hàng B2B"],
+      "bio": "Hồ sơ hư cấu minh họa 13 năm kinh nghiệm về Quản trị trong các dự án nội bộ. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 580000,
+      "years": 13
+    },
+    {
+      "slug": "demo-kinh-doanh-03",
+      "category": "kinh-doanh",
+      "name": "Phạm Chi",
+      "role": "Cố vấn Vận hành",
+      "tags": ["Vận hành", "Kinh doanh", "Mô hình kinh doanh"],
+      "bio": "Hồ sơ hư cấu minh họa 14 năm kinh nghiệm về Vận hành trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 640000,
+      "years": 14
+    },
+    {
+      "slug": "demo-kinh-doanh-04",
+      "category": "kinh-doanh",
+      "name": "Phạm Dũng",
+      "role": "Cố vấn Phát triển khách hàng",
+      "tags": ["Phát triển khách hàng", "Kinh doanh", "Khởi nghiệp"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về Phát triển khách hàng trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 280000,
+      "years": 3
+    },
+    {
+      "slug": "demo-kinh-doanh-05",
+      "category": "kinh-doanh",
+      "name": "Phạm Giang",
+      "role": "Cố vấn Bán hàng B2B",
+      "tags": ["Bán hàng B2B", "Kinh doanh", "Quản lý dự án"],
+      "bio": "Hồ sơ hư cấu minh họa 4 năm kinh nghiệm về Bán hàng B2B trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 340000,
+      "years": 4
+    },
+    {
+      "slug": "demo-kinh-doanh-06",
+      "category": "kinh-doanh",
+      "name": "Phạm Hân",
+      "role": "Cố vấn Mô hình kinh doanh",
+      "tags": ["Mô hình kinh doanh", "Kinh doanh", "Quy trình nội bộ"],
+      "bio": "Hồ sơ hư cấu minh họa 5 năm kinh nghiệm về Mô hình kinh doanh trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 400000,
+      "years": 5
+    },
+    {
+      "slug": "demo-kinh-doanh-07",
+      "category": "kinh-doanh",
+      "name": "Phạm Khôi",
+      "role": "Cố vấn Khởi nghiệp",
+      "tags": ["Khởi nghiệp", "Kinh doanh", "Kế hoạch ra mắt"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Khởi nghiệp trong các dự án nội bộ. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 460000,
+      "years": 6
+    },
+    {
+      "slug": "demo-kinh-doanh-08",
+      "category": "kinh-doanh",
+      "name": "Phạm Lan",
+      "role": "Cố vấn Quản lý dự án",
+      "tags": ["Quản lý dự án", "Kinh doanh", "Định giá"],
+      "bio": "Hồ sơ hư cấu minh họa 7 năm kinh nghiệm về Quản lý dự án trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 520000,
+      "years": 7
+    },
+    {
+      "slug": "demo-kinh-doanh-09",
+      "category": "kinh-doanh",
+      "name": "Phạm Mai",
+      "role": "Cố vấn Quy trình nội bộ",
+      "tags": ["Quy trình nội bộ", "Kinh doanh", "Quản trị"],
+      "bio": "Hồ sơ hư cấu minh họa 8 năm kinh nghiệm về Quy trình nội bộ trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 580000,
+      "years": 8
+    },
+    {
+      "slug": "demo-kinh-doanh-10",
+      "category": "kinh-doanh",
+      "name": "Phạm Như",
+      "role": "Cố vấn Kế hoạch ra mắt",
+      "tags": ["Kế hoạch ra mắt", "Kinh doanh", "Vận hành"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về Kế hoạch ra mắt trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách làm rõ giả định, chọn ưu tiên và thiết lập một quy trình phù hợp nguồn lực. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 640000,
+      "years": 9
+    },
+    {
+      "slug": "demo-nghe-nghiep-01",
+      "category": "nghe-nghiep",
+      "name": "Võ An",
+      "role": "Cố vấn CV",
+      "tags": ["CV", "Nghề nghiệp", "Hướng nghiệp"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về CV trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 600000,
+      "years": 3
+    },
+    {
+      "slug": "demo-nghe-nghiep-02",
+      "category": "nghe-nghiep",
+      "name": "Võ Bình",
+      "role": "Cố vấn Phỏng vấn",
+      "tags": ["Phỏng vấn", "Nghề nghiệp", "Thương lượng"],
+      "bio": "Hồ sơ hư cấu minh họa 4 năm kinh nghiệm về Phỏng vấn trong các dự án nội bộ. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 660000,
+      "years": 4
+    },
+    {
+      "slug": "demo-nghe-nghiep-03",
+      "category": "nghe-nghiep",
+      "name": "Võ Chi",
+      "role": "Cố vấn Chuyển ngành",
+      "tags": ["Chuyển ngành", "Nghề nghiệp", "Quản lý đội nhóm"],
+      "bio": "Hồ sơ hư cấu minh họa 5 năm kinh nghiệm về Chuyển ngành trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 300000,
+      "years": 5
+    },
+    {
+      "slug": "demo-nghe-nghiep-04",
+      "category": "nghe-nghiep",
+      "name": "Võ Dũng",
+      "role": "Cố vấn Hướng nghiệp",
+      "tags": ["Hướng nghiệp", "Nghề nghiệp", "Kỹ năng thuyết trình"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Hướng nghiệp trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 360000,
+      "years": 6
+    },
+    {
+      "slug": "demo-nghe-nghiep-05",
+      "category": "nghe-nghiep",
+      "name": "Võ Giang",
+      "role": "Cố vấn Thương lượng",
+      "tags": ["Thương lượng", "Nghề nghiệp", "Tìm việc"],
+      "bio": "Hồ sơ hư cấu minh họa 7 năm kinh nghiệm về Thương lượng trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 420000,
+      "years": 7
+    },
+    {
+      "slug": "demo-nghe-nghiep-06",
+      "category": "nghe-nghiep",
+      "name": "Võ Hân",
+      "role": "Cố vấn Quản lý đội nhóm",
+      "tags": ["Quản lý đội nhóm", "Nghề nghiệp", "Kỹ năng phản hồi"],
+      "bio": "Hồ sơ hư cấu minh họa 8 năm kinh nghiệm về Quản lý đội nhóm trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 480000,
+      "years": 8
+    },
+    {
+      "slug": "demo-nghe-nghiep-07",
+      "category": "nghe-nghiep",
+      "name": "Võ Khôi",
+      "role": "Cố vấn Kỹ năng thuyết trình",
+      "tags": ["Kỹ năng thuyết trình", "Nghề nghiệp", "Kế hoạch học tập"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về Kỹ năng thuyết trình trong các dự án nội bộ. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 540000,
+      "years": 9
+    },
+    {
+      "slug": "demo-nghe-nghiep-08",
+      "category": "nghe-nghiep",
+      "name": "Võ Lan",
+      "role": "Cố vấn Tìm việc",
+      "tags": ["Tìm việc", "Nghề nghiệp", "CV"],
+      "bio": "Hồ sơ hư cấu minh họa 10 năm kinh nghiệm về Tìm việc trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 600000,
+      "years": 10
+    },
+    {
+      "slug": "demo-nghe-nghiep-09",
+      "category": "nghe-nghiep",
+      "name": "Võ Mai",
+      "role": "Cố vấn Kỹ năng phản hồi",
+      "tags": ["Kỹ năng phản hồi", "Nghề nghiệp", "Phỏng vấn"],
+      "bio": "Hồ sơ hư cấu minh họa 11 năm kinh nghiệm về Kỹ năng phản hồi trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 660000,
+      "years": 11
+    },
+    {
+      "slug": "demo-nghe-nghiep-10",
+      "category": "nghe-nghiep",
+      "name": "Võ Như",
+      "role": "Cố vấn Kế hoạch học tập",
+      "tags": ["Kế hoạch học tập", "Nghề nghiệp", "Chuyển ngành"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Kế hoạch học tập trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách đánh giá kỹ năng hiện có, xác định khoảng trống và lập lộ trình thực hành. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 300000,
+      "years": 12
+    },
+    {
+      "slug": "demo-thiet-ke-01",
+      "category": "thiet-ke",
+      "name": "Đặng An",
+      "role": "Cố vấn Figma",
+      "tags": ["Figma", "Thiết kế", "Design System"],
+      "bio": "Hồ sơ hư cấu minh họa 6 năm kinh nghiệm về Figma trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 680000,
+      "years": 6
+    },
+    {
+      "slug": "demo-thiet-ke-02",
+      "category": "thiet-ke",
+      "name": "Đặng Bình",
+      "role": "Cố vấn UX Research",
+      "tags": ["UX Research", "Thiết kế", "UI/UX"],
+      "bio": "Hồ sơ hư cấu minh họa 7 năm kinh nghiệm về UX Research trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 320000,
+      "years": 7
+    },
+    {
+      "slug": "demo-thiet-ke-03",
+      "category": "thiet-ke",
+      "name": "Đặng Chi",
+      "role": "Cố vấn Thiết kế tương tác",
+      "tags": ["Thiết kế tương tác", "Thiết kế", "Thiết kế dịch vụ"],
+      "bio": "Hồ sơ hư cấu minh họa 8 năm kinh nghiệm về Thiết kế tương tác trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 380000,
+      "years": 8
+    },
+    {
+      "slug": "demo-thiet-ke-04",
+      "category": "thiet-ke",
+      "name": "Đặng Dũng",
+      "role": "Cố vấn Design System",
+      "tags": ["Design System", "Thiết kế", "Content Design"],
+      "bio": "Hồ sơ hư cấu minh họa 9 năm kinh nghiệm về Design System trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 440000,
+      "years": 9
+    },
+    {
+      "slug": "demo-thiet-ke-05",
+      "category": "thiet-ke",
+      "name": "Đặng Giang",
+      "role": "Cố vấn UI/UX",
+      "tags": ["UI/UX", "Thiết kế", "Kiểm thử khả dụng"],
+      "bio": "Hồ sơ hư cấu minh họa 10 năm kinh nghiệm về UI/UX trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 500000,
+      "years": 10
+    },
+    {
+      "slug": "demo-thiet-ke-06",
+      "category": "thiet-ke",
+      "name": "Đặng Hân",
+      "role": "Cố vấn Thiết kế dịch vụ",
+      "tags": ["Thiết kế dịch vụ", "Thiết kế", "Thiết kế di động"],
+      "bio": "Hồ sơ hư cấu minh họa 11 năm kinh nghiệm về Thiết kế dịch vụ trong một đội sản phẩm nhỏ. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 560000,
+      "years": 11
+    },
+    {
+      "slug": "demo-thiet-ke-07",
+      "category": "thiet-ke",
+      "name": "Đặng Khôi",
+      "role": "Cố vấn Content Design",
+      "tags": ["Content Design", "Thiết kế", "Portfolio"],
+      "bio": "Hồ sơ hư cấu minh họa 12 năm kinh nghiệm về Content Design trong các dự án nội bộ. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 620000,
+      "years": 12
+    },
+    {
+      "slug": "demo-thiet-ke-08",
+      "category": "thiet-ke",
+      "name": "Đặng Lan",
+      "role": "Cố vấn Kiểm thử khả dụng",
+      "tags": ["Kiểm thử khả dụng", "Thiết kế", "Figma"],
+      "bio": "Hồ sơ hư cấu minh họa 13 năm kinh nghiệm về Kiểm thử khả dụng trong một nhóm mới thành lập. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 680000,
+      "years": 13
+    },
+    {
+      "slug": "demo-thiet-ke-09",
+      "category": "thiet-ke",
+      "name": "Đặng Mai",
+      "role": "Cố vấn Thiết kế di động",
+      "tags": ["Thiết kế di động", "Thiết kế", "UX Research"],
+      "bio": "Hồ sơ hư cấu minh họa 14 năm kinh nghiệm về Thiết kế di động trong các dự án có nguồn lực hạn chế. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 320000,
+      "years": 14
+    },
+    {
+      "slug": "demo-thiet-ke-10",
+      "category": "thiet-ke",
+      "name": "Đặng Như",
+      "role": "Cố vấn Portfolio",
+      "tags": ["Portfolio", "Thiết kế", "Thiết kế tương tác"],
+      "bio": "Hồ sơ hư cấu minh họa 3 năm kinh nghiệm về Portfolio trong một nhóm liên chức năng. Buổi trao đổi tập trung vào cách xác định nhu cầu người dùng, phác thảo giải pháp và kiểm tra bằng phản hồi. Bạn có thể mang theo một ví dụ đã loại bỏ thông tin cá nhân.",
+      "price": 380000,
+      "years": 3
+    }
+  ],
+  "schedule": [
+    [2, 30],
+    [4, 60],
+    [7, 30]
+  ]
+}

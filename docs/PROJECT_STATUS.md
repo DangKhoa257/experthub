@@ -1,3 +1,11 @@
+# Status — v1.4 review branch
+
+The candidate implements server-side E5 INT8 matchmaking on a separate API route with strict service constraints, content-hash checks, keyword fallback, and an isolated fictional catalog and schedule for Preview. Production remains on v1.3.0 with reviewer-only access. The candidate needs no database migration.
+
+The new 52-query holdout measured Recall@5 0.2542, MRR@5 0.3625 and nDCG@5 0.2841, with one negative query returning results out of 12 and zero constraint violations. The previous E5 hybrid had nDCG@5 0.2984 and two negative matches. See [the benchmark, deployment design, and limitations](AI_MATCHING.md#v14-hosted-semantic-preview).
+
+---
+
 # Status — v1.3.0 production
 
 The owner approved engagement revision `c95e905` and requested a Demo Mode link on expert profiles. The follow-up `d9285bf` passed CI, fast-forwarded into `main`, and was deployed with the existing Production settings. Production continues on Supabase Free and Vercel Hobby. Public signup remains disabled. [Production](https://experthub-three.vercel.app) · [Deployment](https://vercel.com/khoa-nox/experthub/3FcrfRcwgBQa2nxiHK4hGmj8afec)

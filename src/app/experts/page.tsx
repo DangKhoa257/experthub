@@ -4,11 +4,16 @@ import { categories, type CategorySlug } from "@/lib/experts";
 import { type Sort } from "@/lib/filter";
 import { filterCatalog } from "@/lib/catalog-filters";
 import { eligibleMatches, scoreMatches, rankMatches } from "@/lib/matching";
-import { loadCatalog, loadMatchingAvailability, loadOpenDurations } from "@/lib/supabase/catalog";
+import { loadCatalog, loadOpenDurations } from "@/lib/supabase/catalog";
 import { supabaseConfig } from "@/lib/supabase/config";
-import { money } from "@/lib/experts";
-import { vietnamDate, vietnamTime } from "@/lib/booking";
 import { localSimilarities } from "@/lib/supabase/semantic-matching";
+import {
+  hostedMatchingEnabled,
+  matchingCatalog,
+  matchingFixtureEnabled,
+} from "@/lib/supabase/matching-catalog";
+import { matchingInput, maxQueryLength } from "@/lib/matching-request";
+import { MatchingResults } from "@/components/matching-results";
 
 type Params = {
   q?: string;
@@ -35,8 +40,21 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
       : undefined;
   const skill = typeof params.skill === "string" ? params.skill : undefined;
   const matching = params.mode === "match";
-  const configured = Boolean(supabaseConfig());
-  const query = typeof params.q === "string" ? params.q.trim().slice(0, 300) : undefined;
+  const configured = Boolean(supabaseConfig()) || matchingFixtureEnabled();
+  const requestFields = {
+    q: params.q,
+    category: params.category,
+    duration: params.duration,
+    availability: params.availability,
+    maxPrice: params.maxPrice,
+    skill: params.skill,
+  };
+  const parsed = matchingInput(requestFields);
+  const query = matching
+    ? parsed.query
+    : typeof params.q === "string"
+      ? params.q.trim().slice(0, maxQueryLength)
+      : undefined;
   const filters = {
     query,
     category,
@@ -45,32 +63,37 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
     duration,
     skill,
   };
-  const [experts, availability, open] = await Promise.all([
-    loadCatalog(),
+  const [catalog, availability] = await Promise.all([
+    matching
+      ? matchingCatalog(days ?? 30)
+      : loadCatalog().then((experts) => ({ experts, open: undefined, preview: false })),
     !matching && days ? loadOpenDurations(days) : undefined,
-    matching && configured ? loadMatchingAvailability(days ?? 30) : undefined,
   ]);
+  const { experts, open, preview } = catalog;
   const eligible =
     open && query
       ? eligibleMatches(
           experts,
-          filters,
+          parsed.filters,
           new Map([...open].map(([id, schedule]) => [id, new Set(schedule.keys())])),
         )
       : [];
   const scored = query ? scoreMatches(query, eligible) : [];
   const semantic = query && scored.length ? await localSimilarities(query, eligible) : null;
   const matches = rankMatches(scored, semantic ?? undefined, semantic ? 0.25 : 0, 0.8);
-  const rows = matching
-    ? matches.map(({ expert }) => expert)
-    : filterCatalog(experts, filters, availability);
+  const rows = matching ? [] : filterCatalog(experts, filters, availability);
+  const semanticRequest =
+    matching && !semantic && query && configured && hostedMatchingEnabled()
+      ? JSON.stringify({ ...requestFields, q: query })
+      : undefined;
   return (
     <main className="wrap section catalog">
       <div className="eyebrow">KHÁM PHÁ / HỒ SƠ DEMO</div>
       <h1>Gặp người phù hợp với mục tiêu của bạn.</h1>
       <p className="intro">
-        Danh sách chuyên gia hư cấu để xem trước trải nghiệm ExpertHub. Tìm kiếm hiện dùng từ khóa
-        thông thường.
+        {matching
+          ? "Mô tả mục tiêu và chọn bộ lọc. Gợi ý dựa trên hồ sơ chuyên gia hư cấu và dịch vụ phù hợp."
+          : "Danh sách chuyên gia hư cấu để xem trước trải nghiệm ExpertHub. Tìm kiếm danh mục theo từ khóa."}
       </p>
       <div className="catalog-layout">
         <aside className="filter-panel">
@@ -81,10 +104,20 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
             <input
               id="catalog-query"
               name="q"
-              maxLength={300}
+              maxLength={maxQueryLength}
               defaultValue={query}
               placeholder="Kỹ năng, lĩnh vực..."
             />
+            {matching && (
+              <p className="matching-help">
+                Hãy mô tả mục tiêu tư vấn. Tránh nhập email, số điện thoại hoặc dữ liệu lịch hẹn.
+              </p>
+            )}
+            {matching && parsed.tooLong && (
+              <p className="notice" role="alert">
+                Nội dung tối đa 300 ký tự.
+              </p>
+            )}
             <label htmlFor="catalog-category">Lĩnh vực</label>
             <select id="catalog-category" name="category" defaultValue={category}>
               <option value="">Tất cả lĩnh vực</option>
@@ -148,80 +181,46 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
             </div>
           </form>
         </aside>
-        <section aria-label="Kết quả tìm kiếm">
-          {matching ? (
-            <p className="notice" role="status">
-              {semantic
-                ? "Gợi ý kết hợp ngữ nghĩa và từ khóa (AI chạy cục bộ)"
-                : "Gợi ý theo từ khóa (không dùng AI)"}{" "}
-              · tối đa 5 hồ sơ có dịch vụ và lịch trống phù hợp. Vui lòng chọn ngân sách, thời lượng
-              và lĩnh vực bằng bộ lọc. <Link href="/experts">Xem danh mục đầy đủ</Link>
-            </p>
-          ) : (
+        {matching ? (
+          <MatchingResults
+            key={JSON.stringify(requestFields)}
+            local={Boolean(semantic)}
+            request={semanticRequest}
+            preview={preview}
+            configured={configured}
+            hasQuery={Boolean(query)}
+            initial={matches.map(({ expert, tags }) => ({
+              expert,
+              tags,
+              times: Object.fromEntries(open?.get(expert.id ?? expert.slug) ?? []),
+            }))}
+          />
+        ) : (
+          <section aria-label="Kết quả tìm kiếm">
             <Link className="textlink" href="/experts?mode=match">
               Gợi ý theo nhu cầu ↗
             </Link>
-          )}
-          <div className="result-meta">
-            <strong>{rows.length} hồ sơ minh họa</strong>
-            <span>Giá và dịch vụ chỉ để xem trước</span>
-          </div>
-          {rows.length ? (
-            <div className="expertgrid catalog-grid">
-              {rows.map((expert, index) => (
-                <ExpertCard
-                  expert={expert}
-                  key={expert.slug}
-                  reason={
-                    matching ? (
-                      <div className="match-reason">
-                        {matches[index].tags.length > 0 && (
-                          <p>Kỹ năng trùng từ khóa: {matches[index].tags.join(", ")}</p>
-                        )}
-                        {matches[index].tags.length === 0 && (
-                          <p>
-                            {matches[index].lexical > 0
-                              ? "Từ khóa xuất hiện trong nội dung hồ sơ."
-                              : `Nội dung liên quan: ${expert.role} · ${expert.tags.join(", ")}`}
-                          </p>
-                        )}
-                        {expert.services.map((service) => {
-                          const next = open?.get(expert.id ?? "")?.get(service.duration_minutes);
-                          return (
-                            <p key={service.id}>
-                              {service.title} · {service.duration_minutes} phút ·{" "}
-                              {money(service.price_vnd)}
-                              {next && (
-                                <>
-                                  <br />
-                                  {vietnamDate(next)}, {vietnamTime(next)} (GMT+7)
-                                </>
-                              )}
-                            </p>
-                          );
-                        })}
-                      </div>
-                    ) : undefined
-                  }
-                />
-              ))}
+            <div className="result-meta">
+              <strong>{rows.length} hồ sơ minh họa</strong>
+              <span>Giá và dịch vụ chỉ để xem trước</span>
             </div>
-          ) : (
-            <div className="empty">
-              <h2>Chưa có hồ sơ phù hợp</h2>
-              <p>
-                {matching && !configured
-                  ? "Chưa kết nối lịch thực tế. Bạn vẫn có thể xem danh mục demo."
-                  : matching && !query
-                    ? "Nhập kỹ năng hoặc mục tiêu để bắt đầu."
-                    : "Thử từ khóa cụ thể hơn hoặc nới ngân sách, thời lượng hay ngày trống."}
-              </p>
-              <Link href="/experts" className="button outline">
-                Xem tất cả chuyên gia
-              </Link>
-            </div>
-          )}
-        </section>
+            {rows.length ? (
+              <div className="expertgrid catalog-grid">
+                {rows.map((expert) => (
+                  <ExpertCard expert={expert} key={expert.slug} />
+                ))}
+              </div>
+            ) : (
+              <div className="empty">
+                <h2>Chưa có hồ sơ phù hợp</h2>
+                <p>Thử từ khóa cụ thể hơn hoặc nới ngân sách, thời lượng hay ngày trống.</p>
+                <Link href="/experts" className="button outline">
+                  Xem tất cả chuyên gia
+                </Link>
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </main>
   );
