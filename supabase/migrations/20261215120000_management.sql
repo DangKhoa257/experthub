@@ -32,19 +32,19 @@ begin
       'paid', coalesce(sum(price_vnd) filter (where payment_status = 'simulated_paid'), 0),
       'refunded', coalesce(sum(price_vnd) filter (where payment_status = 'simulated_refunded'), 0)
     ) from public.bookings),
-    'trends', (select jsonb_agg(jsonb_build_object('label', day::text, 'value', amount) order by day)
+    'trends', (select jsonb_agg(jsonb_build_object('label', local_day::text, 'value', amount) order by local_day)
       from (
-        select d.day::date day, count(b.id) amount
+        select d.tick::date as local_day, count(b.id) as amount
         from generate_series(((now() at time zone 'Asia/Ho_Chi_Minh')::date - 6)::timestamp,
-          date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh'), interval '1 day') d(day)
-        left join public.bookings b on b.created_at >= d.day at time zone 'Asia/Ho_Chi_Minh'
-          and b.created_at < (d.day + interval '1 day') at time zone 'Asia/Ho_Chi_Minh'
-        group by d.day
+          date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh'), interval '1 day') d(tick)
+        left join public.bookings b on b.created_at >= (d.tick at time zone 'Asia/Ho_Chi_Minh')
+          and b.created_at < ((d.tick + interval '1 day') at time zone 'Asia/Ho_Chi_Minh')
+        group by d.tick
       ) daily),
-    'categories', (select jsonb_agg(jsonb_build_object('label', name_vi, 'value', amount) order by sort_order)
+    'categories', coalesce((select jsonb_agg(jsonb_build_object('label', name_vi, 'value', amount) order by sort_order)
       from (select c.name_vi, c.sort_order, count(b.id) amount from public.categories c
         left join public.experts e on e.category_id = c.id
-        left join public.bookings b on b.expert_id = e.id group by c.id) grouped),
+        left join public.bookings b on b.expert_id = e.id group by c.id) grouped), '[]'::jsonb),
     'statuses', (select jsonb_agg(jsonb_build_object('label', s.status, 'value',
       (select count(*) from public.bookings b where b.status = s.status)) order by s.status)
       from unnest(enum_range(null::public.booking_status)) s(status)),

@@ -55,6 +55,7 @@ function Chart({
   const max = Math.max(1, ...points.map(({ value }) => value));
   return (
     <DashboardSection id={id} title={title}>
+      {!points.length && <p className="dashboard-empty">Chưa có dữ liệu.</p>}
       <ul className="dashboard-chart">
         {points.map(({ label, value }) => (
           <li key={label}>
