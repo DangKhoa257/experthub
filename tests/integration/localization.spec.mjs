@@ -8,7 +8,7 @@ test("stable localized URLs, page metadata and responsive language navigation", 
 }, info) => {
   await page.goto(`${origin}/experts?category=data-ai`);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await page.getByRole("link", { name: "English", exact: true }).click();
+  await page.getByRole("link", { name: "EN · English", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/experts\?category=data-ai$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(
@@ -53,7 +53,9 @@ test("stable localized URLs, page metadata and responsive language navigation", 
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(axe.violations.map(({ id }) => id)).toEqual([]);
-  await page.getByRole("link", { name: "Tiếng Việt", exact: true }).click();
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.getByLabel("Open menu").click();
+  await page.getByRole("link", { name: "VI · Tiếng Việt", exact: true }).click();
   await expect(page).toHaveURL(new URL("/demo", origin).href);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
 });

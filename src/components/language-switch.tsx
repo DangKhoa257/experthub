@@ -9,7 +9,7 @@ export function LanguageSwitch() {
   const path = usePathname();
   const search = useSearchParams().toString();
   return (
-    <nav className="language-switch" aria-label={t("Ngôn ngữ")}>
+    <div className="language-switch" role="group" aria-label={t("Ngôn ngữ")}>
       {(["vi", "en"] as const).map((value) => {
         const href = localPath(path + (search ? `?${search}` : ""), value);
         return (
@@ -18,7 +18,7 @@ export function LanguageSwitch() {
             href={href}
             lang={value}
             hrefLang={value}
-            aria-label={value === "vi" ? "Tiếng Việt" : "English"}
+            aria-label={value === "vi" ? "VI · Tiếng Việt" : "EN · English"}
             aria-current={value === language ? "page" : undefined}
             onClick={() => rememberLanguage(value)}
           >
@@ -26,7 +26,7 @@ export function LanguageSwitch() {
           </a>
         );
       })}
-    </nav>
+    </div>
   );
 }
 

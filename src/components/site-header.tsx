@@ -28,9 +28,11 @@ export async function SiteHeader() {
             {t("Bắt đầu ↗")}
           </Link>
         </div>
-        <Suspense>
-          <LanguageSwitch />
-        </Suspense>
+        <div className="desktop-language">
+          <Suspense>
+            <LanguageSwitch />
+          </Suspense>
+        </div>
         {user && (
           <div className="engagement-header">
             <Link href="/account/inbox" className="engagement-icon" aria-label={t("Hộp thư")}>
@@ -48,6 +50,9 @@ export async function SiteHeader() {
             <Link href="/bookings">{t("Lịch hẹn")}</Link>
             <Link href={accountHref}>{accountLabel}</Link>
             {user && <Link href="/account/favorites">{t("Chuyên gia đã lưu")}</Link>}
+            <Suspense>
+              <LanguageSwitch />
+            </Suspense>
           </nav>
         </details>
       </div>

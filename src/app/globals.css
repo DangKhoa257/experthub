@@ -2827,6 +2827,15 @@ h3 {
   padding: 2px;
 }
 
+@media (max-width: 1000px) {
+  .desktop-language {
+    display: none;
+  }
+  .mobile-menu .language-switch {
+    justify-self: start;
+  }
+}
+
 .language-switch a {
   display: grid;
   min-width: 38px;
