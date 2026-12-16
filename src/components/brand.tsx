@@ -1,13 +1,16 @@
+"use client";
+
+import Link, { useI18n } from "@/components/locale";
 import Image from "next/image";
-import Link from "next/link";
 
 export function Brand({
   variant = "horizontal",
 }: {
   variant?: "horizontal" | "mobile" | "icon" | "mono";
 }) {
+  const { t } = useI18n();
   return (
-    <Link href="/" className={`logo brand brand-${variant}`} aria-label="ExpertHub trang chủ">
+    <Link href="/" className={`logo brand brand-${variant}`} aria-label={t("ExpertHub trang chủ")}>
       <Image
         src={variant === "mono" ? "/brand/expert-hub-mono.svg" : "/brand/expert-hub-icon.svg"}
         alt=""

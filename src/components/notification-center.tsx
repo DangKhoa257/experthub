@@ -1,6 +1,7 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 import { useEffect, useState } from "react";
 import { noticePage, readNotices } from "@/app/account/engagement/actions";
 import { engagementTime, noticeHref, noticeText, type Notice } from "@/lib/engagement";
@@ -16,20 +17,21 @@ function NoticeItem({
   mark: (id: string) => void;
   pending: boolean;
 }) {
+  const { language, t } = useI18n();
   return (
     <li className="engagement-notice">
       <div>
         <Link href={noticeHref(notice)} className="textlink">
-          {noticeText[notice.event_kind] ?? "Cập nhật lịch hẹn"}
+          {t(noticeText[notice.event_kind] ?? "Cập nhật lịch hẹn")}
         </Link>
         <small>
-          <time dateTime={notice.created_at}>{engagementTime(notice.created_at)}</time>
-          {!notice.read_at && " · Chưa đọc"}
+          <time dateTime={notice.created_at}>{engagementTime(notice.created_at, language)}</time>
+          {!notice.read_at && t(" · Chưa đọc")}
         </small>
       </div>
       {!notice.read_at && (
         <button className="book" type="button" disabled={pending} onClick={() => mark(notice.id)}>
-          Đã đọc
+          {t("Đã đọc")}
         </button>
       )}
     </li>
@@ -37,6 +39,7 @@ function NoticeItem({
 }
 
 export function Notifications({ initial }: { initial?: Notice[] }) {
+  const { t } = useI18n();
   const { feed, revision, refresh } = useEngagement();
   const [rows, setRows] = useState(initial ?? []);
   const [page, setPage] = useState(0);
@@ -53,7 +56,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
         if (active) setRows(current);
       })
       .catch(() => {
-        if (active) setError("Chưa tải được thông báo. Hãy thử lại.");
+        if (active) setError(t("Chưa tải được thông báo. Hãy thử lại."));
       });
     return () => {
       active = false;
@@ -75,7 +78,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
         );
       refresh();
     } catch {
-      setError("Chưa cập nhật được thông báo. Hãy thử lại.");
+      setError(t("Chưa cập nhật được thông báo. Hãy thử lại."));
     } finally {
       setBusy(false);
     }
@@ -85,7 +88,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
     <>
       {(feed?.unread ?? notices.filter((notice) => !notice.read_at).length) > 0 && (
         <button className="book" type="button" disabled={busy} onClick={() => void mark()}>
-          Đánh dấu tất cả đã đọc
+          {t("Đánh dấu tất cả đã đọc")}
         </button>
       )}
       {error && (
@@ -99,7 +102,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
               refresh();
             }}
           >
-            Tải lại
+            {t("Tải lại")}
           </button>
         </p>
       )}
@@ -116,18 +119,18 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
         </ul>
       ) : (
         <p className="dashboard-empty">
-          {!full && !feed ? "Đang tải thông báo…" : "Bạn chưa có thông báo."}
+          {!full && !feed ? t("Đang tải thông báo…") : t("Bạn chưa có thông báo.")}
         </p>
       )}
       {full && (page > 0 || rows.length === 30) && (
-        <nav className="dashboard-nav" aria-label="Trang thông báo">
+        <nav className="dashboard-nav" aria-label={t("Trang thông báo")}>
           <button
             type="button"
             className="book"
             disabled={page === 0}
             onClick={() => setPage(page - 1)}
           >
-            Trang trước
+            {t("Trang trước")}
           </button>
           <button
             type="button"
@@ -135,7 +138,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
             disabled={rows.length < 30}
             onClick={() => setPage(page + 1)}
           >
-            Trang sau
+            {t("Trang sau")}
           </button>
         </nav>
       )}
@@ -144,11 +147,15 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
 }
 
 export function NotificationBell() {
+  const { t } = useI18n();
   const { feed } = useEngagement();
   const count = feed?.unread ?? 0;
   return (
     <details className="notification-bell">
-      <summary className="engagement-icon" aria-label={`Thông báo, ${count} chưa đọc`}>
+      <summary
+        className="engagement-icon"
+        aria-label={t("Thông báo, {v1} chưa đọc", { v1: count })}
+      >
         <EngagementIcon name="bell" />
         {count > 0 && (
           <span className="engagement-counter" aria-hidden="true">
@@ -166,7 +173,7 @@ export function NotificationBell() {
           }
         }}
       >
-        <strong>Thông báo</strong>
+        <strong>{t("Thông báo")}</strong>
         <Notifications />
         <Link
           href="/account/notifications"
@@ -176,7 +183,7 @@ export function NotificationBell() {
             if (details) details.open = false;
           }}
         >
-          Xem tất cả thông báo
+          {t("Xem tất cả thông báo")}
         </Link>
       </div>
     </details>

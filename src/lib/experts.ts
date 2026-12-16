@@ -153,4 +153,7 @@ export const experts: Expert[] = people.map((person, index) => ({
     .map((word) => word[0])
     .join(""),
 }));
-export const money = (amount: number) => `${new Intl.NumberFormat("vi-VN").format(amount)}đ`;
+const vietnameseNumber = new Intl.NumberFormat("vi-VN");
+const englishVnd = new Intl.NumberFormat("en-US", { style: "currency", currency: "VND" });
+export const money = (amount: number, language: "vi" | "en" = "vi") =>
+  language === "en" ? englishVnd.format(amount) : `${vietnameseNumber.format(amount)}đ`;

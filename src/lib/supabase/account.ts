@@ -1,5 +1,5 @@
+import { localRedirect } from "@/lib/i18n-server";
 import "server-only";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { currentUser, supabaseServer } from "./server";
 import type { Database } from "./database.types";
@@ -12,6 +12,7 @@ export const roleNames: Record<AccountRole, string> = {
 };
 
 export async function requireAccount() {
+  const redirect: (path: string) => never = await localRedirect();
   await connection();
   const client = await supabaseServer();
   const user = await currentUser();
@@ -26,6 +27,7 @@ export async function requireAccount() {
 }
 
 export async function requireRole(role: "expert" | "admin") {
+  const redirect: (path: string) => never = await localRedirect();
   const account = await requireAccount();
   if (account.role !== role) redirect("/account?status=forbidden");
   return account.client;

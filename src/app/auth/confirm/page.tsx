@@ -1,5 +1,6 @@
+import { getI18n } from "@/lib/i18n-server";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/locale";
 import { verifyEmail } from "../actions";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default async function Confirm({
 }: {
   searchParams: Promise<{ token_hash?: string; type?: string }>;
 }) {
+  const { t } = await getI18n();
   const { token_hash, type } = await searchParams;
   const valid =
     typeof token_hash === "string" &&
@@ -20,18 +22,19 @@ export default async function Confirm({
   return (
     <main className="wrap section account-page">
       <section className="account-panel">
-        <h1>{type === "recovery" ? "Khôi phục mật khẩu" : "Xác minh email"}</h1>
+        <h1>{type === "recovery" ? t("Khôi phục mật khẩu") : t("Xác minh email")}</h1>
         {valid ? (
           <form action={verifyEmail} className="account-form">
             <input type="hidden" name="token_hash" value={token_hash} />
             <input type="hidden" name="type" value={type} />
             <button className="button" type="submit">
-              Xác nhận và tiếp tục
+              {t("Xác nhận và tiếp tục")}
             </button>
           </form>
         ) : (
           <p>
-            Liên kết không hợp lệ. <Link href="/auth/login">Quay lại đăng nhập</Link>
+            {t("Liên kết không hợp lệ.") + " "}
+            <Link href="/auth/login">{t("Quay lại đăng nhập")}</Link>
           </p>
         )}
       </section>

@@ -1,6 +1,8 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link, { useLinkStatus } from "next/link";
+import Link from "@/components/locale";
+import { useLinkStatus } from "next/link";
 import { useState } from "react";
 
 function ProfileLinkStatus() {
@@ -13,6 +15,7 @@ function ProfileLinkStatus() {
 }
 
 export function ProfileLink({ slug }: { slug: string }) {
+  const { t } = useI18n();
   const [prefetch, setPrefetch] = useState<boolean | null>(null);
   return (
     <Link
@@ -22,7 +25,8 @@ export function ProfileLink({ slug }: { slug: string }) {
       onMouseEnter={() => setPrefetch(true)}
       onFocus={() => setPrefetch(true)}
     >
-      Xem hồ sơ <ProfileLinkStatus />
+      {t("Xem hồ sơ") + " "}
+      <ProfileLinkStatus />
     </Link>
   );
 }

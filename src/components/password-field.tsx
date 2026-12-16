@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
 import { useId, useState } from "react";
 
@@ -11,6 +12,7 @@ export function PasswordField({
   label: string;
   isNew: boolean;
 }) {
+  const { t } = useI18n();
   const id = useId();
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
@@ -30,7 +32,7 @@ export function PasswordField({
           aria-invalid={error ? true : undefined}
           onChange={({ currentTarget }) => {
             const tooLong = new TextEncoder().encode(currentTarget.value).length > 72;
-            const message = tooLong ? "Mật khẩu vượt quá 72 byte. Hãy rút ngắn mật khẩu." : "";
+            const message = tooLong ? t("Mật khẩu vượt quá 72 byte. Hãy rút ngắn mật khẩu.") : "";
             currentTarget.setCustomValidity(message);
             setError(message);
           }}
@@ -41,12 +43,12 @@ export function PasswordField({
           onClick={() => setVisible(!visible)}
           aria-controls={id}
           aria-pressed={visible}
-          aria-label={`Hiển thị ${label.toLowerCase()}`}
+          aria-label={t("Hiển thị {v1}", { v1: label.toLowerCase() })}
         >
-          {visible ? "Ẩn" : "Hiện"}
+          {visible ? t("Ẩn") : t("Hiện")}
         </button>
       </div>
-      {isNew && <small id={`${id}-hint`}>Tối thiểu 10 ký tự, tối đa 72 byte.</small>}
+      {isNew && <small id={`${id}-hint`}>{t("Tối thiểu 10 ký tự, tối đa 72 byte.")}</small>}
       {error && <small role="alert">{error}</small>}
     </div>
   );

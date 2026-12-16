@@ -1,6 +1,7 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 import { useRef, useState } from "react";
 import { SiteIcon } from "./site-icon";
 import { Brand } from "./brand";
@@ -37,6 +38,7 @@ const socials = [
 ] as const;
 
 export function SiteFooter() {
+  const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const [topic, setTopic] = useState<keyof typeof topics>("help");
 
@@ -51,52 +53,52 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Brand />
           <p>
-            Gặp đúng người, đi xa hơn.
+            {t("Gặp đúng người, đi xa hơn.")}
             <br />
-            Khám phá chuyên gia và kết nối qua những cuộc trò chuyện 1:1.
+            {t("Khám phá chuyên gia và kết nối qua những cuộc trò chuyện 1:1.")}
           </p>
         </div>
         <div>
-          <h3>Hỗ trợ khách hàng</h3>
-          <nav className="footer-nav" aria-label="Hỗ trợ khách hàng">
+          <h3>{t("Hỗ trợ khách hàng")}</h3>
+          <nav className="footer-nav" aria-label={t("Hỗ trợ khách hàng")}>
             <button type="button" onClick={() => showTopic("help")}>
-              Trung tâm trợ giúp
+              {t("Trung tâm trợ giúp")}
             </button>
-            <Link href="/#how">Hướng dẫn đặt lịch</Link>
-            <Link href="/demo">Trải nghiệm đặt lịch mẫu</Link>
+            <Link href="/#how">{t("Hướng dẫn đặt lịch")}</Link>
+            <Link href="/demo">{t("Trải nghiệm đặt lịch mẫu")}</Link>
             <button type="button" onClick={() => showTopic("cancel")}>
-              Đổi lịch &amp; hủy lịch
+              {t("Đổi lịch & hủy lịch")}
             </button>
-            <a href={`mailto:${email}?subject=${encodeURIComponent("ExpertHub - Hỗ trợ")}`}>
-              Liên hệ hỗ trợ
+            <a href={`mailto:${email}?subject=${encodeURIComponent(t("ExpertHub - Hỗ trợ"))}`}>
+              {t("Liên hệ hỗ trợ")}
             </a>
           </nav>
         </div>
         <div>
-          <h3>Về ExpertHub</h3>
-          <nav className="footer-nav" aria-label="Về ExpertHub">
+          <h3>{t("Về ExpertHub")}</h3>
+          <nav className="footer-nav" aria-label={t("Về ExpertHub")}>
             <button type="button" onClick={() => showTopic("about")}>
-              Giới thiệu
+              {t("Giới thiệu")}
             </button>
-            <Link href="/experts">Khám phá chuyên gia</Link>
-            <Link href="/#how">Cách hoạt động</Link>
+            <Link href="/experts">{t("Khám phá chuyên gia")}</Link>
+            <Link href="/#how">{t("Cách hoạt động")}</Link>
             <button type="button" onClick={() => showTopic("terms")}>
-              Điều khoản sử dụng
+              {t("Điều khoản sử dụng")}
             </button>
             <button type="button" onClick={() => showTopic("privacy")}>
-              Chính sách bảo mật
+              {t("Chính sách bảo mật")}
             </button>
           </nav>
         </div>
         <div className="footer-contact">
-          <h3>Kết nối &amp; liên hệ</h3>
+          <h3>{t("Kết nối & liên hệ")}</h3>
           <div className="footer-socials">
             {socials.map(([icon, name, href]) => (
               <a
                 className="footer-social"
                 key={icon}
                 href={href}
-                aria-label={`${name} (mở thẻ mới)`}
+                aria-label={t("{v1} (mở thẻ mới)", { v1: name })}
                 title={name}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -109,31 +111,33 @@ export function SiteFooter() {
             <SiteIcon name="mail" size={15} />
             {email}
           </a>
-          <p>Liên hệ về dự án &amp; góp ý sản phẩm.</p>
+          <p>{t("Liên hệ về dự án & góp ý sản phẩm.")}</p>
         </div>
       </div>
       <div className="wrap footer-bottom">
         <p>
-          © 2026 ExpertHub. Dự án portfolio phi thương mại. Hồ sơ, giá và lịch hẹn chỉ là dữ liệu
-          minh họa.
+          {t(
+            "© 2026 ExpertHub. Dự án portfolio phi thương mại. Hồ sơ, giá và lịch hẹn chỉ là dữ liệu minh họa.",
+          )}
         </p>
         <p className="credit">
-          Phát triển bởi <strong>Đỗ Nguyễn Đăng Khoa</strong>
+          {t("Phát triển bởi") + " "}
+          <strong>{t("Đỗ Nguyễn Đăng Khoa")}</strong>
         </p>
       </div>
       <dialog ref={dialog} aria-labelledby="footer-topic-title" className="footer-dialog">
         <div className="modalhead">
-          <h2 id="footer-topic-title">{topics[topic][0]}</h2>
+          <h2 id="footer-topic-title">{t(topics[topic][0])}</h2>
           <button
             type="button"
             className="close"
-            aria-label="Đóng"
+            aria-label={t("Đóng")}
             onClick={() => dialog.current?.close()}
           >
             ×
           </button>
         </div>
-        <p>{topics[topic][1]}</p>
+        <p>{t(topics[topic][1])}</p>
       </dialog>
     </footer>
   );

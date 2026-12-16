@@ -1,18 +1,20 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 
 export default function BookingsError({ reset }: { reset: () => void }) {
+  const { t } = useI18n();
   return (
     <main className="wrap section dashboard">
       <section className="dashboard-panel">
-        <h1>Chưa tải được lịch hẹn</h1>
-        <p role="alert">Dữ liệu tạm thời không khả dụng.</p>
+        <h1>{t("Chưa tải được lịch hẹn")}</h1>
+        <p role="alert">{t("Dữ liệu tạm thời không khả dụng.")}</p>
         <button className="button" onClick={reset}>
-          Thử lại
+          {t("Thử lại")}
         </button>{" "}
         <Link href="/account" className="textlink">
-          Về tài khoản
+          {t("Về tài khoản")}
         </Link>
       </section>
     </main>

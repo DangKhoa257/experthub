@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
 import { BookingGroups, DashboardCounts, DashboardSection } from "@/components/dashboard";
 import { DashboardSubmit } from "@/components/dashboard-submit";
 import { appointment } from "@/lib/booking";
@@ -9,30 +10,32 @@ import type { Tables } from "@/lib/supabase/database.types";
 import { saveExpertProfile, saveService, saveSlot } from "./management-actions";
 import { ManagementNotice, type DashboardQuery } from "./management-ui";
 
-function Duration({ value = 30 }: { value?: number }) {
+async function Duration({ value = 30 }: { value?: number }) {
+  const { t } = await getI18n();
   return (
     <label>
-      Thời lượng
+      {t("Thời lượng")}
       <select name="duration" defaultValue={value}>
-        <option value="30">30 phút</option>
-        <option value="60">60 phút</option>
+        <option value="30">{t("30 phút")}</option>
+        <option value="60">{t("60 phút")}</option>
       </select>
     </label>
   );
 }
 
-function ServiceForm({ service }: { service?: Tables<"services"> }) {
+async function ServiceForm({ service }: { service?: Tables<"services"> }) {
+  const { t } = await getI18n();
   return (
     <form
       className="account-form management-form"
       action={saveService.bind(null, service?.id ?? null)}
     >
       <label>
-        Tên dịch vụ
+        {t("Tên dịch vụ")}
         <input name="title" defaultValue={service?.title} maxLength={120} required />
       </label>
       <label>
-        Mô tả
+        {t("Mô tả")}
         <textarea
           name="description"
           defaultValue={service?.description}
@@ -43,7 +46,7 @@ function ServiceForm({ service }: { service?: Tables<"services"> }) {
       </label>
       <div className="management-fields">
         <label>
-          Giá mô phỏng (VND)
+          {t("Giá mô phỏng (VND)")}
           <input
             name="price"
             type="number"
@@ -56,15 +59,16 @@ function ServiceForm({ service }: { service?: Tables<"services"> }) {
         <Duration value={service?.duration_minutes} />
       </div>
       <label className="dashboard-check">
-        <input type="checkbox" name="active" defaultChecked={service?.active ?? true} /> Khách có
-        thể đặt dịch vụ này
+        <input type="checkbox" name="active" defaultChecked={service?.active ?? true} />
+        {" " + t("Khách có thể đặt dịch vụ này")}
       </label>
-      <DashboardSubmit>{service ? "Lưu dịch vụ" : "Thêm dịch vụ"}</DashboardSubmit>
+      <DashboardSubmit>{service ? t("Lưu dịch vụ") : t("Thêm dịch vụ")}</DashboardSubmit>
     </form>
   );
 }
 
-function SlotForm({ slot }: { slot?: Tables<"slots"> }) {
+async function SlotForm({ slot }: { slot?: Tables<"slots"> }) {
+  const { t } = await getI18n();
   const start = slot ? Date.parse(slot.starts_at) : null;
   const local =
     start === null ? undefined : new Date(start + 7 * 3600_000).toISOString().slice(0, 16);
@@ -75,34 +79,35 @@ function SlotForm({ slot }: { slot?: Tables<"slots"> }) {
     <form className="account-form management-form" action={saveSlot.bind(null, slot?.id ?? null)}>
       <div className="management-fields">
         <label>
-          Bắt đầu (GMT+7)
+          {t("Bắt đầu (GMT+7)")}
           <input type="datetime-local" name="starts_at" defaultValue={local} required />
         </label>
         <Duration value={duration} />
       </div>
       <label className="dashboard-check">
-        <input type="checkbox" name="active" defaultChecked={slot?.active ?? true} /> Mở khung giờ
-        cho khách
+        <input type="checkbox" name="active" defaultChecked={slot?.active ?? true} />
+        {" " + t("Mở khung giờ cho khách")}
       </label>
-      <DashboardSubmit>{slot ? "Lưu khung giờ" : "Thêm khung giờ"}</DashboardSubmit>
+      <DashboardSubmit>{slot ? t("Lưu khung giờ") : t("Thêm khung giờ")}</DashboardSubmit>
     </form>
   );
 }
 
 export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
+  const { language, t } = await getI18n();
   const { client, expertId } = await requireExpertArea();
   const header = (
     <div className="dashboard-head">
-      <div className="eyebrow">Chuyên gia · Bản demo</div>
-      <h1>Bảng điều khiển chuyên gia</h1>
-      <nav className="dashboard-nav" aria-label="Các mục quản lý chuyên gia">
-        <Link href="/account">← Tài khoản</Link>
+      <div className="eyebrow">{t("Chuyên gia · Bản demo")}</div>
+      <h1>{t("Bảng điều khiển chuyên gia")}</h1>
+      <nav className="dashboard-nav" aria-label={t("Các mục quản lý chuyên gia")}>
+        <Link href="/account">{t("← Tài khoản")}</Link>
         {expertId && (
           <>
-            <a href="#profile">Hồ sơ</a>
-            <a href="#services">Dịch vụ</a>
-            <a href="#slots">Khung giờ</a>
-            <a href="#appointments">Lịch được phân công</a>
+            <a href="#profile">{t("Hồ sơ")}</a>
+            <a href="#services">{t("Dịch vụ")}</a>
+            <a href="#slots">{t("Khung giờ")}</a>
+            <a href="#appointments">{t("Lịch được phân công")}</a>
           </>
         )}
       </nav>
@@ -112,7 +117,7 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
     return (
       <main className="wrap section dashboard">
         {header}
-        <p className="notice">Tài khoản này chưa được gán hồ sơ chuyên gia.</p>
+        <p className="notice">{t("Tài khoản này chưa được gán hồ sơ chuyên gia.")}</p>
       </main>
     );
 
@@ -166,38 +171,38 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
       {header}
       <DashboardCounts
         entries={[
-          ["Lịch sắp tới", upcoming.length],
-          ["Dịch vụ đang mở", services.data.filter((service) => service.active).length],
-          ["Khung giờ tương lai", slots.count ?? slots.data.length],
-          ["Thu nhập mô phỏng từ lịch đã xong", money(earnings)],
+          [t("Lịch sắp tới"), upcoming.length],
+          [t("Dịch vụ đang mở"), services.data.filter((service) => service.active).length],
+          [t("Khung giờ tương lai"), slots.count ?? slots.data.length],
+          [t("Thu nhập mô phỏng từ lịch đã xong"), money(earnings, language)],
         ]}
       />
-      <DashboardSection id="profile" title="Hồ sơ chuyên môn">
+      <DashboardSection id="profile" title={t("Hồ sơ chuyên môn")}>
         <ManagementNotice section="profile" query={query} />
         <p>
-          {expert.published ? "Đang công khai" : "Đang ẩn"}
-          {expert.is_demo ? " · Hồ sơ hư cấu" : ""}
+          {expert.published ? t("Đang công khai") : t("Đang ẩn")}
+          {expert.is_demo ? t(" · Hồ sơ hư cấu") : ""}
         </p>
         {expert.published && expert.is_demo && (
           <Link href={`/experts/${expert.slug}`} className="textlink">
-            Xem hồ sơ công khai
+            {t("Xem hồ sơ công khai")}
           </Link>
         )}
         <form className="account-form management-form" action={saveExpertProfile}>
           <label>
-            Tên chuyên gia
+            {t("Tên chuyên gia")}
             <input name="display_name" defaultValue={expert.display_name} maxLength={80} required />
           </label>
           <label>
-            Chức danh
+            {t("Chức danh")}
             <input name="headline" defaultValue={expert.headline} maxLength={120} required />
           </label>
           <label>
-            Giới thiệu
+            {t("Giới thiệu")}
             <textarea name="bio" defaultValue={expert.bio} maxLength={3000} rows={4} required />
           </label>
           <label>
-            Số năm kinh nghiệm
+            {t("Số năm kinh nghiệm")}
             <input
               name="experience"
               type="number"
@@ -208,22 +213,24 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
             />
           </label>
           <label>
-            Kỹ năng (mỗi dòng một kỹ năng, tối đa 20)
+            {t("Kỹ năng (mỗi dòng một kỹ năng, tối đa 20)")}
             <textarea name="skills" defaultValue={expert.skills.join("\n")} rows={3} required />
           </label>
-          <DashboardSubmit>Lưu hồ sơ chuyên môn</DashboardSubmit>
+          <DashboardSubmit>{t("Lưu hồ sơ chuyên môn")}</DashboardSubmit>
         </form>
       </DashboardSection>
-      <DashboardSection id="services" title="Dịch vụ tư vấn">
+      <DashboardSection id="services" title={t("Dịch vụ tư vấn")}>
         <ManagementNotice section="services" query={query} />
         <p>
-          Thay đổi dịch vụ áp dụng với lượt đặt mới. Biên nhận cũ giữ giá và tên tại thời điểm đặt.
+          {t(
+            "Thay đổi dịch vụ áp dụng với lượt đặt mới. Biên nhận cũ giữ giá và tên tại thời điểm đặt.",
+          )}
         </p>
-        <nav className="dashboard-nav" aria-label="Lọc dịch vụ">
+        <nav className="dashboard-nav" aria-label={t("Lọc dịch vụ")}>
           {[
-            ["all", "Tất cả"],
-            ["active", "Đang mở"],
-            ["inactive", "Đang tắt"],
+            ["all", t("Tất cả")],
+            ["active", t("Đang mở")],
+            ["inactive", t("Đang tắt")],
           ].map(([value, label]) => (
             <Link
               key={value}
@@ -234,30 +241,33 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
             </Link>
           ))}
         </nav>
-        {!shownServices.length && <p className="dashboard-empty">Chưa có dịch vụ trong mục này.</p>}
+        {!shownServices.length && (
+          <p className="dashboard-empty">{t("Chưa có dịch vụ trong mục này.")}</p>
+        )}
         {shownServices.map((service) => (
           <details className="management-item" key={service.id}>
             <summary>
-              {service.title} · {service.duration_minutes} phút · {money(service.price_vnd)} ·{" "}
-              {service.active ? "Đang mở" : "Đang tắt"}
+              {t(service.title)} · {service.duration_minutes}
+              {" " + t("phút ·") + " "}
+              {money(service.price_vnd, language)} · {service.active ? t("Đang mở") : t("Đang tắt")}
             </summary>
             <ServiceForm service={service} />
           </details>
         ))}
         <details className="management-item">
-          <summary>Tạo dịch vụ</summary>
+          <summary>{t("Tạo dịch vụ")}</summary>
           <ServiceForm />
         </details>
       </DashboardSection>
-      <DashboardSection id="slots" title="Khung giờ làm việc">
+      <DashboardSection id="slots" title={t("Khung giờ làm việc")}>
         <ManagementNotice section="slots" query={query} />
-        <p>Chỉnh sửa khung giờ tương lai theo giờ Việt Nam. Khung đã được đặt sẽ bị khóa.</p>
-        <nav className="dashboard-nav" aria-label="Lọc khung giờ">
+        <p>{t("Chỉnh sửa khung giờ tương lai theo giờ Việt Nam. Khung đã được đặt sẽ bị khóa.")}</p>
+        <nav className="dashboard-nav" aria-label={t("Lọc khung giờ")}>
           {[
-            ["all", "Tất cả"],
-            ["open", "Còn trống"],
-            ["reserved", "Đã đặt"],
-            ["inactive", "Đang tắt"],
+            ["all", t("Tất cả")],
+            ["open", t("Còn trống")],
+            ["reserved", t("Đã đặt")],
+            ["inactive", t("Đang tắt")],
           ].map(([value, label]) => (
             <Link
               key={value}
@@ -269,29 +279,33 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
           ))}
         </nav>
         {!shownSlots.length && (
-          <p className="dashboard-empty">Chưa có khung giờ tương lai trong mục này.</p>
+          <p className="dashboard-empty">{t("Chưa có khung giờ tương lai trong mục này.")}</p>
         )}
         {shownSlots.map((slot) => (
           <details className="management-item" key={slot.id}>
             <summary>
-              {appointment(slot.starts_at, slot.ends_at)} ·{" "}
-              {reserved.has(slot.id) ? "Đã được đặt" : slot.active ? "Đang mở" : "Đang tắt"}
+              {appointment(slot.starts_at, slot.ends_at, language)} ·{" "}
+              {reserved.has(slot.id)
+                ? t("Đã được đặt")
+                : slot.active
+                  ? t("Đang mở")
+                  : t("Đang tắt")}
             </summary>
             {reserved.has(slot.id) ? (
-              <p>Biên nhận giữ nguyên khung giờ đã đặt.</p>
+              <p>{t("Biên nhận giữ nguyên khung giờ đã đặt.")}</p>
             ) : (
               <SlotForm slot={slot} />
             )}
           </details>
         ))}
         <details className="management-item">
-          <summary>Tạo khung giờ</summary>
+          <summary>{t("Tạo khung giờ")}</summary>
           <SlotForm />
         </details>
       </DashboardSection>
       <section id="appointments" aria-labelledby="appointments-heading">
-        <h2 id="appointments-heading">Lịch được phân công</h2>
-        <p>Mở chi tiết để đánh dấu hoàn thành sau khi buổi tư vấn kết thúc.</p>
+        <h2 id="appointments-heading">{t("Lịch được phân công")}</h2>
+        <p>{t("Mở chi tiết để đánh dấu hoàn thành sau khi buổi tư vấn kết thúc.")}</p>
         <BookingGroups rows={rows} now={snapshotTime} expert />
       </section>
     </main>

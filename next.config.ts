@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
     ];
     return [
       {
+        source: "/fonts/inter-5.3.2/:font*.woff2",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/:path*",
         headers: [
           {
@@ -38,13 +42,15 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
-      ...protectedRoutes.map((source) => ({
-        source,
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      })),
+      ...protectedRoutes
+        .flatMap((source) => [source, `/en${source}`])
+        .map((source) => ({
+          source,
+          headers: [
+            { key: "Cache-Control", value: "private, no-store, max-age=0" },
+            { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          ],
+        })),
     ];
   },
   agentRules: false,

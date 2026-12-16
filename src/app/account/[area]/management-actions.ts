@@ -1,6 +1,6 @@
 "use server";
+import { localRedirect } from "@/lib/i18n-server";
 
-import { redirect } from "next/navigation";
 import { uuid } from "@/lib/booking";
 import { requireExpertArea, requireRole } from "@/lib/supabase/account";
 
@@ -9,13 +9,14 @@ const validLength = (text: string, max: number) => text.length > 0 && text.lengt
 const integer = (text: string, max: number) => /^\d+$/.test(text) && Number(text) <= max;
 const validDuration = (minutes: number) => minutes === 30 || minutes === 60;
 
-function expertResult(status: string, section: string): never {
+function expertResult(redirect: (path: string) => never, status: string, section: string): never {
   redirect(`/account/expert?status=${status}&section=${section}#${section}`);
 }
 
 export async function saveExpertProfile(form: FormData) {
+  const redirect: (path: string) => never = await localRedirect();
   const { client, expertId } = await requireExpertArea();
-  if (!expertId) expertResult("failed", "profile");
+  if (!expertId) expertResult(redirect, "failed", "profile");
   const display_name = value(form, "display_name");
   const headline = value(form, "headline");
   const bio = value(form, "bio");
@@ -37,7 +38,7 @@ export async function saveExpertProfile(form: FormData) {
     skills.length > 20 ||
     skills.some((skill) => skill.length > 80)
   )
-    expertResult("invalid", "profile");
+    expertResult(redirect, "invalid", "profile");
 
   const { error, data } = await client
     .from("experts")
@@ -45,12 +46,13 @@ export async function saveExpertProfile(form: FormData) {
     .eq("id", expertId)
     .select("id")
     .single();
-  expertResult(error || !data ? "failed" : "saved", "profile");
+  expertResult(redirect, error || !data ? "failed" : "saved", "profile");
 }
 
 export async function saveService(id: string | null, form: FormData) {
+  const redirect: (path: string) => never = await localRedirect();
   const { client, expertId } = await requireExpertArea();
-  if (!expertId || (id !== null && !uuid(id))) expertResult("failed", "services");
+  if (!expertId || (id !== null && !uuid(id))) expertResult(redirect, "failed", "services");
   const title = value(form, "title");
   const description = value(form, "description");
   const price = value(form, "price");
@@ -61,7 +63,7 @@ export async function saveService(id: string | null, form: FormData) {
     !integer(price, 2147483647) ||
     !validDuration(duration_minutes)
   )
-    expertResult("invalid", "services");
+    expertResult(redirect, "invalid", "services");
   const fields = {
     title,
     description,
@@ -74,14 +76,16 @@ export async function saveService(id: string | null, form: FormData) {
     : client.from("services").insert({ expert_id: expertId, ...fields });
   const { error, data } = await query.select("id").single();
   expertResult(
+    redirect,
     error?.code === "23505" ? "duplicate" : error || !data ? "failed" : "saved",
     "services",
   );
 }
 
 export async function saveSlot(id: string | null, form: FormData) {
+  const redirect: (path: string) => never = await localRedirect();
   const { client, expertId } = await requireExpertArea();
-  if (!expertId || (id !== null && !uuid(id))) expertResult("failed", "slots");
+  if (!expertId || (id !== null && !uuid(id))) expertResult(redirect, "failed", "slots");
   const local = value(form, "starts_at");
   const start = Date.parse(`${local}:00+07:00`);
   const duration = Number(value(form, "duration"));
@@ -92,7 +96,7 @@ export async function saveSlot(id: string | null, form: FormData) {
     start <= Date.now() ||
     !validDuration(duration)
   )
-    expertResult("invalid-slot", "slots");
+    expertResult(redirect, "invalid-slot", "slots");
   const fields = {
     starts_at: new Date(start).toISOString(),
     ends_at: new Date(start + duration * 60_000).toISOString(),
@@ -110,7 +114,7 @@ export async function saveSlot(id: string | null, form: FormData) {
         : error || !data
           ? "failed"
           : "saved";
-  expertResult(status, "slots");
+  expertResult(redirect, status, "slots");
 }
 
 export async function moderate(
@@ -119,6 +123,7 @@ export async function moderate(
   published: boolean,
   path: string,
 ) {
+  const redirect: (path: string) => never = await localRedirect();
   const client = await requireRole("admin");
   if (
     !uuid(id) ||

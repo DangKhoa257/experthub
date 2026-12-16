@@ -7,6 +7,9 @@ on:
       - "fixtures/matching/queries.json"
       - "fixtures/matching/release-queries.json"
       - "fixtures/matching/v14-*.json"
+      - "fixtures/matching/v15-index-en.json"
+      - "src/lib/catalog-language.ts"
+      - "src/lib/messages-en.ts"
       - "src/lib/matching.ts"
       - "src/lib/e5-engine.ts"
       - "src/lib/hosted-ranking.ts"
@@ -40,6 +43,10 @@ jobs:
         with:
           version: "3.6.0"
       - run: npm ci
+      - name: Verify the English index matches the localized seed
+        run: |
+          npm run matching:snapshot -- --english
+          node scripts/verify-matching-index.mjs fixtures/matching/v15-index-en.json
       - run: npm run matching:v14
       - uses: actions/upload-artifact@v4
         with:
@@ -77,8 +84,13 @@ jobs:
           npm run start -- --hostname localhost --port 3014 > "$RUNNER_TEMP/e5-http.log" 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3014/ -o /dev/null
           node scripts/probe-matching-v14.mjs http://localhost:3014 .matching-local/v14-http-ci.json
+          npm run start -- --hostname localhost --port 3015 > "$RUNNER_TEMP/e5-localized-http.log" 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent http://localhost:3015/ -o /dev/null
+          node scripts/probe-matching-v15.mjs http://localhost:3015 .matching-local/v15-http-ci.json
       - uses: actions/upload-artifact@v4
         with:
           name: matching-v14-http
-          path: .matching-local/v14-http-ci.json
+          path: |
+            .matching-local/v14-http-ci.json
+            .matching-local/v15-http-ci.json
           include-hidden-files: true

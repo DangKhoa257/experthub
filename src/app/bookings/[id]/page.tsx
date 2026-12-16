@@ -1,5 +1,7 @@
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { localRedirect } from "@/lib/i18n-server";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
+import { notFound } from "next/navigation";
 import { appointment, bookingStatus, uuid } from "@/lib/booking";
 import { money } from "@/lib/experts";
 import { requireAccount } from "@/lib/supabase/account";
@@ -24,6 +26,8 @@ export default async function Receipt({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ status?: string }>;
 }) {
+  const redirect: (path: string) => never = await localRedirect();
+  const { language, t } = await getI18n();
   if (!supabaseConfig()) redirect("/demo");
   const { id } = await params;
   if (!uuid(id)) notFound();
@@ -55,78 +59,80 @@ export default async function Receipt({
           href={role === "expert" ? "/account/expert#appointments" : "/bookings"}
           className="textlink"
         >
-          {role === "expert" ? "← Lịch được phân công" : "← Lịch hẹn của tôi"}
+          {role === "expert" ? t("← Lịch được phân công") : t("← Lịch hẹn của tôi")}
         </Link>
-        <h1>Biên nhận đặt lịch demo</h1>
+        <h1>{t("Biên nhận đặt lịch demo")}</h1>
         {notice && (
           <p role="status" className="notice">
-            {notice}
+            {t(notice)}
           </p>
         )}
         <dl className="booking-summary">
           <div>
-            <dt>Mã lịch</dt>
+            <dt>{t("Mã lịch")}</dt>
             <dd>{booking.id}</dd>
           </div>
           <div>
-            <dt>Chuyên gia</dt>
+            <dt>{t("Chuyên gia")}</dt>
             <dd>{booking.expert_name}</dd>
           </div>
           <div>
-            <dt>Dịch vụ</dt>
-            <dd>{booking.service_title}</dd>
+            <dt>{t("Dịch vụ")}</dt>
+            <dd>{t(booking.service_title)}</dd>
           </div>
           <div>
-            <dt>Thời gian</dt>
-            <dd>{appointment(booking.starts_at, booking.ends_at)}</dd>
+            <dt>{t("Thời gian")}</dt>
+            <dd>{appointment(booking.starts_at, booking.ends_at, language)}</dd>
           </div>
           <div>
-            <dt>Trạng thái</dt>
+            <dt>{t("Trạng thái")}</dt>
             <dd>
               <span className={`dashboard-badge ${booking.status}`}>
-                {bookingStatus[booking.status]}
+                {t(bookingStatus[booking.status])}
               </span>
             </dd>
           </div>
           <div>
-            <dt>Tổng mô phỏng</dt>
-            <dd>{money(booking.price_vnd)}</dd>
+            <dt>{t("Tổng mô phỏng")}</dt>
+            <dd>{money(booking.price_vnd, language)}</dd>
           </div>
           <div>
-            <dt>Thanh toán</dt>
+            <dt>{t("Thanh toán")}</dt>
             <dd>
               {booking.payment_status === "simulated_refunded"
-                ? "Hoàn tiền mô phỏng"
-                : "Đã thanh toán mô phỏng"}
+                ? t("Hoàn tiền mô phỏng")
+                : t("Đã thanh toán mô phỏng")}
             </dd>
           </div>
         </dl>
         {actions?.includes("cancel") && (
           <details className="management-item">
-            <summary>Hủy lịch hẹn</summary>
-            <p>Khung giờ sẽ được mở lại và khoản thanh toán mô phỏng sẽ được hoàn.</p>
+            <summary>{t("Hủy lịch hẹn")}</summary>
+            <p>{t("Khung giờ sẽ được mở lại và khoản thanh toán mô phỏng sẽ được hoàn.")}</p>
             <form action={cancel.bind(null, id)}>
-              <DashboardSubmit className="button outline" pendingText="Đang hủy…">
-                Hủy lịch demo
+              <DashboardSubmit className="button outline" pendingText={t("Đang hủy…")}>
+                {t("Hủy lịch demo")}
               </DashboardSubmit>
             </form>
           </details>
         )}
         {actions?.includes("complete") && (
           <form action={complete.bind(null, id)}>
-            <DashboardSubmit pendingText="Đang cập nhật…">Đánh dấu hoàn thành</DashboardSubmit>
+            <DashboardSubmit pendingText={t("Đang cập nhật…")}>
+              {t("Đánh dấu hoàn thành")}
+            </DashboardSubmit>
           </form>
         )}
-        {actions?.includes("reviewed") && <p>Bạn đã đánh giá buổi tư vấn này.</p>}
+        {actions?.includes("reviewed") && <p>{t("Bạn đã đánh giá buổi tư vấn này.")}</p>}
         {actions?.includes("review") && (
           <form className="account-form" action={review.bind(null, id)}>
-            <h2>Đánh giá buổi tư vấn</h2>
-            <p>Điểm đánh giá là bắt buộc. Bạn có thể gửi kèm một nhận xét công khai.</p>
+            <h2>{t("Đánh giá buổi tư vấn")}</h2>
+            <p>{t("Điểm đánh giá là bắt buộc. Bạn có thể gửi kèm một nhận xét công khai.")}</p>
             <label>
-              Điểm đánh giá
+              {t("Điểm đánh giá")}
               <select name="rating" required defaultValue="">
                 <option value="" disabled>
-                  Chọn điểm
+                  {t("Chọn điểm")}
                 </option>
                 {[1, 2, 3, 4, 5].map((value) => (
                   <option key={value} value={value}>
@@ -136,23 +142,23 @@ export default async function Receipt({
               </select>
             </label>
             <label>
-              Nhận xét công khai
+              {t("Nhận xét công khai")}
               <textarea
                 name="body"
                 maxLength={500}
                 rows={4}
-                placeholder="Chia sẻ trải nghiệm demo, tránh thông tin cá nhân."
+                placeholder={t("Chia sẻ trải nghiệm demo, tránh thông tin cá nhân.")}
               />
             </label>
-            <DashboardSubmit pendingText="Đang gửi…">Gửi đánh giá</DashboardSubmit>
+            <DashboardSubmit pendingText={t("Đang gửi…")}>{t("Gửi đánh giá")}</DashboardSubmit>
           </form>
         )}
         <div className="account-links">
-          <Link href={`/account/inbox/${booking.id}`}>Tin nhắn lịch hẹn</Link>
-          <Link href={`/experts/${booking.expert_slug}`}>Xem hồ sơ chuyên gia</Link>
+          <Link href={`/account/inbox/${booking.id}`}>{t("Tin nhắn lịch hẹn")}</Link>
+          <Link href={`/experts/${booking.expert_slug}`}>{t("Xem hồ sơ chuyên gia")}</Link>
           {booking.status === "cancelled" && (
             <Link href={`/book/${booking.expert_slug}?service=${booking.service_id}`}>
-              Đặt lịch mới
+              {t("Đặt lịch mới")}
             </Link>
           )}
         </div>

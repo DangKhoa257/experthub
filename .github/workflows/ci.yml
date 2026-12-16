@@ -87,7 +87,7 @@ jobs:
           grep -q 'Thử đặt lịch trong Demo Mode' "$RUNNER_TEMP/reviewer-profile.html"
           export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
           mkdir -p test-results/performance
-          for entry in "landing:/" "catalog:/experts" "profile:/experts/bao-ngoc"; do
+          for entry in "landing:/" "catalog:/experts" "profile:/experts/bao-ngoc" "landing-en:/en" "catalog-en:/en/experts" "profile-en:/en/experts/bao-ngoc"; do
             route="${entry#*:}"
             name="${entry%%:*}"
             npm exec --yes --package=lighthouse@13.8.0 -- lighthouse "http://localhost:3000$route" \

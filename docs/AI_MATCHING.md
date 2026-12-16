@@ -1,5 +1,13 @@
 # Expert matching
 
+## v1.5 localized inference
+
+English requests use an E5 index built from the English seed translation. Its source fingerprints cover both the original fields and their English translations. The Vietnamese index, labeled holdouts, thresholds and historical metrics remain unchanged. If either set of source text is stale, the endpoint falls back to keyword results. Recreate the English index with `npm run matching:snapshot -- --english` after preparing the pinned model, then compare generated vector parity with `node scripts/verify-matching-index.mjs fixtures/matching/v15-index-en.json`.
+
+The hosted endpoint now requests only the selected category from Supabase, retains live availability reads, and decodes each versioned profile vector once per process. Native session initialization and tokenizer setup overlap. Profile results and open slots are kept out of persistent caches. There is still one active inference per instance. The page renders keyword results immediately and names the fallback when inference is unavailable or abstains.
+
+Run `node scripts/probe-matching-v15.mjs http://localhost:3015 test-results/v15-matching.json` against a fresh isolated app with E5 and matching fixtures enabled. The bounded probe reports raw cold and warm observations, p50 and p95, parallel requests, input guards and 429/503 behavior. The four-configuration workstation startup experiment found a median of 207 ms with the existing ONNX graph optimization, versus 202 ms extended, 381 ms basic and 161 ms disabled. These numbers exclude tokenizer setup. The default graph settings are retained for compatibility with the measured model behavior.
+
 ## v1.4.0 production verification
 
 The approved deployment `42eb171` enables on-demand E5 with the existing Production Supabase environment. Read-only verification found 72 published fictional profiles and 216 active future slots. All 72 profile content hashes matched the published vector index. The SQL and unaccented Figma requests ranked Bảo Ngọc and Đức Phúc respectively. Returned services met the requested category, budget, 30-minute duration and seven-day unreserved slot limit. An unrelated baking request and a request with impossible filters returned no profiles. [Live matching](https://experthub-three.vercel.app/experts?mode=match) · [Deployment](https://vercel.com/khoa-nox/experthub/8Vefv75TAMxDXeRCf4um5xaQwR5C)

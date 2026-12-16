@@ -1,5 +1,7 @@
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { localRedirect } from "@/lib/i18n-server";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
+import { notFound } from "next/navigation";
 import { registrationCaptchaKey, reviewerOnly, supabaseConfig } from "@/lib/supabase/config";
 import { currentUser } from "@/lib/supabase/server";
 import { safeCheckoutReturn } from "@/lib/booking";
@@ -35,9 +37,12 @@ export default async function AuthPage({
   params: Promise<{ mode: string }>;
   searchParams: Promise<{ status?: string; next?: string }>;
 }) {
+  const redirect: (path: string) => never = await localRedirect();
+  const { t } = await getI18n();
   const { mode } = await params;
   if (!Object.hasOwn(modes, mode)) notFound();
-  const { title, action } = modes[mode as keyof typeof modes];
+  const { title: sourceTitle, action } = modes[mode as keyof typeof modes];
+  const title = t(sourceTitle);
   const { status, next } = await searchParams;
   const checkout = mode === "login" ? safeCheckoutReturn(next) : null;
   const enabled = Boolean(supabaseConfig());
@@ -51,17 +56,18 @@ export default async function AuthPage({
   return (
     <main className="wrap section account-page">
       <section className="account-panel">
-        <div className="eyebrow">Tài khoản ExpertHub</div>
+        <div className="eyebrow">{t("Tài khoản ExpertHub")}</div>
         <h1>{title}</h1>
         {message && (
           <p className="notice" role="status">
-            {message}
+            {t(message)}
           </p>
         )}
         {enabled && restricted && (mode === "register" || mode === "recover") ? (
           <p className="notice">
-            Tài khoản demo do chủ dự án cấp riêng. Hãy liên hệ hỗ trợ để được cấp hoặc đặt lại tài
-            khoản.
+            {t(
+              "Tài khoản demo do chủ dự án cấp riêng. Hãy liên hệ hỗ trợ để được cấp hoặc đặt lại tài khoản.",
+            )}
           </p>
         ) : enabled ? (
           <form className="account-form" action={action}>
@@ -78,43 +84,45 @@ export default async function AuthPage({
             {mode !== "recover" && (
               <PasswordField
                 name="password"
-                label={mode === "password" ? "Mật khẩu mới" : "Mật khẩu"}
+                label={mode === "password" ? t("Mật khẩu mới") : t("Mật khẩu")}
                 isNew={mode !== "login"}
               />
             )}
             {mode === "password" && (
-              <PasswordField name="confirmPassword" label="Xác nhận mật khẩu" isNew />
+              <PasswordField name="confirmPassword" label={t("Xác nhận mật khẩu")} isNew />
             )}
             {captchaKey && <AuthCaptcha siteKey={captchaKey} />}
-            <DashboardSubmit pendingText="Đang xử lý…">
-              {mode === "recover" ? "Gửi hướng dẫn" : title}
+            <DashboardSubmit pendingText={t("Đang xử lý…")}>
+              {mode === "recover" ? t("Gửi hướng dẫn") : title}
             </DashboardSubmit>
           </form>
         ) : (
-          <p>Tính năng tài khoản chưa được cấu hình. Bạn vẫn có thể khám phá danh mục demo.</p>
+          <p>
+            {t("Tính năng tài khoản chưa được cấu hình. Bạn vẫn có thể khám phá danh mục demo.")}
+          </p>
         )}
         {enabled && mode === "login" && !restricted && (
           <div className="account-links">
-            <Link href="/auth/register">Tạo tài khoản</Link>
-            <Link href="/auth/recover">Quên mật khẩu?</Link>
+            <Link href="/auth/register">{t("Tạo tài khoản")}</Link>
+            <Link href="/auth/recover">{t("Quên mật khẩu?")}</Link>
           </div>
         )}
         {enabled && mode === "login" && restricted && (
-          <p className="notice">Đăng nhập bằng tài khoản demo đã được cấp riêng.</p>
+          <p className="notice">{t("Đăng nhập bằng tài khoản demo đã được cấp riêng.")}</p>
         )}
         {(restricted || !enabled) && mode !== "password" && (
           <div className="account-links">
-            <Link href="/demo">Trải nghiệm demo không cần tài khoản</Link>
+            <Link href="/demo">{t("Trải nghiệm demo không cần tài khoản")}</Link>
           </div>
         )}
         {enabled && (mode === "register" || mode === "recover") && (
           <div className="account-links">
-            <Link href="/auth/login">Quay lại đăng nhập</Link>
+            <Link href="/auth/login">{t("Quay lại đăng nhập")}</Link>
           </div>
         )}
         {!enabled && (
           <div className="account-links">
-            <Link href="/experts">Khám phá chuyên gia</Link>
+            <Link href="/experts">{t("Khám phá chuyên gia")}</Link>
           </div>
         )}
       </section>

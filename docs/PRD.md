@@ -1,6 +1,13 @@
 # Product requirements — v0.1
 Working name ExpertHub (not trademark-cleared; use configurable brand constants). Purpose: a demonstrable, non-commercial portfolio product, not a live marketplace. Primary audience: Vietnamese students, professionals, small-business operators seeking practical advice; fictional experts. Public UI Vietnamese first, English localization planned but not a release blocker. VND integer amounts; Asia/Ho_Chi_Minh display; UTC storage. Zero paid infrastructure target; do not assume quotas are guaranteed.
 
+## v1.5 acceptance
+
+- Vietnamese and English cover visitor, customer, expert, and admin experiences. Language choice persists, public routes retain stable localized URLs, and the simulator requires no account.
+- Localize the fictional seed and product-controlled messages. Preserve names, user-generated text, the Vietnam time zone and VND amounts.
+- Publish localized canonicals, alternates, social cards and a public-only sitemap. Use noindex on private content and the isolated review deployment.
+- Keep keyword results available during semantic work and under resource limits. Validate both languages, report measured latency and retain the established Vietnamese benchmarks.
+
 ## P0 release scope
 - Public landing, category navigation, searchable catalog, profile, service offerings and availability. Filters: category, skills, price, duration, upcoming availability; stable sorting; URL-backed filters; empty/loading/error states.
 - Auth: Supabase email sign-in, profile, customer/expert roles provisioned by secure workflow; demo visitor may browse without sign-in. Role selection never grants admin. Offer documented local test accounts; never ship public admin credentials.

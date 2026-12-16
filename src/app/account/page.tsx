@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
 import { logout } from "@/app/auth/actions";
 import { DashboardSection } from "@/components/dashboard";
 import { DashboardSubmit } from "@/components/dashboard-submit";
@@ -19,6 +20,7 @@ export default async function Account({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
+  const { language, t } = await getI18n();
   const { client, user, role } = await requireAccount();
   const [{ data: profile, error }, next] = await Promise.all([
     client.from("profiles").select("display_name").eq("id", user.id).single(),
@@ -42,60 +44,64 @@ export default async function Account({
   return (
     <main className="wrap section dashboard">
       <div className="dashboard-head">
-        <div className="eyebrow">{roleNames[role]}</div>
-        <h1>Tài khoản của bạn</h1>
+        <div className="eyebrow">{t(roleNames[role])}</div>
+        <h1>{t("Tài khoản của bạn")}</h1>
         <p>
-          Xin chào, <strong>{profile.display_name}</strong>.
+          {t("Xin chào,") + " "}
+          <strong>{profile.display_name}</strong>.
         </p>
-        <nav className="dashboard-nav" aria-label="Các mục tài khoản">
-          {role === "customer" && <Link href="/bookings">Lịch hẹn của tôi</Link>}
-          {role === "expert" && <Link href="/account/expert">Bảng điều khiển chuyên gia</Link>}
-          {role === "admin" && <Link href="/account/admin">Bảng điều khiển quản trị</Link>}
-          <a href="#settings">Cài đặt tài khoản</a>
-          <Link href="/account/inbox">Hộp thư</Link>
-          <Link href="/account/notifications">Thông báo</Link>
-          <Link href="/account/favorites">Chuyên gia đã lưu</Link>
+        <nav className="dashboard-nav" aria-label={t("Các mục tài khoản")}>
+          {role === "customer" && <Link href="/bookings">{t("Lịch hẹn của tôi")}</Link>}
+          {role === "expert" && (
+            <Link href="/account/expert">{t("Bảng điều khiển chuyên gia")}</Link>
+          )}
+          {role === "admin" && <Link href="/account/admin">{t("Bảng điều khiển quản trị")}</Link>}
+          <a href="#settings">{t("Cài đặt tài khoản")}</a>
+          <Link href="/account/inbox">{t("Hộp thư")}</Link>
+          <Link href="/account/notifications">{t("Thông báo")}</Link>
+          <Link href="/account/favorites">{t("Chuyên gia đã lưu")}</Link>
         </nav>
       </div>
       {message && (
         <p className="notice" role="status">
-          {message}
+          {t(message)}
         </p>
       )}
       {role === "customer" && (
-        <DashboardSection id="next-booking" title="Lịch hẹn gần nhất sắp tới">
+        <DashboardSection id="next-booking" title={t("Lịch hẹn gần nhất sắp tới")}>
           {next?.data ? (
             <div className="dashboard-row">
               <div>
                 <strong>
-                  {next.data.expert_name} · {next.data.service_title}
+                  {next.data.expert_name} · {t(next.data.service_title)}
                 </strong>
-                <p>{appointment(next.data.starts_at, next.data.ends_at)}</p>
+                <p>{appointment(next.data.starts_at, next.data.ends_at, language)}</p>
               </div>
               <Link className="book" href={`/bookings/${next.data.id}`}>
-                Xem chi tiết
+                {t("Xem chi tiết")}
               </Link>
             </div>
           ) : (
             <p className="dashboard-empty">
-              Bạn chưa có lịch hẹn sắp tới.{" "}
+              {t("Bạn chưa có lịch hẹn sắp tới.")}{" "}
               <Link className="textlink" href="/experts">
-                Tìm chuyên gia
+                {t("Tìm chuyên gia")}
               </Link>
             </p>
           )}
           <Link href="/bookings" className="textlink">
-            Xem lịch hẹn và lịch sử
+            {t("Xem lịch hẹn và lịch sử")}
           </Link>
         </DashboardSection>
       )}
-      <DashboardSection id="settings" title="Cài đặt tài khoản">
+      <DashboardSection id="settings" title={t("Cài đặt tài khoản")}>
         <p>
-          Email đăng nhập · <strong>{user.email}</strong>
+          {t("Email đăng nhập ·") + " "}
+          <strong>{user.email}</strong>
         </p>
         <form className="account-form" action={updateProfile}>
           <label>
-            Tên hiển thị
+            {t("Tên hiển thị")}
             <input
               name="display_name"
               defaultValue={profile.display_name}
@@ -105,14 +111,14 @@ export default async function Account({
               required
             />
           </label>
-          <small id="display-name-help">Tối đa 80 ký tự.</small>
-          <DashboardSubmit>Lưu hồ sơ</DashboardSubmit>
+          <small id="display-name-help">{t("Tối đa 80 ký tự.")}</small>
+          <DashboardSubmit>{t("Lưu hồ sơ")}</DashboardSubmit>
         </form>
         <div className="account-links">
-          <Link href="/auth/password">Đổi mật khẩu</Link>
+          <Link href="/auth/password">{t("Đổi mật khẩu")}</Link>
           <form action={logout}>
-            <DashboardSubmit className="book" pendingText="Đang đăng xuất…">
-              Đăng xuất
+            <DashboardSubmit className="book" pendingText={t("Đang đăng xuất…")}>
+              {t("Đăng xuất")}
             </DashboardSubmit>
           </form>
         </div>

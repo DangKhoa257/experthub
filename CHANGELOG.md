@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5 — Preview
+
+- Added Vietnamese and English navigation, catalog content, booking, reviewer access, dashboards, messaging, notifications and Demo Mode. The language switch preserves the current route and filters.
+- Added localized titles, alternates, canonical links, structured data, and branded social cards. Private routes and isolated deployments use search indexing controls.
+- Added an English E5 index for the translated seed and retained the Vietnamese benchmark and model. The catalog keeps keyword recommendations visible during semantic inference.
+
 ## v1.4.0 – 2026-12-16
 
 - Added bounded on-demand semantic inference with the pinned multilingual E5 model, first-party CPU execution and a transparent keyword fallback.

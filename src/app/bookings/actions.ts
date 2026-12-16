@@ -1,10 +1,12 @@
 "use server";
+import { localRedirect } from "@/lib/i18n-server";
 
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { uuid } from "@/lib/booking";
 import { requireAccount } from "@/lib/supabase/account";
 
 export async function reserve(slug: string, service: string, slot: string, key: string) {
+  const redirect: (path: string) => never = await localRedirect();
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || ![service, slot, key].every(uuid)) notFound();
   const { client } = await requireAccount();
   const { data, error } = await client.rpc("reserve_booking", {
@@ -20,6 +22,7 @@ export async function reserve(slug: string, service: string, slot: string, key: 
 }
 
 export async function cancel(id: string) {
+  const redirect: (path: string) => never = await localRedirect();
   if (!uuid(id)) notFound();
   const { client } = await requireAccount();
   const { error } = await client.rpc("cancel_booking", { p_booking: id });
@@ -27,6 +30,7 @@ export async function cancel(id: string) {
 }
 
 export async function complete(id: string) {
+  const redirect: (path: string) => never = await localRedirect();
   if (!uuid(id)) notFound();
   const { client } = await requireAccount();
   const { error } = await client.rpc("complete_booking", { p_booking: id });
@@ -34,6 +38,7 @@ export async function complete(id: string) {
 }
 
 export async function review(id: string, form: FormData) {
+  const redirect: (path: string) => never = await localRedirect();
   if (!uuid(id)) notFound();
   const rating = Number(form.get("rating"));
   const body = String(form.get("body") ?? "").trim();

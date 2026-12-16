@@ -3,12 +3,13 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { EngagementProvider } from "@/components/engagement-context";
 import { currentUser } from "@/lib/supabase/server";
-import "@fontsource-variable/inter/wght.css";
+import { LocaleProvider } from "@/components/locale";
+import { getI18n } from "@/lib/i18n-server";
+import { requestMetadata, structuredData } from "@/lib/seo";
+import { preload } from "react-dom";
 import "./globals.css";
-export const metadata: Metadata = {
+const brandMetadata: Metadata = {
   referrer: "strict-origin",
-  title: "ExpertHub — Gặp đúng người, đi xa hơn",
-  description: "Bản xem trước ExpertHub: khám phá chuyên gia hư cấu theo nhu cầu của bạn.",
   applicationName: "ExpertHub",
   icons: {
     icon: [
@@ -18,8 +19,28 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...brandMetadata, ...(await requestMetadata()) };
+}
+
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const user = await currentUser();
+  const [user, { language, t }, json] = await Promise.all([
+    currentUser(),
+    getI18n(),
+    structuredData(),
+  ]);
+  preload("/fonts/inter-5.3.2/latin.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+  if (language === "vi") {
+    preload("/fonts/inter-5.3.2/vietnamese.woff2", {
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous",
+    });
+  }
   const content = (
     <>
       <SiteHeader />
@@ -28,19 +49,22 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     </>
   );
   return (
-    <html lang="vi" data-scroll-behavior="smooth">
+    <html lang={language} data-scroll-behavior="smooth">
       <body>
-        <a className="skip-link" href="#main-content">
-          Chuyển đến nội dung chính
-        </a>
-        {user ? (
-          <EngagementProvider key={user.id} user={user.id}>
-            {content}
-          </EngagementProvider>
-        ) : (
-          content
-        )}
-        <SiteFooter />
+        {json && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />}
+        <LocaleProvider language={language}>
+          <a className="skip-link" href="#main-content">
+            {t("Chuyển đến nội dung chính")}
+          </a>
+          {user ? (
+            <EngagementProvider key={user.id} user={user.id}>
+              {content}
+            </EngagementProvider>
+          ) : (
+            content
+          )}
+          <SiteFooter />
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
 import { notFound } from "next/navigation";
 import { uuid } from "@/lib/booking";
 import { requireAccount } from "@/lib/supabase/account";
@@ -7,6 +8,7 @@ import { ConversationChat } from "@/components/conversation-chat";
 import { ConversationInbox } from "@/components/conversation-inbox";
 
 export default async function ThreadPage({ params }: { params: Promise<{ id: string }> }) {
+  const { t } = await getI18n();
   const { id } = await params;
   if (!uuid(id)) notFound();
   const { client, user } = await requireAccount();
@@ -20,9 +22,9 @@ export default async function ThreadPage({ params }: { params: Promise<{ id: str
   return (
     <main className="wrap section dashboard">
       <Link href="/account/inbox" className="textlink">
-        ← Tất cả cuộc trò chuyện
+        {t("← Tất cả cuộc trò chuyện")}
       </Link>
-      <h1>Hộp thư</h1>
+      <h1>{t("Hộp thư")}</h1>
       <div className="conversation-layout conversation-active">
         <ConversationInbox initial={list.data} selected={id} />
         <ConversationChat key={id} thread={thread.data[0]} initial={history} actor={user.id} />

@@ -1,6 +1,8 @@
 import { normalize, type Filters } from "./filter.ts";
 import { filterCatalog } from "./catalog-filters.ts";
 import type { CatalogExpert } from "./supabase/catalog";
+import { localizedProfile } from "./catalog-language.ts";
+import type { Language } from "./i18n.ts";
 
 const stop = new Set(
   "toi minh ban can muon ve va cho voi mot cua de co theo dang tu trong nhung lam nho hay giup duoc nao cac nhu the la khong biet dau tim chuyen gia tu van ho tro cach nguoi dang hoac".split(
@@ -22,8 +24,34 @@ export function eligibleMatches(
   experts: CatalogExpert[],
   filters: Filters & { duration?: number; skill?: string },
   slots: Map<string, Set<number>>,
+  language: Language = "vi",
 ) {
-  return filterCatalog(experts, { ...filters, query: undefined, sort: "default" }, slots);
+  return filterCatalog(experts, { ...filters, query: undefined, sort: "default" }, slots, language);
+}
+
+export function scoreLocalizedMatches(
+  query: string,
+  eligible: CatalogExpert[],
+  language: Language,
+) {
+  const original = scoreMatches(query, eligible);
+  if (language === "vi") return original;
+  const english = new Map(
+    scoreMatches(
+      query,
+      eligible.map((expert) => localizedProfile(expert, language)),
+    ).map((row) => [row.expert.slug, row]),
+  );
+  return original.map((row) => {
+    const translated = english.get(row.expert.slug);
+    if (
+      !translated ||
+      (!translated.hasEvidence && row.hasEvidence) ||
+      translated.lexical <= row.lexical
+    )
+      return row;
+    return { ...translated, expert: row.expert };
+  });
 }
 
 export type Match = {

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
 import type { ReactNode } from "react";
 import { appointment, bookingStatus } from "@/lib/booking";
 import { money } from "@/lib/experts";
@@ -41,7 +42,7 @@ export function DashboardSection({
   );
 }
 
-export function BookingGroups({
+export async function BookingGroups({
   rows,
   now,
   expert = false,
@@ -50,27 +51,28 @@ export function BookingGroups({
   now: number;
   expert?: boolean;
 }) {
+  const { language, t } = await getI18n();
   const groups = [
     {
       id: "upcoming",
-      title: "Sắp tới",
+      title: t("Sắp tới"),
       rows: rows.filter((row) => row.status === "confirmed" && Date.parse(row.starts_at) > now),
     },
     {
       id: "pending",
-      title: "Đang diễn ra hoặc chờ hoàn thành",
+      title: t("Đang diễn ra hoặc chờ hoàn thành"),
       rows: rows
         .filter((row) => row.status === "confirmed" && Date.parse(row.starts_at) <= now)
         .reverse(),
     },
     {
       id: "completed",
-      title: "Đã hoàn thành",
+      title: t("Đã hoàn thành"),
       rows: rows.filter((row) => row.status === "completed").reverse(),
     },
     {
       id: "cancelled",
-      title: "Đã hủy",
+      title: t("Đã hủy"),
       rows: rows.filter((row) => row.status === "cancelled").reverse(),
     },
   ];
@@ -79,29 +81,34 @@ export function BookingGroups({
       {rows.length ? (
         <ul className="dashboard-list">
           {rows.map((booking) => {
-            const when = appointment(booking.starts_at, booking.ends_at);
+            const when = appointment(booking.starts_at, booking.ends_at, language);
             const label =
-              !expert && booking.status === "completed" ? "Chi tiết và đánh giá" : "Xem chi tiết";
+              !expert && booking.status === "completed"
+                ? t("Chi tiết và đánh giá")
+                : t("Xem chi tiết");
             return (
               <li className="dashboard-row" key={booking.id}>
                 <div>
                   <strong>
                     {expert
-                      ? booking.service_title
-                      : `${booking.expert_name} · ${booking.service_title}`}
+                      ? t(booking.service_title)
+                      : `${booking.expert_name} · ${t(booking.service_title)}`}
                   </strong>
                   <p>{when}</p>
                   <p>
                     <span className={`dashboard-badge ${booking.status}`}>
-                      {bookingStatus[booking.status]}
+                      {t(bookingStatus[booking.status])}
                     </span>{" "}
-                    · {money(booking.price_vnd)}
+                    · {money(booking.price_vnd, language)}
                   </p>
                 </div>
                 <Link
                   href={`/bookings/${booking.id}`}
                   className="book"
-                  aria-label={`Xem lịch với ${booking.expert_name} lúc ${when}`}
+                  aria-label={t("Xem lịch với {v1} lúc {v2}", {
+                    v1: booking.expert_name,
+                    v2: when,
+                  })}
                 >
                   {label}
                 </Link>
@@ -110,7 +117,7 @@ export function BookingGroups({
           })}
         </ul>
       ) : (
-        <p className="dashboard-empty">Chưa có lịch hẹn ở mục này.</p>
+        <p className="dashboard-empty">{t("Chưa có lịch hẹn ở mục này.")}</p>
       )}
     </DashboardSection>
   ));

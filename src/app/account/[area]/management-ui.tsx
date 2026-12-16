@@ -17,15 +17,23 @@ const messages = {
   reserved: "Khung giờ đã được đặt. Thay đổi chưa được lưu.",
 } as const;
 
-export function ManagementNotice({ query, section }: { query: DashboardQuery; section: string }) {
+export async function ManagementNotice({
+  query,
+  section,
+}: {
+  query: DashboardQuery;
+  section: string;
+}) {
   const { status } = query;
   if (query.section !== section || !status || !Object.hasOwn(messages, status)) return null;
+  const { t } = await getI18n();
   return (
     <p
       className={`notice ${status === "saved" ? "" : "dashboard-error"}`}
       role={status === "saved" ? "status" : "alert"}
     >
-      {messages[status as keyof typeof messages]}
+      {t(messages[status as keyof typeof messages])}
     </p>
   );
 }
+import { getI18n } from "@/lib/i18n-server";

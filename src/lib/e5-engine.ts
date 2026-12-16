@@ -8,15 +8,18 @@ export const e5Directory = join(".matching-local", "models", modelId);
 export const e5Dimension = 384;
 
 export async function loadNativeEmbedder(directory = e5Directory) {
-  const [tokenizerJson, tokenizerConfig] = await Promise.all([
-    readFile(join(directory, "tokenizer.json"), "utf8"),
-    readFile(join(directory, "tokenizer_config.json"), "utf8"),
-  ]);
-  const tokenizer = new Tokenizer(JSON.parse(tokenizerJson), JSON.parse(tokenizerConfig));
-  const session = await InferenceSession.create(join(directory, "onnx", "model_quantized.onnx"), {
+  const native = InferenceSession.create(join(directory, "onnx", "model_quantized.onnx"), {
     executionProviders: ["cpu"],
     intraOpNumThreads: 1,
     interOpNumThreads: 1,
+  });
+  const config = Promise.all([
+    readFile(join(directory, "tokenizer.json"), "utf8"),
+    readFile(join(directory, "tokenizer_config.json"), "utf8"),
+  ]).then(([json, options]) => new Tokenizer(JSON.parse(json), JSON.parse(options)));
+  const [tokenizer, session] = await Promise.all([config, native]).catch(async (error: unknown) => {
+    await native.then((loaded) => loaded.release()).catch(() => {});
+    throw error;
   });
   return async (text: string, kind: "query" | "passage") => {
     const encoded = tokenizer.encode(`${kind}: ${text}`);

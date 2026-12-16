@@ -1,20 +1,26 @@
+"use client";
+
+import { localizedProfile } from "@/lib/catalog-language";
+import { useI18n } from "@/components/locale";
 import { money } from "@/lib/experts";
 import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertPortrait } from "./expert-portrait";
 import { ProfileLink } from "./profile-link";
 import { FavoriteButton } from "./favorite-button";
 export function ExpertCard({
-  expert,
+  expert: profile,
   reason,
 }: {
   expert: CatalogExpert;
   reason?: React.ReactNode;
 }) {
+  const { language, t } = useI18n();
+  const expert = localizedProfile(profile, language);
   return (
     <article className="expertcard">
       <div className="expertimg">
         <ExpertPortrait expert={expert} />
-        <span className="demo">HỒ SƠ DEMO</span>
+        <span className="demo">{t("HỒ SƠ DEMO")}</span>
         {expert.id && <FavoriteButton id={expert.id} name={expert.name} />}
       </div>
       <div className="expertbody">
@@ -26,13 +32,18 @@ export function ExpertCard({
           ))}
         </div>
         {reason ?? (
-          <div className="nextslot">{expert.id ? "Lịch hẹn mô phỏng" : "Hồ sơ xem trước"}</div>
+          <div className="nextslot">
+            {expert.id ? t("Lịch hẹn mô phỏng") : t("Hồ sơ xem trước")}
+          </div>
         )}
         <div className="cardfoot">
           <div>
-            <strong>{money(expert.price)}</strong>
+            <strong>{money(expert.price, language)}</strong>
             <br />
-            <small>/ {expert.services[0]?.duration_minutes ?? 45} phút · giá minh họa</small>
+            <small>
+              / {expert.services[0]?.duration_minutes ?? 45}
+              {" " + t("phút · giá minh họa")}
+            </small>
           </div>
           <ProfileLink slug={expert.slug} />
         </div>

@@ -27,9 +27,12 @@ export function matchingFixtureCatalog(): CatalogExpert[] {
             .join(""),
     services: [30, 60].map((duration) => ({
       id: `${row.slug}-${duration}`,
-      title: `Tư vấn ${row.tags[0]}`,
+      title: duration === 30 ? "Trao đổi định hướng" : "Góp ý chuyên sâu",
       duration_minutes: duration,
-      description: "Dịch vụ minh họa dành cho bản xem trước.",
+      description:
+        duration === 30
+          ? "Xác định mục tiêu và bước thực hành đầu tiên."
+          : "Xem ví dụ của bạn và xây dựng kế hoạch hành động.",
       price_vnd: row.price + (duration === 60 ? 180000 : 0),
     })),
   }));

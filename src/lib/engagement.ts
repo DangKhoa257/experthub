@@ -27,12 +27,16 @@ export function noticeHref(notice: Notice) {
     : `/bookings/${notice.booking_id}`;
 }
 
-export function engagementTime(value: string) {
-  return dateTime.format(new Date(value));
+export function engagementTime(value: string, language: "vi" | "en" = "vi") {
+  return dateTime[language].format(new Date(value));
 }
 
-const dateTime = new Intl.DateTimeFormat("vi-VN", {
+const dateTimeOptions: Intl.DateTimeFormatOptions = {
   timeZone: "Asia/Ho_Chi_Minh",
   dateStyle: "short",
   timeStyle: "short",
-});
+};
+const dateTime = {
+  vi: new Intl.DateTimeFormat("vi-VN", dateTimeOptions),
+  en: new Intl.DateTimeFormat("en-GB", dateTimeOptions),
+};

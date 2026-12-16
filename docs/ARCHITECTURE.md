@@ -1,5 +1,11 @@
 # Architecture
 
+## Locales and discovery
+
+Unprefixed routes render Vietnamese and `/en` routes render English through the same App Router handlers. The proxy sets a trusted request locale, while a first-party preference cookie remembers explicit navigation choices. Links and post-action redirects preserve locale. Supabase uses the existing confirmation callback, where the browser preference controls the page copy. Database amounts remain VND and stored times remain UTC.
+
+Translation of public fictional seed content happens at the presentation and English ranking boundaries. User-generated messages, reviews and edited profile content retain the original language. Public metadata uses production canonical URLs and reciprocal language alternates. Only production public pages enter the sitemap. Private routes and isolated previews carry indexing restrictions. Social cards use the existing ExpertHub SVG identity.
+
 ExpertHub is a Next.js App Router application backed by Supabase Auth and PostgreSQL. Public reads and protected layouts render on the server. Client components handle interactive search, dialogs and pending forms. The server uses a publishable key and an authenticated session when required. PostgreSQL verifies authorization even when a caller reaches the data API directly.
 
 ```mermaid

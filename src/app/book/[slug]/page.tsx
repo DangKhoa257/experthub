@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import Link from "@/components/locale";
 import { notFound } from "next/navigation";
 import { checkoutPath, vietnamDay, vietnamDayLabel, vietnamTime } from "@/lib/booking";
 import { money } from "@/lib/experts";
@@ -12,6 +13,7 @@ export default async function Calendar({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ service?: string; day?: string; status?: string }>;
 }) {
+  const { language, t } = await getI18n();
   const { slug } = await params;
   const query = await searchParams;
   const expert = await loadExpert(slug);
@@ -29,50 +31,56 @@ export default async function Calendar({
   return (
     <main className="wrap section booking-page">
       <Link href={`/experts/${slug}`} className="textlink">
-        ← Hồ sơ {expert.name}
+        {t("← Hồ sơ") + " "}
+        {expert.name}
       </Link>
-      <div className="eyebrow">Đặt lịch mô phỏng</div>
-      <h1>Chọn lịch tư vấn</h1>
-      <p className="intro">Lịch trong 30 ngày tới theo giờ Việt Nam (GMT+7).</p>
+      <div className="eyebrow">{t("Đặt lịch mô phỏng")}</div>
+      <h1>{t("Chọn lịch tư vấn")}</h1>
+      <p className="intro">{t("Lịch trong 30 ngày tới theo giờ Việt Nam (GMT+7).")}</p>
       <BookingProgress current={service ? 1 : 0} />
       {query.status && (
         <p className="notice" role="status">
           {query.status === "overlap"
-            ? "Lịch này trùng với một lịch hẹn của bạn."
+            ? t("Lịch này trùng với một lịch hẹn của bạn.")
             : query.status === "limit"
-              ? "Bạn đã đạt giới hạn đặt lịch demo: tối đa 3 lịch đang hoạt động và 12 lượt đặt trong 24 giờ. Bạn có thể quản lý lịch hiện có trong Lịch hẹn của tôi."
-              : "Chưa đặt được lịch. Hãy chọn lại dịch vụ hoặc khung giờ."}
+              ? t(
+                  "Bạn đã đạt giới hạn đặt lịch demo: tối đa 3 lịch đang hoạt động và 12 lượt đặt trong 24 giờ. Bạn có thể quản lý lịch hiện có trong Lịch hẹn của tôi.",
+                )
+              : t("Chưa đặt được lịch. Hãy chọn lại dịch vụ hoặc khung giờ.")}
         </p>
       )}
       {!service ? (
         <section className="booking-card">
-          <h2>Chọn dịch vụ</h2>
+          <h2>{t("Chọn dịch vụ")}</h2>
           {expert.services.length ? (
             <ul className="booking-list">
               {expert.services.map((item) => (
                 <li className="service-card" key={item.id}>
                   <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
+                    <h3>{t(item.title)}</h3>
+                    <p>{t(item.description)}</p>
                     <p>
-                      {item.duration_minutes} phút · {money(item.price_vnd)}
+                      {item.duration_minutes}
+                      {" " + t("phút ·") + " "}
+                      {money(item.price_vnd, language)}
                     </p>
                     <Link className="book" href={`/book/${slug}?service=${item.id}`}>
-                      Chọn dịch vụ <span className="sr-only">{item.title}</span>
+                      {t("Chọn dịch vụ") + " "}
+                      <span className="sr-only">{t(item.title)}</span>
                     </Link>
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p>Chuyên gia này chưa mở dịch vụ đặt lịch.</p>
+            <p>{t("Chuyên gia này chưa mở dịch vụ đặt lịch.")}</p>
           )}
         </section>
       ) : (
         <div className="detail-layout">
           <section className="booking-card">
-            <h2>Ngày và giờ</h2>
-            <nav className="calendar-days" aria-label="Ngày còn lịch">
+            <h2>{t("Ngày và giờ")}</h2>
+            <nav className="calendar-days" aria-label={t("Ngày còn lịch")}>
               {Array.from(days, ([day, entries]) => (
                 <Link
                   key={day}
@@ -80,12 +88,12 @@ export default async function Calendar({
                   aria-current={day === activeDay ? "date" : undefined}
                   href={`/book/${slug}?${new URLSearchParams({ service: service.id, day })}`}
                 >
-                  {vietnamDayLabel(entries[0].starts_at)}
+                  {vietnamDayLabel(entries[0].starts_at, language)}
                 </Link>
               ))}
             </nav>
             {daySlots.length ? (
-              <ul className="calendar-slots" aria-label="Khung giờ còn trống">
+              <ul className="calendar-slots" aria-label={t("Khung giờ còn trống")}>
                 {daySlots.map((slot) => (
                   <li key={slot.id}>
                     <Link className="book" href={checkoutPath(slug, service.id, slot.id)}>
@@ -95,18 +103,22 @@ export default async function Calendar({
                 ))}
               </ul>
             ) : (
-              <p>Chưa có khung giờ cho dịch vụ này. Hãy thử dịch vụ khác hoặc quay lại sau.</p>
+              <p>
+                {t("Chưa có khung giờ cho dịch vụ này. Hãy thử dịch vụ khác hoặc quay lại sau.")}
+              </p>
             )}
           </section>
           <aside className="booking-preview">
-            <h2>Dịch vụ</h2>
-            <strong>{service.title}</strong>
-            <p>{service.description}</p>
+            <h2>{t("Dịch vụ")}</h2>
+            <strong>{t(service.title)}</strong>
+            <p>{t(service.description)}</p>
             <p>
-              {service.duration_minutes} phút · {money(service.price_vnd)}
+              {service.duration_minutes}
+              {" " + t("phút ·") + " "}
+              {money(service.price_vnd, language)}
             </p>
             <Link className="book" href={`/book/${slug}`}>
-              Đổi dịch vụ
+              {t("Đổi dịch vụ")}
             </Link>
           </aside>
         </div>

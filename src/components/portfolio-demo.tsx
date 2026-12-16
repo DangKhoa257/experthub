@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
 import { useState } from "react";
 import { EngagementIcon } from "./engagement-icons";
@@ -18,6 +19,7 @@ type DemoRole = "customer" | "expert";
 type DemoNotice = { text: string; recipient: DemoRole; read: boolean };
 
 export function PortfolioDemo() {
+  const { t } = useI18n();
   const [role, setRole] = useState<DemoRole>("customer");
   const [service, setService] = useState<number | null>(null);
   const [time, setTime] = useState("");
@@ -39,7 +41,7 @@ export function PortfolioDemo() {
     setTime("");
     setChat([]);
     setDraft("");
-    setMessage("Bạn có thể bắt đầu một lượt đặt mới.");
+    setMessage(t("Bạn có thể bắt đầu một lượt đặt mới."));
   }
 
   function notify(recipient: DemoRole, text: string) {
@@ -47,15 +49,15 @@ export function PortfolioDemo() {
   }
 
   return (
-    <section className="dashboard-panel portfolio-simulator" aria-label="Trình mô phỏng">
-      <div className="dashboard-nav" role="group" aria-label="Chọn góc nhìn">
+    <section className="dashboard-panel portfolio-simulator" aria-label={t("Trình mô phỏng")}>
+      <div className="dashboard-nav" role="group" aria-label={t("Chọn góc nhìn")}>
         <button
           className="book"
           type="button"
           aria-pressed={role === "customer"}
           onClick={() => setRole("customer")}
         >
-          Khách hàng
+          {t("Khách hàng")}
         </button>
         <button
           className="book"
@@ -63,7 +65,7 @@ export function PortfolioDemo() {
           aria-pressed={role === "expert"}
           onClick={() => setRole("expert")}
         >
-          Chuyên gia
+          {t("Chuyên gia")}
         </button>
       </div>
       <p role="status" className="demo-status">
@@ -71,7 +73,7 @@ export function PortfolioDemo() {
       </p>
       {role === "expert" && (
         <div className="demo-actions">
-          <h2>Khung giờ mẫu ngày mai (GMT+7)</h2>
+          <h2>{t("Khung giờ mẫu ngày mai (GMT+7)")}</h2>
           <ul className="booking-list demo-actions">
             {times.map((option) => {
               const reserved = booking?.time === option && booking.status !== "cancelled";
@@ -79,7 +81,7 @@ export function PortfolioDemo() {
               return (
                 <li key={option} className="dashboard-row">
                   <span>
-                    {option} · {reserved ? "Đã đặt" : isClosed ? "Đang tắt" : "Còn trống"}
+                    {option} · {reserved ? t("Đã đặt") : isClosed ? t("Đang tắt") : t("Còn trống")}
                   </span>
                   {!reserved && (
                     <button
@@ -91,11 +93,14 @@ export function PortfolioDemo() {
                         );
                         if (!isClosed && time === option) setTime("");
                         setMessage(
-                          `Khung ${option} ${isClosed ? "đã mở" : "đã tắt"} trong mô phỏng.`,
+                          t("Khung {v1} {v2} trong mô phỏng.", {
+                            v1: option,
+                            v2: isClosed ? "đã mở" : "đã tắt",
+                          }),
                         );
                       }}
                     >
-                      {isClosed ? "Mở" : "Tắt"} khung {option}
+                      {isClosed ? t("Mở") : t("Tắt")} {t("Khung {v1}", { v1: option })}
                     </button>
                   )}
                 </li>
@@ -106,18 +111,20 @@ export function PortfolioDemo() {
       )}
       {booking ? (
         <div className="demo-actions">
-          <h2>{role === "customer" ? "Biên nhận mẫu" : "Lịch hẹn được phân công"}</h2>
+          <h2>{role === "customer" ? t("Biên nhận mẫu") : t("Lịch hẹn được phân công")}</h2>
           <p>
-            {services[booking.service].name} · {services[booking.service].terms} mô phỏng
+            {t(services[booking.service].name)} · {t(services[booking.service].terms)}
+            {" " + t("mô phỏng")}
           </p>
           <p>
-            Ngày mai lúc {booking.time} (GMT+7) ·{" "}
+            {t("Ngày mai lúc") + " "}
+            {booking.time} (GMT+7) ·{" "}
             <strong>
               {booking.status === "confirmed"
-                ? "Đã xác nhận"
+                ? t("Đã xác nhận")
                 : booking.status === "completed"
-                  ? "Đã hoàn thành"
-                  : "Đã hủy"}
+                  ? t("Đã hoàn thành")
+                  : t("Đã hủy")}
             </strong>
           </p>
           {booking.status === "confirmed" && (
@@ -128,22 +135,27 @@ export function PortfolioDemo() {
                 setBooking({ ...booking, status: role === "customer" ? "cancelled" : "completed" });
                 notify(
                   otherRole,
-                  role === "customer" ? "Lịch mẫu đã được hủy" : "Buổi tư vấn mẫu đã hoàn thành",
+                  role === "customer"
+                    ? t("Lịch mẫu đã được hủy")
+                    : t("Buổi tư vấn mẫu đã hoàn thành"),
                 );
                 setMessage(
                   role === "customer"
-                    ? "Đã hủy lịch và hoàn tiền mô phỏng."
-                    : "Đã mô phỏng buổi tư vấn kết thúc.",
+                    ? t("Đã hủy lịch và hoàn tiền mô phỏng.")
+                    : t("Đã mô phỏng buổi tư vấn kết thúc."),
                 );
               }}
             >
-              {role === "customer" ? "Hủy lịch mẫu" : "Mô phỏng buổi đã kết thúc"}
+              {role === "customer" ? t("Hủy lịch mẫu") : t("Mô phỏng buổi đã kết thúc")}
             </button>
           )}
           {role === "customer" &&
             booking.status === "completed" &&
             (booking.rating ? (
-              <p>Điểm đánh giá mẫu đã gửi · {booking.rating}/5</p>
+              <p>
+                {t("Điểm đánh giá mẫu đã gửi ·") + " "}
+                {booking.rating}/5
+              </p>
             ) : (
               <form
                 className="account-form"
@@ -151,15 +163,15 @@ export function PortfolioDemo() {
                   event.preventDefault();
                   const rating = String(new FormData(event.currentTarget).get("rating"));
                   setBooking({ ...booking, rating });
-                  notify("expert", "Buổi tư vấn mẫu có đánh giá mới");
-                  setMessage("Đã lưu điểm đánh giá trong phiên mô phỏng.");
+                  notify("expert", t("Buổi tư vấn mẫu có đánh giá mới"));
+                  setMessage(t("Đã lưu điểm đánh giá trong phiên mô phỏng."));
                 }}
               >
                 <label>
-                  Điểm đánh giá mẫu
+                  {t("Điểm đánh giá mẫu")}
                   <select name="rating" defaultValue="" required>
                     <option value="" disabled>
-                      Chọn điểm
+                      {t("Chọn điểm")}
                     </option>
                     {[1, 2, 3, 4, 5].map((rating) => (
                       <option key={rating} value={rating}>
@@ -169,35 +181,42 @@ export function PortfolioDemo() {
                   </select>
                 </label>
                 <button className="button" type="submit">
-                  Gửi điểm đánh giá mẫu
+                  {t("Gửi điểm đánh giá mẫu")}
                 </button>
               </form>
             ))}
           {role === "customer" && resolved && (
             <button className="book" type="button" onClick={startOver}>
-              Đặt lượt mới
+              {t("Đặt lượt mới")}
             </button>
           )}
         </div>
       ) : role === "expert" ? (
-        <p className="dashboard-empty">Chưa có lịch hẹn. Hãy tạo một lịch ở góc nhìn khách hàng.</p>
+        <p className="dashboard-empty">
+          {t("Chưa có lịch hẹn. Hãy tạo một lịch ở góc nhìn khách hàng.")}
+        </p>
       ) : (
         <div className="demo-actions">
-          <h2>{["1. Chọn dịch vụ mẫu", "2. Chọn giờ mẫu", "3. Xác nhận mô phỏng"][step]}</h2>
+          <h2>
+            {[t("1. Chọn dịch vụ mẫu"), t("2. Chọn giờ mẫu"), t("3. Xác nhận mô phỏng")][step]}
+          </h2>
           {service === null ? (
             services.map((item, index) => (
               <button
                 className="book"
                 type="button"
-                key={item.name}
+                key={t(item.name)}
                 onClick={() => setService(index)}
               >
-                {item.name} · {item.terms}
+                {t(item.name)} · {t(item.terms)}
               </button>
             ))
           ) : !time ? (
             <>
-              <p>{services[service].name} · Ngày mai (GMT+7)</p>
+              <p>
+                {t(services[service].name)}
+                {" " + t("· Ngày mai (GMT+7)")}
+              </p>
               {times
                 .filter((option) => !closed.includes(option))
                 .map((option) => (
@@ -211,38 +230,43 @@ export function PortfolioDemo() {
                   </button>
                 ))}
               {closed.length === times.length && (
-                <p>Chưa có giờ mẫu. Bạn có thể mở lại giờ ở góc nhìn chuyên gia.</p>
+                <p>{t("Chưa có giờ mẫu. Bạn có thể mở lại giờ ở góc nhìn chuyên gia.")}</p>
               )}
               <button className="book" type="button" onClick={() => setService(null)}>
-                Đổi dịch vụ mẫu
+                {t("Đổi dịch vụ mẫu")}
               </button>
             </>
           ) : (
             <>
               <p>
-                {services[service].name} · Ngày mai lúc {time} (GMT+7)
+                {t(services[service].name)}
+                {" " + t("· Ngày mai lúc") + " "}
+                {time} (GMT+7)
               </p>
-              <p>{services[service].terms} mô phỏng · Không thu tiền.</p>
+              <p>
+                {t(services[service].terms)}
+                {" " + t("mô phỏng · Không thu tiền.")}
+              </p>
               <button
                 className="button"
                 type="button"
                 onClick={() => {
                   setBooking({ service, time, status: "confirmed" });
-                  notify("expert", "Có lịch tư vấn mẫu mới");
-                  setMessage("Đã đặt lịch trong phiên mô phỏng.");
+                  notify("expert", t("Có lịch tư vấn mẫu mới"));
+                  setMessage(t("Đã đặt lịch trong phiên mô phỏng."));
                 }}
               >
-                Xác nhận lịch mẫu
+                {t("Xác nhận lịch mẫu")}
               </button>
               <button className="book" type="button" onClick={() => setTime("")}>
-                Đổi giờ mẫu
+                {t("Đổi giờ mẫu")}
               </button>
             </>
           )}
         </div>
       )}
-      <section className="demo-engagement demo-actions" aria-label="Tương tác trong phiên mẫu">
-        <h2>Tương tác trong phiên mẫu</h2>
+      <section className="demo-engagement demo-actions" aria-label={t("Tương tác trong phiên mẫu")}>
+        <h2>{t("Tương tác trong phiên mẫu")}</h2>
         {role === "customer" && (
           <>
             <button
@@ -251,14 +275,17 @@ export function PortfolioDemo() {
               aria-pressed={saved}
               onClick={() => setSaved(!saved)}
             >
-              <EngagementIcon name="heart" /> Lưu chuyên gia mẫu
+              <EngagementIcon name="heart" />
+              {" " + t("Lưu chuyên gia mẫu")}
             </button>
-            {saved && <p>Chuyên gia đã lưu · Minh Anh (hồ sơ hư cấu)</p>}
+            {saved && <p>{t("Chuyên gia đã lưu · Minh Anh (hồ sơ hư cấu)")}</p>}
           </>
         )}
         <details className="management-item">
           <summary>
-            Thông báo mẫu · {roleNotices.filter((notice) => !notice.read).length} chưa đọc
+            {t("Thông báo mẫu ·") + " "}
+            {roleNotices.filter((notice) => !notice.read).length}
+            {" " + t("chưa đọc")}
           </summary>
           {roleNotices.length ? (
             <>
@@ -266,7 +293,7 @@ export function PortfolioDemo() {
                 {roleNotices.map((notice, index) => (
                   <li key={index}>
                     {notice.text}
-                    {notice.read ? "" : " · Chưa đọc"}
+                    {notice.read ? "" : t(" · Chưa đọc")}
                   </li>
                 ))}
               </ul>
@@ -281,29 +308,31 @@ export function PortfolioDemo() {
                   )
                 }
               >
-                Đánh dấu thông báo mẫu đã đọc
+                {t("Đánh dấu thông báo mẫu đã đọc")}
               </button>
             </>
           ) : (
-            <p>Chưa có thông báo mẫu.</p>
+            <p>{t("Chưa có thông báo mẫu.")}</p>
           )}
         </details>
         {booking ? (
           <>
-            <h3>Hộp thư lịch hẹn mẫu</h3>
-            <ul className="booking-list chat-history" aria-label="Tin nhắn mẫu">
+            <h3>{t("Hộp thư lịch hẹn mẫu")}</h3>
+            <ul className="booking-list chat-history" aria-label={t("Tin nhắn mẫu")}>
               {chat.length ? (
                 chat.map((item, index) => (
                   <li
                     key={index}
                     className={`chat-message ${item.role === role ? "chat-mine" : ""}`}
                   >
-                    <small>{item.role === "customer" ? "Khách hàng mẫu" : "Chuyên gia mẫu"}</small>
+                    <small>
+                      {item.role === "customer" ? t("Khách hàng mẫu") : t("Chuyên gia mẫu")}
+                    </small>
                     <p>{item.text}</p>
                   </li>
                 ))
               ) : (
-                <li>Chưa có tin nhắn mẫu.</li>
+                <li>{t("Chưa có tin nhắn mẫu.")}</li>
               )}
             </ul>
             <form
@@ -313,31 +342,31 @@ export function PortfolioDemo() {
                 if (!draft.trim() || chat.length >= 20) return;
                 setChat((entries) => [...entries, { role, text: draft.trim() }]);
                 setDraft("");
-                notify(otherRole, "Bạn nhận được tin nhắn mẫu");
+                notify(otherRole, t("Bạn nhận được tin nhắn mẫu"));
               }}
             >
               <label htmlFor="demo-chat-draft" className="sr-only">
-                Nội dung tin nhắn mẫu
+                {t("Nội dung tin nhắn mẫu")}
               </label>
               <textarea
                 id="demo-chat-draft"
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="Nhập lời nhắn mẫu…"
+                placeholder={t("Nhập lời nhắn mẫu…")}
                 maxLength={1000}
                 rows={2}
                 required
               />
               <button className="book" type="submit" disabled={!draft.trim() || chat.length >= 20}>
-                Gửi tin nhắn mẫu
+                {t("Gửi tin nhắn mẫu")}
               </button>
               {chat.length >= 20 && (
-                <small>Phiên mô phỏng hỗ trợ tối đa 20 tin nhắn mỗi lịch.</small>
+                <small>{t("Phiên mô phỏng hỗ trợ tối đa 20 tin nhắn mỗi lịch.")}</small>
               )}
             </form>
           </>
         ) : (
-          <p>Đặt một lịch mẫu để mở hộp thư.</p>
+          <p>{t("Đặt một lịch mẫu để mở hộp thư.")}</p>
         )}
       </section>
     </section>

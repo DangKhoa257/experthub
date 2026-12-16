@@ -1,12 +1,14 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 import { useState } from "react";
 import { saveExpert } from "@/app/account/engagement/actions";
 import { useEngagement } from "./engagement-context";
 import { EngagementIcon } from "./engagement-icons";
 
 export function FavoriteButton({ id, name }: { id: string; name: string }) {
+  const { t } = useI18n();
   const { user, feed, setSaved, refresh } = useEngagement();
   const [pending, setPending] = useState<boolean | null>(null);
   const [error, setError] = useState(false);
@@ -15,7 +17,7 @@ export function FavoriteButton({ id, name }: { id: string; name: string }) {
       <Link
         className="engagement-icon favorite-icon"
         href="/auth/login"
-        aria-label={`Đăng nhập để lưu ${name}`}
+        aria-label={t("Đăng nhập để lưu {v1}", { v1: name })}
       >
         <EngagementIcon name="heart" />
       </Link>
@@ -26,7 +28,7 @@ export function FavoriteButton({ id, name }: { id: string; name: string }) {
       <button
         type="button"
         className="engagement-icon favorite-icon"
-        aria-label={`Lưu ${name}`}
+        aria-label={t("Lưu {v1}", { v1: name })}
         aria-pressed={saved}
         aria-busy={pending !== null}
         disabled={pending !== null || !feed}
@@ -46,7 +48,7 @@ export function FavoriteButton({ id, name }: { id: string; name: string }) {
       >
         <EngagementIcon name="heart" />
       </button>
-      {error && <small role="alert">Chưa lưu được. Hãy thử lại.</small>}
+      {error && <small role="alert">{t("Chưa lưu được. Hãy thử lại.")}</small>}
     </span>
   );
 }

@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { cache } from "react";
-import { categories, experts, type Expert } from "@/lib/experts";
+import { categories, experts, type CategorySlug, type Expert } from "@/lib/experts";
 import { supabaseConfig } from "./config";
 import type { Database } from "./database.types";
 import { matchingFixtureCatalog, matchingFixtureEnabled } from "./matching-fixture";
@@ -24,14 +24,20 @@ export function publicClient() {
   );
 }
 
-async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
+async function readCatalog(slugs?: string[], category?: CategorySlug): Promise<CatalogExpert[]> {
   const client = publicClient();
   if (!client && matchingFixtureEnabled()) {
-    return matchingFixtureCatalog().filter(({ slug }) => !slugs || slugs.includes(slug));
+    return matchingFixtureCatalog().filter(
+      (expert) =>
+        (!slugs || slugs.includes(expert.slug)) && (!category || expert.category === category),
+    );
   }
   if (!client)
     return experts
-      .filter(({ slug }) => !slugs || slugs.includes(slug))
+      .filter(
+        (expert) =>
+          (!slugs || slugs.includes(expert.slug)) && (!category || expert.category === category),
+      )
       .map((expert) => ({ ...expert, services: [] }));
   await connection();
   const listing = client
@@ -42,7 +48,9 @@ async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
     .order("slug")
     .order("price_vnd", { referencedTable: "services" })
     .order("id", { referencedTable: "services" });
-  const { data, error } = await (slugs ? listing.in("slug", slugs) : listing);
+  if (slugs) listing.in("slug", slugs);
+  if (category) listing.eq("category_slug", category);
+  const { data, error } = await listing;
   if (error) throw new Error("Unable to load the public catalog.");
   const legacyOrder = new Map(experts.map((item, index) => [item.slug, index]));
   const colors = ["#dce6d1", "#d9e5e6", "#f3dce3", "#eadbc8", "#e4dbeb", "#e7e7ce"];
@@ -89,7 +97,7 @@ async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
     );
 }
 
-export const loadCatalog = cache(() => readCatalog());
+export const loadCatalog = cache((category?: CategorySlug) => readCatalog(undefined, category));
 export const loadFeaturedExperts = () => readCatalog(["minh-anh", "thanh-vy", "quang-nam"]);
 export const loadExpert = cache(async (slug: string) =>
   slug.length <= 120 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { eligibleMatches, scoreMatches } from "@/lib/matching";
+import { eligibleMatches, scoreLocalizedMatches } from "@/lib/matching";
+import { getLanguage } from "@/lib/i18n";
 import { rankHosted } from "@/lib/hosted-ranking";
 import { hostedSimilarities, hostedVectors } from "@/lib/hosted-embedding";
 import { matchingInput } from "@/lib/matching-request";
@@ -56,23 +57,26 @@ export async function POST(request: Request) {
   const body = await boundedJson(request);
   if (!body) return reply(400);
   const { query, filters, days } = matchingInput(body);
+  const language = getLanguage(typeof body.language === "string" ? body.language : null);
   if (!/[\p{L}\p{N}]/u.test(query)) return reply(400);
 
   const start = performance.now();
   try {
-    const { experts, open, preview } = await matchingCatalog(days);
+    const { experts, open, preview } = await matchingCatalog(days, filters.category);
+    const catalogMs = performance.now() - start;
     const eligible = eligibleMatches(
       experts,
       filters,
       new Map([...open].map(([key, times]) => [key, new Set(times.keys())])),
+      language,
     );
     if (!eligible.length)
       return Response.json({ source: "empty", preview, cards: [] }, { headers });
-    const vectors = hostedVectors(eligible);
+    const vectors = hostedVectors(eligible, language);
     if (!vectors) return reply(503);
     const semantic = await hostedSimilarities(query, vectors);
     if (!semantic) return reply(503);
-    const matches = rankHosted(scoreMatches(query, eligible), semantic.scores);
+    const matches = rankHosted(scoreLocalizedMatches(query, eligible, language), semantic.scores);
     const cards = matches.map(({ expert, tags }) => ({
       expert,
       tags,
@@ -85,6 +89,7 @@ export async function POST(request: Request) {
           ...headers,
           "Server-Timing": [
             timing(semantic.cold ? "model_cold" : "model_warm", semantic.loadMs),
+            timing("catalog", catalogMs),
             timing("inference", semantic.inferMs),
             timing("matching", performance.now() - start),
           ].join(", "),

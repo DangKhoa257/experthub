@@ -1,3 +1,9 @@
+# Status — v1.5 review
+
+The review branch adds `/en` alongside the existing Vietnamese URLs, localized fictional catalog data, a persisted language switch, bilingual matching and localized SEO. Production remains on v1.4.0. The isolated preview uses only the fictional fixtures. Live Supabase settings and records are outside this milestone. See the [localized architecture](ARCHITECTURE.md#locales-and-discovery) and [matching probe](AI_MATCHING.md#v15-localized-inference).
+
+---
+
 # Status — v1.4.0 production
 
 The owner approved `42eb171`, which fast-forwarded into `main` and serves the public domain. E5 INT8 runs on Vercel Hobby and uses the existing Supabase Free project for published profiles, services and unreserved slots. The release made no database changes. Registration and recovery remain reviewer-only, and the production Supabase Auth settings reported `disable_signup=true`. [Production](https://experthub-three.vercel.app) · [Deployment](https://vercel.com/khoa-nox/experthub/8Vefv75TAMxDXeRCf4um5xaQwR5C)

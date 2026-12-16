@@ -1,6 +1,7 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 import { useEffect, useState } from "react";
 import { inboxRows } from "@/app/account/engagement/actions";
 import { engagementTime, type Thread } from "@/lib/engagement";
@@ -15,6 +16,7 @@ export function ConversationInbox({
   query?: string;
   selected?: string;
 }) {
+  const { language, t } = useI18n();
   const { revision, refresh, connection } = useEngagement();
   const [rows, setRows] = useState(initial);
   const [page, setPage] = useState(0);
@@ -40,30 +42,30 @@ export function ConversationInbox({
   return (
     <aside
       className="dashboard-panel conversation-sidebar"
-      aria-label="Cuộc trò chuyện"
+      aria-label={t("Cuộc trò chuyện")}
       data-inbox-connection={connection}
     >
       <form action="/account/inbox" className="conversation-search">
         <label htmlFor="inbox-search" className="sr-only">
-          Tìm cuộc trò chuyện
+          {t("Tìm cuộc trò chuyện")}
         </label>
         <input
           id="inbox-search"
           type="search"
           name="q"
           defaultValue={query}
-          placeholder="Tìm theo tên hoặc dịch vụ"
+          placeholder={t("Tìm theo tên hoặc dịch vụ")}
           maxLength={100}
         />
         <button type="submit" className="book">
-          Tìm
+          {t("Tìm")}
         </button>
       </form>
       {error && (
         <p role="alert">
-          Chưa tải được hộp thư.{" "}
+          {t("Chưa tải được hộp thư.")}{" "}
           <button type="button" className="book" onClick={refresh}>
-            Thử lại
+            {t("Thử lại")}
           </button>
         </p>
       )}
@@ -76,11 +78,11 @@ export function ConversationInbox({
                 aria-current={row.booking_id === selected ? "page" : undefined}
               >
                 <strong>{row.title}</strong>
-                <span>{row.service_title}</span>
-                <span className="conversation-preview">{row.preview || "Chưa có tin nhắn"}</span>
+                <span>{t(row.service_title)}</span>
+                <span className="conversation-preview">{row.preview || t("Chưa có tin nhắn")}</span>
                 <small>
-                  {engagementTime(row.last_at)}
-                  {row.unread > 0 ? ` · ${row.unread} chưa đọc` : ""}
+                  {engagementTime(row.last_at, language)}
+                  {row.unread > 0 ? t(" · {v1} chưa đọc", { v1: row.unread }) : ""}
                 </small>
               </Link>
             </li>
@@ -89,19 +91,19 @@ export function ConversationInbox({
       ) : (
         <p className="dashboard-empty">
           {query
-            ? "Không tìm thấy cuộc trò chuyện phù hợp."
-            : "Các cuộc trò chuyện sẽ xuất hiện khi bạn có lịch hẹn."}
+            ? t("Không tìm thấy cuộc trò chuyện phù hợp.")
+            : t("Các cuộc trò chuyện sẽ xuất hiện khi bạn có lịch hẹn.")}
         </p>
       )}
       {(page > 0 || rows.length === 30) && (
-        <nav className="dashboard-nav" aria-label="Trang hộp thư">
+        <nav className="dashboard-nav" aria-label={t("Trang hộp thư")}>
           <button
             type="button"
             className="book"
             disabled={page === 0}
             onClick={() => setPage(page - 1)}
           >
-            Trang trước
+            {t("Trang trước")}
           </button>
           <button
             type="button"
@@ -109,7 +111,7 @@ export function ConversationInbox({
             disabled={rows.length < 30}
             onClick={() => setPage(page + 1)}
           >
-            Trang sau
+            {t("Trang sau")}
           </button>
         </nav>
       )}

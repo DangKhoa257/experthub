@@ -1,6 +1,7 @@
 "use client";
+import { useI18n } from "@/components/locale";
 
-import Link from "next/link";
+import Link from "@/components/locale";
 import { useEffect, useRef, useState } from "react";
 import { messageHistory, readMessages, sendMessage } from "@/app/account/engagement/actions";
 import { vietnamDay, vietnamDayLabel, vietnamTime } from "@/lib/booking";
@@ -30,6 +31,7 @@ export function ConversationChat({
   initial: Message[];
   actor: string;
 }) {
+  const { language, t } = useI18n();
   const { connection, revision, refresh } = useEngagement();
   const booking = thread.booking_id;
   const [messages, setMessages] = useState(initial);
@@ -82,7 +84,7 @@ export function ConversationChat({
         if (pane) pane.scrollTop += pane.scrollHeight - priorHeight;
       });
     } catch {
-      setError("Chưa tải được tin nhắn cũ. Hãy thử lại.");
+      setError(t("Chưa tải được tin nhắn cũ. Hãy thử lại."));
     } finally {
       setLoading(false);
     }
@@ -93,12 +95,12 @@ export function ConversationChat({
       ...previous.filter(({ id }) => id !== item.id),
       { ...item, error: null },
     ]);
-    let failure = "Chưa gửi được. Hãy thử lại khi có kết nối.";
+    let failure = t("Chưa gửi được. Hãy thử lại khi có kết nối.");
     try {
       if (!navigator.onLine) throw new Error("Offline");
       const result = await sendMessage(booking, item.id, item.body);
       if (result.error) {
-        failure = result.error;
+        failure = t(result.error);
         throw new Error("Send failed");
       }
       try {
@@ -123,21 +125,21 @@ export function ConversationChat({
       <header>
         <h2 id="chat-heading">{thread.title}</h2>
         <p>
-          {thread.service_title} · {engagementTime(thread.starts_at)}
+          {t(thread.service_title)} · {engagementTime(thread.starts_at, language)}
         </p>
         <div className="chat-header-links">
           <span className="dashboard-badge" data-connection={connection}>
-            {connectionLabel[connection]}
+            {t(connectionLabel[connection])}
           </span>
           <Link href={`/bookings/${booking}`} className="textlink">
-            Chi tiết lịch hẹn
+            {t("Chi tiết lịch hẹn")}
           </Link>
         </div>
       </header>
       <div
         className="chat-history"
         role="log"
-        aria-label="Lịch sử tin nhắn"
+        aria-label={t("Lịch sử tin nhắn")}
         tabIndex={0}
         ref={scroll}
         onScroll={({ currentTarget }) => {
@@ -147,12 +149,12 @@ export function ConversationChat({
       >
         {more && (
           <button className="book" type="button" disabled={loading} onClick={() => void older()}>
-            {loading ? "Đang tải…" : "Tải tin nhắn cũ"}
+            {loading ? t("Đang tải…") : t("Tải tin nhắn cũ")}
           </button>
         )}
         {error && <p role="alert">{error}</p>}
         {!messages.length && !outbox.length && (
-          <p className="dashboard-empty">Chưa có tin nhắn cho lịch hẹn này.</p>
+          <p className="dashboard-empty">{t("Chưa có tin nhắn cho lịch hẹn này.")}</p>
         )}
         {messages.map((item, index) => {
           const mine = item.sender_id === actor;
@@ -161,15 +163,15 @@ export function ConversationChat({
             vietnamDay(item.created_at) !== vietnamDay(messages[index - 1].created_at);
           return (
             <div key={item.id}>
-              {newDay && <p className="chat-day">{vietnamDayLabel(item.created_at)}</p>}
+              {newDay && <p className="chat-day">{vietnamDayLabel(item.created_at, language)}</p>}
               <div className={`chat-message ${mine ? "chat-mine" : ""}`}>
                 <p>
-                  <span className="sr-only">{mine ? "Bạn: " : `${thread.title}: `}</span>
+                  <span className="sr-only">{mine ? t("Bạn: ") : `${thread.title}: `}</span>
                   {item.body}
                 </p>
                 <small>
                   <time dateTime={item.created_at}>{vietnamTime(item.created_at)}</time>
-                  {mine && (item.read_at ? " · Đã đọc" : " · Đã gửi")}
+                  {mine && (item.read_at ? t(" · Đã đọc") : t(" · Đã gửi"))}
                 </small>
               </div>
             </div>
@@ -180,10 +182,10 @@ export function ConversationChat({
           .map((item) => (
             <div key={item.id} className="chat-message chat-mine">
               <p>{item.body}</p>
-              <small>{item.error || "Đang gửi…"}</small>
+              <small>{item.error || t("Đang gửi…")}</small>
               {item.error && (
                 <button type="button" className="book" onClick={() => void deliver(item)}>
-                  Gửi lại
+                  {t("Gửi lại")}
                 </button>
               )}
             </div>
@@ -201,13 +203,13 @@ export function ConversationChat({
           }}
         >
           <label htmlFor="chat-draft" className="sr-only">
-            Nội dung tin nhắn
+            {t("Nội dung tin nhắn")}
           </label>
           <textarea
             id="chat-draft"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder="Nhập tin nhắn…"
+            placeholder={t("Nhập tin nhắn…")}
             maxLength={1000}
             rows={2}
             required
@@ -217,13 +219,15 @@ export function ConversationChat({
             type="submit"
             disabled={!draft.trim() || outbox.some((item) => !item.error) || outbox.length >= 5}
           >
-            Gửi
+            {t("Gửi")}
           </button>
-          <small>Văn bản tối đa 1.000 ký tự. Không chia sẻ thông tin nhạy cảm.</small>
-          {outbox.length >= 5 && <small>Hãy gửi lại các tin đang chờ trước khi soạn thêm.</small>}
+          <small>{t("Văn bản tối đa 1.000 ký tự. Không chia sẻ thông tin nhạy cảm.")}</small>
+          {outbox.length >= 5 && (
+            <small>{t("Hãy gửi lại các tin đang chờ trước khi soạn thêm.")}</small>
+          )}
         </form>
       ) : (
-        <p className="notice">Lịch hẹn này chưa có chuyên gia có thể nhận tin nhắn.</p>
+        <p className="notice">{t("Lịch hẹn này chưa có chuyên gia có thể nhận tin nhắn.")}</p>
       )}
     </section>
   );

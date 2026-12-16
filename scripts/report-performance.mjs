@@ -28,27 +28,30 @@ const totals = Object.fromEntries(
   }),
 );
 const lighthouse = Object.fromEntries(
-  ["landing", "catalog", "profile"].map((name) => {
-    const report = JSON.parse(readFileSync(join(directory, `${name}.json`), "utf8"));
-    if (report.runtimeError || !report.categories?.performance?.score)
-      throw new Error(`Invalid Lighthouse run for ${name}`);
-    const metric = (id) => report.audits[id]?.numericValue;
-    return [
-      name,
-      {
-        version: report.lighthouseVersion,
-        performance: Math.round(report.categories.performance.score * 100),
-        accessibility: Math.round(report.categories.accessibility.score * 100),
-        lcpMs: Math.round(metric("largest-contentful-paint")),
-        tbtMs: Math.round(metric("total-blocking-time")),
-        cls: Number(metric("cumulative-layout-shift").toFixed(3)),
-        transferBytes: metric("total-byte-weight"),
-        scriptTransferBytes: report.audits["resource-summary"].details.items.find(
-          ({ resourceType }) => resourceType === "script",
-        )?.transferSize,
-      },
-    ];
-  }),
+  readdirSync(directory)
+    .filter((file) => file.endsWith(".json") && file !== "summary.json")
+    .map((file) => {
+      const name = file.slice(0, -5);
+      const report = JSON.parse(readFileSync(join(directory, `${name}.json`), "utf8"));
+      if (report.runtimeError || !report.categories?.performance?.score)
+        throw new Error(`Invalid Lighthouse run for ${name}`);
+      const metric = (id) => report.audits[id]?.numericValue;
+      return [
+        name,
+        {
+          version: report.lighthouseVersion,
+          performance: Math.round(report.categories.performance.score * 100),
+          accessibility: Math.round(report.categories.accessibility.score * 100),
+          lcpMs: Math.round(metric("largest-contentful-paint")),
+          tbtMs: Math.round(metric("total-blocking-time")),
+          cls: Number(metric("cumulative-layout-shift").toFixed(3)),
+          transferBytes: metric("total-byte-weight"),
+          scriptTransferBytes: report.audits["resource-summary"].details.items.find(
+            ({ resourceType }) => resourceType === "script",
+          )?.transferSize,
+        },
+      ];
+    }),
 );
 const result = JSON.stringify({ staticAssets: totals, lighthouse }, null, 2) + "\n";
 writeFileSync(join(directory, "summary.json"), result);
