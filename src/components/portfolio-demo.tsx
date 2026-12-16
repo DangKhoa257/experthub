@@ -101,7 +101,7 @@ export function PortfolioDemo() {
             aria-pressed={role === "expert"}
             onClick={() => setRole("expert")}
           >
-            {t("Chuyên gia")}
+            {language === "en" ? "Expert" : t("Chuyên gia")}
           </button>
         </div>
       </div>

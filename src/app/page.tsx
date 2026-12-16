@@ -35,10 +35,10 @@ export default async function Home() {
               "Từ câu hỏi đầu tiên đến bước ngoặt lớn trong sự nghiệp. Tìm người có kinh nghiệm phù hợp và xem trước một buổi trao đổi riêng, theo nhu cầu của bạn.",
             )}
           </p>
-          <SearchForm />
           <Link className="button outline demo-entry" href="/demo">
             {t("Khám phá Demo Mode")} <span aria-hidden="true">↗</span>
           </Link>
+          <SearchForm />
         </div>
         <div className="heroart" aria-label={t("Minh họa hồ sơ chuyên gia hư cấu")}>
           <div className="arttop">
