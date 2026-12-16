@@ -151,7 +151,7 @@ begin
   if not found then raise exception 'message_forbidden' using errcode = '42501'; end if;
   select e.owner_id into expert_user from public.experts e
     join public.user_roles r on r.user_id = e.owner_id and r.role = 'expert'
-    where e.id = booked.expert_id;
+    where e.id = booked.expert_id for share of e, r;
   select expert_user_id into recorded_expert from public.booking_threads where booking_id = p_booking;
   if expert_user is null or expert_user = booked.customer_id or
     (recorded_expert is not null and recorded_expert <> expert_user) then

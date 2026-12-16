@@ -7,7 +7,7 @@ import { uuid } from "@/lib/booking";
 export async function inboxRows(search: string, page: number) {
   const { client } = await requireAccount();
   const { data, error } = await client.rpc("engagement_inbox", {
-    p_search: search.slice(0, 100),
+    p_search: typeof search === "string" ? search.slice(0, 100) : "",
     p_offset: Number.isInteger(page) && page > 0 ? Math.min(page, 330) * 30 : 0,
   });
   if (error) throw new Error("Unable to load inbox.");

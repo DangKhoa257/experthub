@@ -29,11 +29,15 @@ test("booking engagement delivers privately in two independent sessions", async 
     expect(id).toMatch(/^[0-9a-f-]{36}$/);
   execFileSync(
     "supabase",
+    ["db", "query", `update public.user_roles set role='expert' where user_id='${expert.id}'`],
+    { stdio: ["ignore", "ignore", "pipe"] },
+  );
+  execFileSync(
+    "supabase",
     [
       "db",
       "query",
       `
-    update public.user_roles set role='expert' where user_id='${expert.id}';
     with e as (
       insert into public.experts(id,owner_id,slug,display_name,headline,bio,experience_years,category_id,skills,published)
         select '${profile}','${expert.id}','engagement-${profile}','Chuyên gia trao đổi mẫu',

@@ -2,6 +2,8 @@
 
 The engagement branch adds booking messaging, a notification center, saved experts and an expanded browser-only demo. Preview hosting uses `EXPERTHUB_ISOLATED_PREVIEW=true`; authenticated browser and database verification use the disposable CI stack. Production remains v1.2.0 with reviewer-only access. Applying the new migration to the hosted database and promoting v1.3 require owner approval.
 
+Two Chromium walkthroughs verified the browser-only demo with Supabase disabled, including offline messaging, notifications and favorites. At 360, 768, 1024 and 1440 px, the demo had no horizontal overflow. An axe WCAG 2.1 AA scan returned zero violations. A local Lighthouse 13.8.0 mobile lab run of the production build on `/demo` measured 100 Performance, 100 Accessibility, 762 ms LCP, and 0.001 CLS.
+
 ---
 
 # Status — v1.2.0 production

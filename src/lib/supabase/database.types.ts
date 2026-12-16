@@ -585,11 +585,6 @@ export type Database = {
         Args: { p_body: string; p_booking: string; p_rating: number };
         Returns: undefined;
       };
-      send_booking_message: {
-        Args: { p_body: string; p_booking: string; p_id: string };
-        Returns: string;
-      };
-      set_favorite_expert: { Args: { p_expert: string; p_saved: boolean }; Returns: boolean };
       score_expert_embeddings: {
         Args: { p_experts: string[]; p_model: string; p_query: string };
         Returns: {
@@ -598,6 +593,11 @@ export type Database = {
           similarity: number;
         }[];
       };
+      send_booking_message: {
+        Args: { p_body: string; p_booking: string; p_id: string };
+        Returns: string;
+      };
+      set_favorite_expert: { Args: { p_expert: string; p_saved: boolean }; Returns: boolean };
     };
     Enums: {
       app_role: "customer" | "expert" | "admin";

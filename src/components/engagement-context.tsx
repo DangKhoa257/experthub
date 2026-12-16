@@ -72,6 +72,7 @@ export function EngagementProvider({ user, children }: { user: string; children:
     let invalidateTimer: number | undefined;
     let connecting = false;
     let subscribed = false;
+    let accessToken = "";
     const controller = new AbortController();
 
     function invalidate() {
@@ -90,12 +91,11 @@ export function EngagementProvider({ user, children }: { user: string; children:
         });
         if (!response.ok) throw new Error("No realtime session");
         const { url, key, token, expiresAt } = await response.json();
+        accessToken = token;
         if (!client) {
           const { createClient } = await import("@supabase/supabase-js");
           if (!active) return;
-          client = createClient(url, key, {
-            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-          });
+          client = createClient(url, key, { accessToken: async () => accessToken });
         }
         if (!active) return;
         await client.realtime.setAuth(token);
@@ -107,7 +107,7 @@ export function EngagementProvider({ user, children }: { user: string; children:
             .subscribe((status) => {
               if (!active) return;
               subscribed = status === "SUBSCRIBED";
-              setConnection(subscribed ? "live" : navigator.onLine ? "retrying" : "offline");
+              setConnection(!navigator.onLine ? "offline" : subscribed ? "live" : "retrying");
               if (subscribed) refresh();
             });
         }
@@ -126,7 +126,6 @@ export function EngagementProvider({ user, children }: { user: string; children:
     }
 
     function offline() {
-      subscribed = false;
       setConnection("offline");
     }
     function online() {
@@ -157,7 +156,8 @@ export function EngagementProvider({ user, children }: { user: string; children:
       window.removeEventListener("offline", offline);
       document.removeEventListener("visibilitychange", focus);
       if (channel) void client?.removeChannel(channel);
-      client?.realtime.disconnect();
+      void client?.realtime.disconnect();
+      accessToken = "";
     };
   }, [user, refresh]);
 

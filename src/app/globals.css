@@ -2607,6 +2607,10 @@ h3 {
 .engagement-icon:hover {
   border-color: var(--green);
 }
+.engagement-icon svg {
+  width: 20px;
+  height: 20px;
+}
 .engagement-icon:disabled {
   cursor: wait;
 }
