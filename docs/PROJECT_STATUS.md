@@ -2,6 +2,8 @@
 
 Work starts from the v1.5.0 release and its production notes. Phase A has an original category-based cover system and a shared surface pass for public pages, booking, and account tools. The landing page links directly to the browser-only demo. The production deployment and database stay on v1.5.0 while this branch is reviewed. [Design rationale](DESIGN_SYSTEM.md#v20-flagship)
 
+Phase B extends the browser-only simulator into a bilingual workspace with a role switch, session-derived counts, three discoverable expert profiles, saved-expert filtering, individual schedule controls, and appointment history. The existing lifecycle, inbox, notifications and review actions continue to use component state.
+
 ---
 
 # Status — v1.5.0 production

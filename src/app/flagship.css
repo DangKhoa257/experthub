@@ -142,6 +142,143 @@
   display: none;
 }
 
+.portfolio-simulator {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(14px, 3vw, 34px);
+}
+
+.demo-toolbar,
+.demo-filters,
+.demo-expert-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demo-toolbar h2 {
+  margin-top: 0.3rem;
+}
+
+.demo-roles {
+  padding: 4px;
+  background: #edf2e9;
+  border: 1px solid #d9e2d9;
+  border-radius: 12px;
+}
+
+.demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.demo-metrics div {
+  padding: clamp(8px, 2vw, 16px);
+  border: 1px solid #d9e2d9;
+  border-radius: 12px;
+  background: #f5f7ef;
+  min-width: 0;
+}
+
+.demo-metrics dt {
+  font-size: 0.8rem;
+}
+.demo-metrics dd {
+  margin: 3px 0 0;
+  color: #205e4b;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.demo-nav {
+  border-bottom: 1px solid #d9e2d9;
+  padding-bottom: 10px;
+}
+
+.demo-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.demo-main {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.demo-workspace > section,
+.demo-main > .demo-actions,
+.demo-discovery {
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid #d9e2d9;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.demo-expert-name {
+  color: #205e4b;
+  font-weight: 600;
+}
+.demo-discovery {
+  display: grid;
+  gap: 0.75rem;
+}
+.demo-filters label {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.demo-filters input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #89a193;
+  border-radius: 8px;
+}
+.demo-experts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+.demo-experts .demo-expert {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  border: 1px solid #d9e2d9;
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.demo-expert-avatar {
+  height: 72px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 1.55rem;
+}
+.demo-expert-controls .book {
+  min-height: 44px;
+}
+.demo-expert-controls svg {
+  width: 20px;
+  height: 20px;
+}
+.demo-workspace [id],
+.demo-discovery,
+.demo-workspace {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 800px) {
+  .demo-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 720px) {
   .flagship-home .demo-entry {
     min-height: 44px;
