@@ -9,11 +9,11 @@ ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors
 | Expert | Assigned appointments, eligible completion, profile and expertise editing, services, time slots, and simulated earnings. |
 | Administrator | Protected aggregate charts and moderation of expert and review publication. Privileged accounts are provisioned privately by a database operator. |
 
-Authentication, access rules and booking transactions use a real PostgreSQL test stack. Experts, consultations, prices, earnings and payment status are simulated. Local Supabase with Mailpit and disposable CI are the verified environments. Hosted email delivery and a Vercel deployment are pending approval. Keyword rankings are the hosted default. Optional E5 inference and pgvector are verified on a separate loopback-only integration. See the [benchmark and replication steps](docs/AI_MATCHING.md).
+The production preview runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use ranked keywords. Optional E5 inference and pgvector were verified in a separate loopback-only integration. See the [benchmark and replication steps](docs/AI_MATCHING.md).
 
 ## Demo and screenshots
 
-The public demo URL is pending cloud setup and release approval. The screenshots below are from the disposable CI stack. [Public and booking screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16952248481) · [Dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) · [Lighthouse lab results](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953091439)
+Open the [live ExpertHub preview](https://experthub-three.vercel.app). See the [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) captured on production. The [dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) use the disposable CI stack. See [production verification](docs/PROJECT_STATUS.md#status--phase-09-portfolio-release) and the [operations runbook](docs/RELEASE_CHECKLIST.md).
 
 ## Run locally
 

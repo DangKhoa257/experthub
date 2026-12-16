@@ -31,4 +31,4 @@ Booking RPCs derive the VND price, lock the slot, enforce quotas, preserve recei
 
 ## Verification and hosting
 
-GitHub Actions verifies a dependency-locked Node.js build, then starts a disposable Supabase stack for migrations, RLS, local email, browser workflows, viewport screenshots and Lighthouse. The matching workflow runs independently with actual model weights and pgvector. The intended hosted runtime is personal Vercel Hobby plus Supabase Free with a private reviewer workflow and keyword fallback. The [release runbook](RELEASE_CHECKLIST.md) distinguishes verified local and CI behavior from hosted gates.
+GitHub Actions verifies a dependency-locked Node.js build, then starts a disposable Supabase stack for migrations, RLS, local email, browser workflows, viewport screenshots and Lighthouse. The matching workflow runs independently with actual model weights and pgvector. Production uses Vercel Hobby with Node 24.x and a dedicated Supabase Free project in Singapore. The hosted app uses private reviewer accounts for booking and keyword ranking. See the [release runbook](RELEASE_CHECKLIST.md) and [live preview](https://experthub-three.vercel.app).

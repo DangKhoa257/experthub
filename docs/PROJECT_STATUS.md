@@ -1,8 +1,14 @@
-# Status — Phase 09 deployment preparation
+# Status — Phase 09 portfolio release
 
-The repository has a manual Vercel release gate and a read-only post-migration SQL check for required extensions, RLS, representative grants and fictional catalog inventory. CI runs the SQL against its disposable database. The README links to verified CI screenshots while the hosted URL is pending.
+The [public portfolio preview](https://experthub-three.vercel.app) runs on the dedicated ExpertHub Supabase project in Singapore and `khoa-nox/experthub` on Vercel Hobby. Vercel uses Next.js, Node 24.x and the GitHub `main` branch. Git-triggered deployments are disabled. The first production build was deployed manually from `77356cf5095cd0c3801531fddaa48f85193286e0`. [Production deployment](https://vercel.com/khoa-nox/experthub/eVhb3t7QN4gjrUdPnackKCjQnY19)
 
-At preflight, neither Supabase nor Vercel CLI had an authenticated session, and both browser dashboards redirected to sign-in. The repository had no linked cloud project metadata, and GitHub reported no deployment records. Cloud project inventory, billing status, migrations and hosted acceptance checks require authenticated operator access. Public deployment requires explicit owner approval. No cloud resource was provisioned during this preflight.
+The hosted verification query confirmed PostgreSQL 17.12, `btree_gist`, `vector`, RLS on eight public tables, selected restricted grants, and all five committed migrations. The initial seed yielded 6 categories, 72 published fictional profiles, 144 active services and 216 available slots. Supabase disables public signup and allowlists the production `/auth/confirm` URL. The app uses reviewer-only mode, a publishable key, and keyword ranking. Reviewers receive accounts privately. Hosted email delivery was outside this release configuration.
+
+Chromium verified public HTTPS, selected response headers, signup and recovery restrictions, Vietnamese layouts at 360, 768 and 1440 CSS px, public catalog filters, and keyword recommendations. Two privately provisioned fictional customer accounts exercised sign-in, Secure/HttpOnly/SameSite=Lax cookies, role denial, simulated booking, receipt and cancellation. Access to another customer's receipt returned 404. The same customer could neither read the booking through the data API nor cancel it through the RPC. QA accounts were blocked from further sign-in after verification. The test left two cancelled reservations in booking history.
+
+Lighthouse 13.8.0 mobile on production measured performance and accessibility scores of 97/100 for landing, 99/100 for catalog and 95/100 for the Bảo Ngọc profile. LCP was 950, 1084 and 926 ms respectively. All three had CLS 0. These lab measurements were taken from the same workstation. [Mobile landing](screenshots/hosted-landing-360.png) · [Desktop catalog](screenshots/hosted-catalog-1440.png)
+
+The release uses the authorized free plans and Vercel's plan-default build machine. No paid add-ons were provisioned. See [operational limits and reviewer onboarding](RELEASE_CHECKLIST.md).
 
 ---
 

@@ -2,6 +2,8 @@
 
 The target is a personal non-commercial portfolio preview. Operator access is required for hosted setup. Explicit owner approval is required for the first deployment and public release. The repository's `vercel.json` disables Git-triggered deployments so linking the project can remain separate from publication. Use an explicitly approved Git revision for a manual deployment. [Vercel Git configuration](https://vercel.com/docs/project-configuration/git-configuration)
 
+The production origin is [experthub-three.vercel.app](https://experthub-three.vercel.app). The dedicated Supabase project uses Singapore and the Vercel project uses Node 24.x with GitHub `main`. Record each deployed source revision and keep service credentials in provider or operator storage. See [the current release record](PROJECT_STATUS.md#status--phase-09-portfolio-release).
+
 ## P0 acceptance matrix
 
 | Requirement | Evidence and release gate |

@@ -4,6 +4,8 @@ Homepage search opens the catalog's recommendation mode. Category, budget, durat
 
 ## Model and hosting decision
 
+The [public ExpertHub preview](https://experthub-three.vercel.app) was verified to show ranked keyword recommendations with live booking constraints. Hosted semantic inference is disabled. The local E5 measurements and pgvector integration below describe loopback execution.
+
 | Candidate | License and Vietnamese | Size and outcome |
 | --- | --- | --- |
 | [Multilingual E5 Small](https://huggingface.co/intfloat/multilingual-e5-small) | MIT. Multilingual model evaluated on Vietnamese here. | Selected [Xenova ONNX export](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78): 118,308,185-byte INT8 weights, 17,082,730-byte tokenizer, 384 dimensions. |
