@@ -40,7 +40,13 @@ jobs:
       - name: Start local Supabase
         run: supabase start > "$RUNNER_TEMP/supabase-start.log"
       - name: Verify release schema and seed
-        run: supabase db query --file supabase/verify_release.sql
+        run: |
+          supabase db query --file supabase/verify_release.sql --output-format json > "$RUNNER_TEMP/release-schema.json"
+          jq -e '.. | objects | select(has("restricted_grants")) |
+            .required_extensions and .rls_enabled and .restricted_grants and
+            .categories == 6 and .published_demo_experts == 72 and
+            .active_demo_services == 144 and .bookable_demo_slots_next_30_days == 216' "$RUNNER_TEMP/release-schema.json"
+          cat "$RUNNER_TEMP/release-schema.json"
       - run: supabase test db
       - name: Generate schema types and check application
         run: |
