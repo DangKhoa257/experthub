@@ -6,14 +6,38 @@ const [url, output] = process.argv.slice(2);
 if (!url || !output) throw new Error("Usage: node scripts/measure-navigation.mjs URL OUTPUT_DIR");
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.EXPERTHUB_BROWSER || undefined });
+const previewToken = process.env.EXPERTHUB_VERCEL_TEST_BYPASS;
+const site = new URL(url);
+if (
+  previewToken &&
+  (site.protocol !== "https:" || !site.hostname.endsWith("-khoa-nox.vercel.app"))
+) {
+  await browser.close();
+  throw new Error("The preview token is limited to ExpertHub's protected Vercel deployment URLs.");
+}
 const measurements = {};
 
 try {
   for (const network of ["normal", "slow"]) {
     measurements[network] = [];
     for (let trial = 0; trial < 5; trial++) {
-      const context = await browser.newContext({ viewport: { width: 1440, height: 940 } });
+      const record = trial === 0 && network === "slow" && process.env.EXPERTHUB_RECORD_NAVIGATION;
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 940 },
+        ...(record ? { recordVideo: { dir: output, size: { width: 1000, height: 653 } } } : {}),
+      });
       try {
+        if (previewToken) {
+          const authenticated = await context.request.get(site.origin, {
+            headers: {
+              "x-vercel-protection-bypass": previewToken,
+              "x-vercel-set-bypass-cookie": "true",
+            },
+            maxRedirects: 0,
+          });
+          if (!authenticated.ok() && authenticated.status() !== 307)
+            throw new Error(`Preview authorization returned ${authenticated.status()}`);
+        }
         const page = await context.newPage();
         if (network === "slow") {
           const cdp = await context.newCDPSession(page);

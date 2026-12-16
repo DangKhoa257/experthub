@@ -1,12 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { categories, experts, money } from "@/lib/experts";
+import { categories, money } from "@/lib/experts";
 import { ExpertPortrait } from "@/components/expert-portrait";
 import { appointment } from "@/lib/booking";
 import { loadAvailability, loadExpert, loadReviews } from "@/lib/supabase/catalog";
-export function generateStaticParams() {
-  return experts.map(({ slug }) => ({ slug }));
-}
 export default async function ExpertDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const expert = await loadExpert(slug);
