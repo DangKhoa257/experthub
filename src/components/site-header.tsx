@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/supabase/server";
+import { Brand } from "./brand";
 
 export async function SiteHeader() {
   const user = await currentUser();
@@ -8,12 +9,7 @@ export async function SiteHeader() {
   return (
     <header className="top">
       <div className="wrap nav">
-        <Link href="/" className="logo" aria-label="ExpertHub trang chủ">
-          <span className="mark" aria-hidden="true">
-            ✳
-          </span>
-          ExpertHub<span className="logo-dot">.</span>
-        </Link>
+        <Brand variant="mobile" />
         <nav className="navlinks" aria-label="Điều hướng chính">
           <Link href="/experts">Khám phá</Link>
           <Link href="/#match">Tìm chuyên gia</Link>

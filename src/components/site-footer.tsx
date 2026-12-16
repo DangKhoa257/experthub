@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { SiteIcon } from "./site-icon";
+import { Brand } from "./brand";
 
 const topics = {
   help: [
@@ -29,10 +30,10 @@ const topics = {
 
 const email = "khoanox20507@gmail.com";
 const socials = [
-  ["facebook", "Facebook"],
-  ["github", "GitHub"],
-  ["linkedin", "LinkedIn"],
-  ["instagram", "Instagram"],
+  ["facebook", "Facebook", "https://www.facebook.com/dndkhoa20507"],
+  ["github", "GitHub", "https://github.com/DangKhoa257"],
+  ["linkedin", "LinkedIn", "https://www.linkedin.com/in/do-nguyen-dang-khoa/"],
+  ["instagram", "Instagram", "https://www.instagram.com/dnd205_khoa/"],
 ] as const;
 
 export function SiteFooter() {
@@ -48,12 +49,7 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="wrap footer-main">
         <div className="footer-brand">
-          <Link href="/" className="logo" aria-label="ExpertHub trang chủ">
-            <span className="mark" aria-hidden="true">
-              ✳
-            </span>
-            ExpertHub<span className="logo-dot">.</span>
-          </Link>
+          <Brand />
           <p>
             Gặp đúng người, đi xa hơn.
             <br />
@@ -94,31 +90,19 @@ export function SiteFooter() {
         <div className="footer-contact">
           <h3>Kết nối &amp; liên hệ</h3>
           <div className="footer-socials">
-            {socials.map(([icon, name]) =>
-              icon === "github" ? (
-                <a
-                  className="footer-social"
-                  key={icon}
-                  href="https://github.com/DangKhoa257"
-                  aria-label={name}
-                  title={name}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <SiteIcon name={icon} size={18} />
-                </a>
-              ) : (
-                <span
-                  className={`footer-social social-unlinked${icon === "instagram" ? " ig" : ""}`}
-                  key={icon}
-                  role="img"
-                  aria-label={`${name} — chưa cập nhật liên kết`}
-                  title={`${name} — chưa cập nhật liên kết`}
-                >
-                  <SiteIcon name={icon} size={18} />
-                </span>
-              ),
-            )}
+            {socials.map(([icon, name, href]) => (
+              <a
+                className="footer-social"
+                key={icon}
+                href={href}
+                aria-label={`${name} (mở thẻ mới)`}
+                title={name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SiteIcon name={icon} size={18} />
+              </a>
+            ))}
           </div>
           <a className="footer-email" href={`mailto:${email}`}>
             <SiteIcon name="mail" size={15} />

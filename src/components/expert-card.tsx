@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { money } from "@/lib/experts";
 import type { CatalogExpert } from "@/lib/supabase/catalog";
 import { ExpertPortrait } from "./expert-portrait";
+import { ProfileLink } from "./profile-link";
 export function ExpertCard({
   expert,
   reason,
@@ -32,9 +32,7 @@ export function ExpertCard({
             <br />
             <small>/ {expert.services[0]?.duration_minutes ?? 45} phút · giá minh họa</small>
           </div>
-          <Link className="book" href={`/experts/${expert.slug}`}>
-            Xem hồ sơ ↗
-          </Link>
+          <ProfileLink slug={expert.slug} />
         </div>
       </div>
     </article>

@@ -63,15 +63,14 @@ export default async function Home() {
               <br />
               Một nơi để tìm câu trả lời.
             </span>
-            <span>✳ &nbsp; 1:1 Sessions</span>
+            <span>Tư vấn 1:1</span>
           </div>
         </div>
       </div>
       <Benefits />
-      <section className="wrap section" id="categories">
+      <section className="wrap section section-reveal" id="categories">
         <div className="head">
           <div>
-            <div className="eyebrow">01 / KHÁM PHÁ</div>
             <h2>Bạn muốn phát triển ở đâu?</h2>
             <p>Chọn lĩnh vực phù hợp với mục tiêu của bạn.</p>
           </div>
@@ -92,10 +91,9 @@ export default async function Home() {
         </div>
       </section>
       <section className="expertsection" id="experts">
-        <div className="wrap section">
+        <div className="wrap section section-reveal">
           <div className="head">
             <div>
-              <div className="eyebrow">02 / KẾT NỐI</div>
               <h2>Những người bạn có thể gặp</h2>
               <p>Khám phá hồ sơ chuyên gia hư cấu và dịch vụ minh họa.</p>
             </div>
@@ -110,8 +108,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section id="how" className="wrap section how">
-        <div className="eyebrow center">03 / BẮT ĐẦU</div>
+      <section id="how" className="wrap section how section-reveal">
         <h2>
           Một cuộc trò chuyện có thể
           <br />

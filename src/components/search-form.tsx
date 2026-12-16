@@ -17,7 +17,7 @@ export function SearchForm() {
       <form className="searchbox" action="/experts" onSubmit={submit} aria-busy={pending}>
         <input type="hidden" name="mode" value="match" />
         <label className="searchlabel" htmlFor="query">
-          ✳ &nbsp; Bạn đang cần được tư vấn về điều gì?
+          Bạn đang cần được tư vấn về điều gì?
         </label>
         <textarea
           id="query"

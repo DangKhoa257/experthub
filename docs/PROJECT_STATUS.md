@@ -1,3 +1,9 @@
+# Status — v1.1 owner preview
+
+The owner-preview branch adds the original ExpertHub mark, Vietnamese Inter typography, CSS motion, four working social links, and profile navigation feedback. The catalog now folds the active-services lookup into its existing public PostgREST request. It uses the same RLS policies and booking, authentication and matching paths. See [the design system](DESIGN_SYSTEM.md).
+
+---
+
 # Status — Phase 09 portfolio release
 
 The [public portfolio preview](https://experthub-three.vercel.app) runs on the dedicated ExpertHub Supabase project in Singapore and `khoa-nox/experthub` on Vercel Hobby. Vercel uses Next.js, Node 24.x and the GitHub `main` branch. Git-triggered deployments are disabled. The first production build was deployed manually from `77356cf5095cd0c3801531fddaa48f85193286e0`. [Production deployment](https://vercel.com/khoa-nox/experthub/eVhb3t7QN4gjrUdPnackKCjQnY19)

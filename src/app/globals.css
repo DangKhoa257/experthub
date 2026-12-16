@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-family: var(--body);
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -65,7 +65,7 @@ select:focus-visible {
   gap: 28px;
 }
 .logo {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 25px;
   letter-spacing: -1.3px;
   display: flex;
@@ -140,7 +140,7 @@ select:focus-visible {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1.8px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -158,7 +158,7 @@ p {
   margin: 0;
 }
 h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--heading);
   font-weight: 500;
   letter-spacing: -3.5px;
   font-size: clamp(48px, 5.4vw, 77px);
@@ -310,7 +310,7 @@ h1 em {
 }
 .floatcard .name {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 5px;
 }
 .floatcard .role {
@@ -406,9 +406,7 @@ h1 em {
 }
 .head h2,
 .how h2 {
-  font:
-    400 39px/1.12 Georgia,
-    serif;
+  font: 400 39px/1.12 var(--heading);
   letter-spacing: -1.3px;
   margin-top: 10px;
 }
@@ -615,7 +613,7 @@ h1 em {
   padding-top: 22px;
 }
 .step .n {
-  font: italic 28px Georgia;
+  font: italic 28px var(--heading);
   color: #769479;
 }
 .step h3 {
@@ -639,7 +637,7 @@ h1 em {
   margin-bottom: 56px;
 }
 .cta h2 {
-  font: 400 33px Georgia;
+  font: 400 33px var(--heading);
   letter-spacing: -0.8px;
 }
 .cta p {
@@ -695,7 +693,7 @@ dialog::backdrop {
   margin-bottom: 20px;
 }
 .modalhead h2 {
-  font: 400 28px Georgia;
+  font: 400 28px var(--heading);
 }
 .close {
   background: none;
@@ -925,7 +923,7 @@ dialog::backdrop {
   border-radius: 8px;
   display: grid;
   place-items: center;
-  font: italic 24px Georgia;
+  font: italic 24px var(--heading);
   color: #284838;
 }
 .float-0 {
@@ -951,7 +949,7 @@ dialog::backdrop {
   background: radial-gradient(circle at center, #ffffff85 0 32%, transparent 33%);
 }
 .portrait span {
-  font: italic 66px Georgia;
+  font: italic 66px var(--heading);
   color: #315548;
 }
 .catalog h1,
@@ -977,7 +975,7 @@ dialog::backdrop {
   background: white;
 }
 .filter-panel h2 {
-  font: 400 27px Georgia;
+  font: 400 27px var(--heading);
   margin: 0 0 18px;
 }
 .filter-panel form {
@@ -1027,7 +1025,7 @@ dialog::backdrop {
   border-radius: 12px;
 }
 .empty h2 {
-  font: 400 28px Georgia;
+  font: 400 28px var(--heading);
   color: var(--ink);
 }
 .empty p {
@@ -1051,7 +1049,7 @@ dialog::backdrop {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  font: italic 66px Georgia;
+  font: italic 66px var(--heading);
   color: #315548;
 }
 .detail-hero h1 {
@@ -1064,7 +1062,7 @@ dialog::backdrop {
 }
 .detail-section h2,
 .booking-preview h2 {
-  font: 400 30px Georgia;
+  font: 400 30px var(--heading);
   margin: 0 0 15px;
 }
 .detail-section p {
@@ -1231,8 +1229,8 @@ dialog::backdrop {
   --lime: #e0ebba;
   --lavender: #e9e0ef;
   --line: #dce2d9;
-  --heading: "Segoe UI", Arial, sans-serif;
-  --body: "Segoe UI", Arial, sans-serif;
+  --heading: "Inter Variable", Arial, sans-serif;
+  --body: "Inter Variable", Arial, sans-serif;
 }
 body {
   font-family: var(--body);
@@ -1264,12 +1262,12 @@ h3,
 h1 {
   font-size: clamp(40px, 4.9vw, 69px);
   line-height: 1.16;
-  font-weight: 750;
+  font-weight: 700;
   margin: 18px 0 20px;
 }
 h1 em {
   font-style: normal;
-  font-weight: 750;
+  font-weight: 700;
   color: var(--green);
   display: inline-block;
   position: relative;
@@ -1300,7 +1298,7 @@ h1 em:after {
   line-height: 1.5;
 }
 .logo {
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: normal;
 }
 .navlinks a:hover,
@@ -1840,7 +1838,7 @@ h1 em:after {
   white-space: nowrap;
 }
 .footer-bottom .credit strong {
-  font-weight: 650;
+  font-weight: 600;
   color: #205e4b;
 }
 .footer :focus-visible {
@@ -1996,7 +1994,7 @@ summary:focus-visible {
   flex-wrap: wrap;
   gap: 16px;
   color: var(--green);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
 }
 
@@ -2059,7 +2057,7 @@ summary:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 .booking-summary dt {
-  font-weight: 650;
+  font-weight: 600;
 }
 .booking-receipt textarea,
 .booking-receipt select {
@@ -2120,7 +2118,7 @@ summary:focus-visible {
   align-items: center;
   min-height: 44px;
   color: var(--green);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2185,7 +2183,7 @@ summary:focus-visible {
   border-radius: 12px;
   background: var(--sage);
   color: var(--green);
-  font-weight: 650;
+  font-weight: 600;
 }
 .dashboard-badge.cancelled,
 .dashboard-error {
@@ -2261,7 +2259,7 @@ summary:focus-visible {
 .management-item summary {
   cursor: pointer;
   padding-block: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .dashboard :is(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--green);
@@ -2286,4 +2284,220 @@ summary:focus-visible {
 #main-content {
   display: block;
   scroll-margin-top: 88px;
+}
+
+/* v1.1 typography, identity and motion. */
+:root {
+  --motion-fast: 160ms;
+  --motion-standard: 240ms;
+  --motion-entry: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+h1 {
+  font-size: clamp(37px, 4.7vw, 64px);
+  line-height: 1.17;
+  margin-block: 12px 16px;
+}
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.28;
+}
+.intro {
+  line-height: 1.6;
+}
+.brand {
+  gap: 9px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.brand-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 720px) {
+  .brand-mobile {
+    font-size: 22px;
+    gap: 8px;
+  }
+  .brand-mobile .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.button,
+.book,
+.chip,
+.category,
+.expertcard,
+.footer-social,
+.mobile-menu summary {
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast),
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    box-shadow var(--motion-standard);
+}
+.button:active,
+.book:active,
+.chip:active,
+.footer-social:active,
+.mobile-menu summary:active {
+  transform: scale(0.97);
+}
+.footer-social[href]:is(:hover, :focus-visible) {
+  background: var(--sage);
+  border-color: var(--green);
+  color: var(--green);
+}
+@media (hover: hover) {
+  .footer-social:hover {
+    transform: translateY(-2px);
+  }
+  .expertcard:hover {
+    transform: translateY(-3px);
+    border-color: #a3baa8;
+    box-shadow: 0 12px 24px #17382f13;
+  }
+}
+.profile-link-pending {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+}
+.profile-link:has([data-pending]) {
+  background: var(--sage);
+  border-color: var(--green);
+}
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 110;
+  background: var(--green);
+}
+.route-skeleton {
+  min-height: 55vh;
+}
+.route-skeleton > .skeleton-short {
+  margin-bottom: 24px;
+}
+.skeleton-panel {
+  min-height: 180px;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+}
+.skeleton-line {
+  height: 14px;
+  width: min(88%, 560px);
+  border-radius: 8px;
+  background: #e2e9dc;
+  margin-bottom: 12px;
+}
+.skeleton-title {
+  height: 30px;
+  width: min(72%, 380px);
+}
+.skeleton-short {
+  width: min(40%, 160px);
+}
+
+@keyframes enter-content {
+  from {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float-expert {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes progress-track {
+  from {
+    transform: scaleX(0.14);
+  }
+  to {
+    transform: scaleX(0.82);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > :first-child,
+  .heroart,
+  main.detail,
+  main.catalog,
+  .mobile-menu[open] nav,
+  .footer-dialog[open],
+  details.management-item[open] .account-form {
+    animation: enter-content var(--motion-entry) var(--ease-out) both;
+  }
+  .heroart {
+    animation-delay: 45ms;
+  }
+  .floatcard {
+    animation: float-expert 2.5s ease-in-out 0.34s 1;
+  }
+  .float-1 {
+    animation-delay: 0.44s;
+  }
+  .float-2 {
+    animation-delay: 0.54s;
+  }
+  .expertgrid > .expertcard:nth-child(-n + 6) {
+    animation: enter-content var(--motion-standard) var(--ease-out) both;
+  }
+  .expertgrid > .expertcard:nth-child(3n + 2) {
+    animation-delay: 42ms;
+  }
+  .expertgrid > .expertcard:nth-child(3n) {
+    animation-delay: 84ms;
+  }
+  .route-progress {
+    transform-origin: left;
+    animation: progress-track 700ms var(--ease-out) both;
+  }
+  @supports (animation-timeline: view()) {
+    .section-reveal > .head,
+    .section-reveal > .steps,
+    .section-reveal > .categories {
+      animation: enter-content linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .book,
+  .chip,
+  .category,
+  .expertcard,
+  .footer-social,
+  .mobile-menu summary {
+    transition: none;
+  }
+  .button:active,
+  .book:active,
+  .chip:active,
+  .expertcard:hover,
+  .footer-social:hover,
+  .footer-social:active,
+  .mobile-menu summary:active {
+    transform: none;
+  }
 }

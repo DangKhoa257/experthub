@@ -30,31 +30,23 @@ async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
       .filter(({ slug }) => !slugs || slugs.includes(slug))
       .map((expert) => ({ ...expert, services: [] }));
   await connection();
-  const listing = client.from("catalog_experts").select("*").eq("is_demo", true).order("slug");
-  const services = client
-    .from("services")
-    .select("id,expert_id,title,description,duration_minutes,price_vnd")
-    .eq("active", true)
-    .order("price_vnd")
-    .order("id");
-  const listed = Promise.resolve(slugs ? listing.in("slug", slugs) : listing);
-  const serviceQuery = slugs
-    ? listed.then(async ({ data }) => {
-        const ids = data?.flatMap(({ id }) => (id ? [id] : [])) ?? [];
-        return ids.length ? await services.in("expert_id", ids) : { data: [], error: null };
-      })
-    : services;
-  const [expertResult, serviceResult] = await Promise.all([listed, serviceQuery]);
-  if (expertResult.error || serviceResult.error)
-    throw new Error("Unable to load the public catalog.");
-  const grouped = Map.groupBy(serviceResult.data, (service) => service.expert_id);
+  const listing = client
+    .from("catalog_experts")
+    .select("*,services!inner(id,title,description,duration_minutes,price_vnd)")
+    .eq("is_demo", true)
+    .eq("services.active", true)
+    .order("slug")
+    .order("price_vnd", { referencedTable: "services" })
+    .order("id", { referencedTable: "services" });
+  const { data, error } = await (slugs ? listing.in("slug", slugs) : listing);
+  if (error) throw new Error("Unable to load the public catalog.");
   const legacyOrder = new Map(experts.map((item, index) => [item.slug, index]));
   const colors = ["#dce6d1", "#d9e5e6", "#f3dce3", "#eadbc8", "#e4dbeb", "#e7e7ce"];
 
-  return expertResult.data
+  return data
     .flatMap((row) => {
       const index = categories.findIndex(({ slug }) => slug === row.category_slug);
-      const services = grouped.get(row.id ?? "") ?? [];
+      const services = row.services;
       if (
         !row.id ||
         !row.slug ||

@@ -4,7 +4,7 @@ import { origin, requireLocalSupabase } from "./local-auth.mjs";
 
 test.beforeAll(requireLocalSupabase);
 
-test("visitor routes, keyboard navigation, security headers and responsive v0.3", async ({
+test("visitor routes, keyboard navigation, security headers and responsive v1.1", async ({
   page,
 }, info) => {
   test.setTimeout(90000);
@@ -39,7 +39,7 @@ test("visitor routes, keyboard navigation, security headers and responsive v0.3"
         font: getComputedStyle(main).fontFamily,
       }));
       expect(render.lang).toBe("vi");
-      expect(render.font).toMatch(/Segoe UI|Arial/);
+      expect(render.font).toContain("Inter Variable");
       expect(render.width, `${name} at ${width}px`).toBeLessThanOrEqual(width);
       if (
         [360, 1440].includes(width) &&
@@ -92,4 +92,79 @@ test("visitor routes, keyboard navigation, security headers and responsive v0.3"
   await expect(page.getByRole("heading", { name: "Không tìm thấy trang" })).toBeVisible();
   await page.goto(`${origin}/account/admin`);
   await expect(page).toHaveURL(/\/auth\/login$/);
+});
+
+test("brand assets, social destinations and pending profile navigation", async ({
+  page,
+  request,
+}, info) => {
+  const social = {
+    Facebook: "https://www.facebook.com/dndkhoa20507",
+    GitHub: "https://github.com/DangKhoa257",
+    LinkedIn: "https://www.linkedin.com/in/do-nguyen-dang-khoa/",
+    Instagram: "https://www.instagram.com/dnd205_khoa/",
+  };
+  for (const asset of [
+    "favicon.ico",
+    "favicon.svg",
+    "apple-touch-icon.png",
+    "brand/expert-hub-wordmark.svg",
+    "brand/expert-hub-mono.svg",
+  ]) {
+    expect((await request.get(`${origin}/${asset}`)).ok(), asset).toBe(true);
+  }
+  await page.goto(origin);
+  await expect(page.locator("header .brand img")).toHaveAttribute("src", /expert-hub-icon\.svg/);
+  expect(
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.fonts.check('600 18px "Inter Variable"', "Nguyễn Đỗ Quang Việt");
+    }),
+  ).toBe(true);
+  for (const [name, href] of Object.entries(social)) {
+    const link = page.getByRole("link", { name: `${name} (mở thẻ mới)` });
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+
+  const quang = page
+    .locator(".expertcard")
+    .filter({ has: page.getByRole("heading", { name: "Quang Nam" }) })
+    .getByRole("link", { name: /Xem hồ sơ/ });
+  let release;
+  const pause = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/experts\/quang-nam\?.*_rsc=/, async (route) => {
+    if (route.request().headers()["next-router-prefetch"] === "1") return route.continue();
+    await pause;
+    await route.continue();
+  });
+  try {
+    await quang.press("Enter");
+    await expect(
+      page
+        .locator('[data-profile-loading="true"], .profile-link-pending[data-pending="true"]')
+        .first(),
+    ).toBeVisible();
+    await page.screenshot({ path: info.outputPath("release-navigation-feedback-1440.png") });
+  } finally {
+    release();
+  }
+  await expect(page.getByRole("heading", { name: "Quang Nam", level: 1 })).toBeVisible();
+  await page.goBack();
+  await expect(quang).toBeVisible();
+  await quang.click();
+  await expect(page.getByRole("heading", { name: "Quang Nam", level: 1 })).toBeVisible();
+  await page.goBack();
+  await page.evaluate(() => {
+    const profileLinks = document.querySelectorAll(".expertcard .profile-link");
+    profileLinks[0].click();
+    profileLinks[1].click();
+  });
+  await expect(page.getByRole("heading", { name: "Thanh Vy", level: 1 })).toBeVisible();
+  await expect(
+    page.locator("[data-profile-loading], .profile-link-pending[data-pending]"),
+  ).toHaveCount(0);
 });

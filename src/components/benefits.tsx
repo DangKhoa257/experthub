@@ -3,7 +3,7 @@ import { SiteIcon } from "./site-icon";
 const benefits = [
   ["shield", "Hồ sơ rõ ràng", "Xem chuyên môn và mức giá minh họa trong từng hồ sơ."],
   ["calendar", "Chủ động lịch hẹn", "Xem trước thông tin buổi tư vấn trên trang hồ sơ."],
-  ["spark", "Tìm đúng chuyên gia", "Khám phá người phù hợp với nhu cầu của bạn."],
+  ["search", "Tìm đúng chuyên gia", "Khám phá người phù hợp với nhu cầu của bạn."],
   ["clock", "Tư vấn riêng 1:1", "Xem thời lượng và nội dung của buổi tư vấn mẫu."],
 ];
 
