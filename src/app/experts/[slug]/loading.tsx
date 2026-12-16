@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProfileSkeleton } from "@/components/route-skeleton";
 
 export default function ProfileLoading() {
@@ -14,9 +15,9 @@ export default function ProfileLoading() {
         <main className="wrap section profile-noscript">
           <h1>Hồ sơ chuyên gia</h1>
           <p>Nếu hồ sơ không xuất hiện, hãy quay lại danh mục để tìm chuyên gia.</p>
-          <a className="textlink" href="/experts">
+          <Link className="textlink" href="/experts" prefetch={false}>
             ← Tất cả chuyên gia
-          </a>
+          </Link>
         </main>
       </noscript>
       <ProfileSkeleton />
