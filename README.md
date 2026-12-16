@@ -13,7 +13,9 @@ The production preview runs on Vercel Hobby and Supabase Free. Visitors can brow
 
 ## Demo and screenshots
 
-Open the [live ExpertHub v1.1 demo](https://experthub-three.vercel.app). The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v110-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
+Open [ExpertHub v1.2.0](https://experthub-three.vercel.app) or try both roles in the [browser-only portfolio simulator](https://experthub-three.vercel.app/demo). The simulator uses fictional data and clears its session on reload. Supabase-backed accounts are issued privately to reviewers.
+
+The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [v1.2 dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49713599893/artifacts/16960038040) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v120-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
 
 ## Run locally
 

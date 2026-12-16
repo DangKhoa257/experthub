@@ -2,7 +2,7 @@
 
 The target is a personal non-commercial portfolio preview. Operator access is required for hosted setup. Explicit owner approval is required for the first deployment and public release. The repository's `vercel.json` disables Git-triggered deployments so linking the project can remain separate from publication. Use an explicitly approved Git revision for a manual deployment. [Vercel Git configuration](https://vercel.com/docs/project-configuration/git-configuration)
 
-The production origin is [experthub-three.vercel.app](https://experthub-three.vercel.app). The dedicated Supabase project uses Singapore and the Vercel project uses Node 24.x with GitHub `main`. Record each deployed source revision and keep service credentials in provider or operator storage. See [the current release record](PROJECT_STATUS.md#status--phase-09-portfolio-release).
+The production origin is [experthub-three.vercel.app](https://experthub-three.vercel.app). The dedicated Supabase project uses Singapore and the Vercel project uses Node 24.x with GitHub `main`. Record each deployed source revision and keep service credentials in provider or operator storage. See [the current release record](PROJECT_STATUS.md#status--v120-production).
 
 ## P0 acceptance matrix
 
@@ -32,6 +32,7 @@ The production origin is [experthub-three.vercel.app](https://experthub-three.ve
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key for that project, or legacy anon key. Set both public variables together. |
 | `EXPERTHUB_SITE_URL` | Exact HTTPS app origin, without a path. Set Supabase Auth Site URL to the same origin and allow that origin's `/auth/confirm`. Use a separate exact URL and database for any additional preview. |
 | `EXPERTHUB_REVIEWER_ONLY` | `true` for the initial reviewer-only release. Match the project Auth signup settings. |
+| `EXPERTHUB_ISOLATED_PREVIEW` | `true` in a disconnected review deployment. Leave unset on Production so the reviewer workflows can reach Supabase. The browser-only simulator does not require this flag. |
 | `EXPERTHUB_MATCHING_PORT` | Unset on Vercel. E5 and its vector query require local loopback. |
 
 Vercel Hobby permits personal, non-commercial projects. Select Node.js `24.x` to match `package.json`. Vercel selects its patch version and CI uses 24.24.0. Published Hobby limits include a 250 MB uncompressed function bundle and 2 GB function memory. Local build measurements are not an audit of Vercel's assembled functions. Supabase Free currently provides 500 MB database space and can pause inactive projects after about a week. Verify current limits, permitted PostgreSQL extensions (`btree_gist`, `vector`), quota and project status in the approved environment. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Node support](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) · [Function limits](https://vercel.com/docs/functions/limitations) · [Supabase Free](https://supabase.com/pricing)
@@ -51,5 +52,6 @@ Vercel Hobby permits personal, non-commercial projects. Select Node.js `24.x` to
 
 ## Rollback and stop conditions
 
+- For v1.2.0, the recovery target is deployment `dpl_HRj5ekur5mxwP5m6L1JSgPgJB281` (v1.1.0). An authorized operator can run `npx --yes vercel@69.2.0 rollback https://experthub-ag32i4fmq-khoa-nox.vercel.app --scope khoa-nox`. Inspect the production alias afterward and recheck catalog, protected account redirects, and reviewer-only gates. The v1.2 simulator will be unavailable after that rollback. Supabase stays on the existing schema. [Vercel rollback reference](https://vercel.com/docs/cli/rollback)
 - Stop the release if migrations, role boundaries, recorded auth smoke, abuse controls or production performance fail. For an application regression, roll Vercel back to the previous known-good build and verify the older app against the forward-compatible schema. Inspect pending migration state before retrying. Correct database changes with a reviewed forward migration. Restore a protected backup only with separate authorization, a tested restore path and an explicit plan for writes since backup.
 - For suspected exposure, disable affected sign-ins or the hosted preview, rotate impacted credentials in provider controls, then verify sessions, grants and logs. Disable public signup and review publication if moderation or email controls are unavailable. A paused Free project may need a manual restore, and Free does not provide the same downloadable backup features as paid plans. [Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) · [Backup and production limits](https://supabase.com/docs/guides/deployment/going-into-prod)

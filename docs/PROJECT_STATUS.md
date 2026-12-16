@@ -1,8 +1,12 @@
-# Status — v1.2 review branch
+# Status — v1.2.0 production
 
-The v1.2 branch updates account forms, expert profiles, booking steps and dashboards. The portfolio simulator is available at `/demo` with fictional browser-local data. Use `EXPERTHUB_ISOLATED_PREVIEW=true` for fixture browsing and the simulator in Vercel Preview. Use disposable Supabase in CI to exercise authenticated workflows.
+The owner approved `ccf87fddff589283f1ecee183410436e766211ed`. The release fast-forwarded `main` to that revision, built it with the existing Production environment, verified the staged build, and promoted it on December 16, 2026. The release preserves reviewer-only accounts, Supabase Free, and Vercel Hobby. No database migration, seed, or billing change was performed. [Production](https://experthub-three.vercel.app) · [v1.2.0 deployment](https://vercel.com/khoa-nox/experthub/8QvB5p1EA1sWsdyXTS7Rcg8XZgNv)
 
-Production remains on v1.1.0 with reviewer onboarding. The v1.2 changes introduce no database migrations or hosted provider credentials. Public email signup, hosted email delivery and Google OAuth await the [verification and approval gates](AUTH_PROVIDERS.md).
+Production Chromium smoke tests covered both roles in the simulator, slot controls, booking, completion, review, cancellation, independent browser sessions, and reload reset. The interactions completed with networking disabled after the page loaded. The test also blocked external browser requests and non-GET requests and observed no attempts. Layouts passed at 360, 768, 1024, and 1440 px. One Lighthouse 13.8.0 mobile lab run on the hosted simulator measured 100 Performance, 100 Accessibility, 990 ms LCP, and 0 CLS. [Live simulator](https://experthub-three.vercel.app/demo)
+
+Production read-only checks passed for reviewer-only registration and recovery, guest redirects from account areas and checkout, catalog filtering, expert profiles, service selection, and the Vietnam-time calendar. Authenticated mutations and authorization were exercised in disposable CI. The approved revision passed lint, formatting, type checking, build, nine unit tests, 95 pgTAP tests, and ten browser integration tests. Public signup, hosted email delivery, and Google OAuth remain behind their [approval gates](AUTH_PROVIDERS.md). [Approved revision CI](https://github.com/DangKhoa257/experthub/actions/runs/49713599893)
+
+The v1.1.0 deployment remains available as the rollback target. An application rollback only needs the Vercel domain assignment because v1.2 introduces no schema changes. [v1.1.0 rollback target](https://vercel.com/khoa-nox/experthub/HRj5ekur5mxwP5m6L1JSgPgJB281) · [Rollback procedure](RELEASE_CHECKLIST.md#rollback-and-stop-conditions)
 
 ---
 

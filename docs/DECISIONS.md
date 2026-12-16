@@ -29,3 +29,4 @@
 - D028: Redraw the owner-supplied logo with a tie, a pen, and a bridge. Use forest green and teal for the primary mark and cream behind the square browser and Apple icons.
 - D029: Use a browser-local fictional simulator for public portfolio onboarding. Keep managed reviewer accounts and Supabase authorization in the existing workflows. Deploy v1.2 in the isolated Vercel Preview environment.
 - D030: Keep hosted self-service closed by default. Prepare Turnstile for hosted email forms. Require controlled verification and owner approval before activating any provider or implementing Google OAuth.
+- D031: Release the v1.2 simulator on the public production origin with client-only fictional sessions. Keep the existing Supabase environment for managed reviewer workflows. Stage the exact approved revision with the production configuration before domain promotion and retain the v1.1.0 deployment for rollback.
