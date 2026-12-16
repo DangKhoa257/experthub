@@ -61,13 +61,13 @@ No provider calls were made. Before adopting any path, repeat the frozen Phase 0
 
 ## Phase 08 release evaluation
 
-Twenty additional Vietnamese queries were labeled against the same fictional corpus, with ten positive tasks and ten probes for irrelevant or impossible requests. These labels are separate from the frozen Phase 06 tuning and holdout queries. The comparison uses the Phase 06 ranking and the release ranking on the same candidates, labels and model. The release ranker requires stronger profile evidence for several-word requests and a higher cosine threshold when keyword evidence is weak. [Release queries](../fixtures/matching/release-queries.json) · [E5 benchmark and raw report](https://github.com/DangKhoa257/experthub/actions/runs/49695317069)
+Twenty additional Vietnamese queries were labeled against the same fictional corpus, with ten positive tasks and ten probes for irrelevant or impossible requests. These labels are separate from the frozen Phase 06 tuning and holdout queries. The comparison uses the Phase 06 ranking and the release ranking on the same candidates, labels and model. The release ranker requires stronger profile evidence for several-word requests and a higher cosine threshold when keyword evidence is weak. [Release queries](../fixtures/matching/release-queries.json) · [Release results](../fixtures/matching/release-results.json) · [E5 bench and integration run](https://github.com/DangKhoa257/experthub/actions/runs/49695952756)
 
-| Ranker | Recall@5 | MRR@5 | nDCG@5 | Negative cases returning results | Constraint violations |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Previous keyword | 0.8500 | 0.7200 | 0.6929 | 8/10 | 0 |
-| Release keyword | 0.6000 | 0.5833 | 0.5523 | 0/10 | 0 |
-| Previous E5 hybrid | 1.0000 | 0.8750 | 0.8720 | 8/10 | 0 |
-| Release E5 hybrid | 0.7500 | 0.7500 | 0.7193 | 0/10 | 0 |
+| Ranker | Recall@5 | MRR@5 | nDCG@5 | Negative cases returning results | Constraint violations | Median / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous keyword | 0.8500 | 0.7200 | 0.6929 | 8/10 | 0 | 0.40 / 1.99 |
+| Release keyword | 0.6000 | 0.5833 | 0.5523 | 0/10 | 0 | 0.40 / 1.97 |
+| Previous E5 hybrid | 1.0000 | 0.8750 | 0.8720 | 8/10 | 0 | 2.95 / 4.89 |
+| Release E5 hybrid | 0.7500 | 0.7500 | 0.7193 | 0/10 | 0 | 2.94 / 4.87 |
 
-The stricter threshold reduces irrelevant matches and also misses relevant alternatives. These figures describe this small labeled set and do not establish general Vietnamese relevance. Keep the original [Phase 06 report](../fixtures/matching/results.json) as a historical record. `npm run matching:benchmark` writes the new run to `.matching-local/release-results.json` with timings and per-query rankings. The CI workflow additionally exercises a real local hybrid response through pgvector and verifies fallback after stopping the worker.
+The stricter threshold reduces irrelevant matches and also misses relevant alternatives. These figures describe this small labeled set and do not establish general Vietnamese relevance. Timings cover warm in-process ranking and model inference on Linux CI, without HTTP or database round trips. Keep the original [Phase 06 report](../fixtures/matching/results.json) as a historical record. `npm run matching:benchmark` writes the new run to `.matching-local/release-results.json` with timings and per-query rankings. The CI workflow additionally exercises a real local hybrid response through pgvector and verifies fallback after stopping the worker.

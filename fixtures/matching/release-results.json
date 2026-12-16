@@ -1,0 +1,1157 @@
+{
+  "run": 49695952756,
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:q8:v1",
+  "evaluatedAt": "2026-12-16T01:48:44.586Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "threads": 1
+  },
+  "corpusSize": 72,
+  "release": {
+    "previousLexical": {
+      "metrics": {
+        "recallAt5": 0.85,
+        "mrrAt5": 0.72,
+        "ndcgAt5": 0.6929,
+        "falseMatches": 8,
+        "constraintViolations": 0,
+        "medianMs": 0.4004,
+        "p95Ms": 1.9886
+      },
+      "results": [
+        {
+          "query": "Đánh giá chất lượng dữ liệu bị thiếu",
+          "ranked": [
+            "demo-data-ai-05",
+            "demo-data-ai-08",
+            "bao-ngoc",
+            "demo-data-ai-03",
+            "demo-data-ai-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6442869262030828,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3359
+        },
+        {
+          "query": "Tối ưu hiệu năng frontend khi trang đang chuyển cảnh",
+          "ranked": [
+            "demo-cong-nghe-08",
+            "demo-cong-nghe-05",
+            "demo-cong-nghe-01",
+            "tuan-kiet",
+            "demo-cong-nghe-06"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8772153153380492,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3168
+        },
+        {
+          "query": "Góp ý portfolio UX trước khi ứng tuyển",
+          "ranked": [
+            "hoang-long",
+            "duc-phuc",
+            "demo-thiet-ke-07",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-02"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.5518544320968081,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4523
+        },
+        {
+          "query": "Email marketing cho nhóm khách đã mua",
+          "ranked": [
+            "demo-marketing-05",
+            "demo-marketing-02",
+            "demo-marketing-03",
+            "demo-marketing-08",
+            "demo-marketing-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.2834
+        },
+        {
+          "query": "Thu gọn quy trình cung cấp dịch vụ cho công ty nhỏ",
+          "ranked": [
+            "demo-kinh-doanh-06",
+            "demo-kinh-doanh-09",
+            "demo-kinh-doanh-01",
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-03"
+          ],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 0.2,
+          "ndcg": 0.30451296789464855,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3101
+        },
+        {
+          "query": "Tập thương lượng lương với nhà tuyển dụng",
+          "ranked": [
+            "demo-nghe-nghiep-02",
+            "demo-nghe-nghiep-05",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-07",
+            "demo-nghe-nghiep-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3167
+        },
+        {
+          "query": "Tự động hóa tác vụ lặp bằng AI",
+          "ranked": [
+            "demo-data-ai-06",
+            "demo-data-ai-09",
+            "demo-data-ai-03",
+            "demo-data-ai-08",
+            "demo-data-ai-01"
+          ],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4004
+        },
+        {
+          "query": "Sắp xếp luồng tương tác để dễ thao tác trên điện thoại",
+          "ranked": [
+            "demo-thiet-ke-03",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-01",
+            "demo-thiet-ke-02",
+            "demo-thiet-ke-04"
+          ],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.6131471927654584,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4666
+        },
+        {
+          "query": "Python",
+          "ranked": ["minh-anh"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3542
+        },
+        {
+          "query": "SEO",
+          "ranked": ["demo-marketing-01", "demo-marketing-08", "my-duyen"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9197207891481876,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.2849
+        },
+        {
+          "query": "Ai giúp tôi bố trí chuồng cho gà con ở nhà?",
+          "ranked": [
+            "demo-kinh-doanh-09",
+            "duc-phuc",
+            "hoang-long",
+            "demo-kinh-doanh-02",
+            "khanh-toan"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 2.2823
+        },
+        {
+          "query": "Cách nấu món chay với đậu phụ và nấm",
+          "ranked": [
+            "quang-nam",
+            "demo-kinh-doanh-01",
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-03",
+            "demo-kinh-doanh-04"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.7046
+        },
+        {
+          "query": "Tìm đơn thuốc trị ho cho bé bị sốt",
+          "ranked": ["demo-kinh-doanh-02", "demo-kinh-doanh-09", "khanh-toan", "ha-linh"],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.7197
+        },
+        {
+          "query": "Xin mẫu đơn ly hôn thuận tình và thủ tục nộp tòa",
+          "ranked": [
+            "demo-cong-nghe-10",
+            "demo-cong-nghe-07",
+            "demo-kinh-doanh-05",
+            "demo-kinh-doanh-08",
+            "demo-nghe-nghiep-03"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.7258
+        },
+        {
+          "query": "Mua vé tham quan hang động cho hai người lớn",
+          "ranked": [
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-05",
+            "demo-data-ai-06",
+            "demo-kinh-doanh-01",
+            "demo-kinh-doanh-04"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.7565
+        },
+        {
+          "query": "Dịch email của hãng bay để đổi chỗ ngồi",
+          "ranked": [
+            "demo-marketing-02",
+            "demo-marketing-05",
+            "demo-marketing-06",
+            "demo-marketing-09",
+            "demo-thiet-ke-03"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.9886
+        },
+        {
+          "query": "Dạy chó con đi vệ sinh đúng nơi, ngân sách ít",
+          "ranked": [
+            "demo-thiet-ke-06",
+            "demo-thiet-ke-09",
+            "demo-marketing-02",
+            "demo-marketing-09",
+            "my-duyen"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.8259
+        },
+        {
+          "query": "Làm thủ tục gia hạn hộ chiếu bị hết hạn",
+          "ranked": [
+            "demo-cong-nghe-06",
+            "demo-marketing-06",
+            "demo-data-ai-06",
+            "demo-kinh-doanh-06",
+            "demo-nghe-nghiep-06"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 1.7554
+        },
+        {
+          "query": "Thiết kế Figma",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.0138
+        },
+        {
+          "query": "Phân tích dữ liệu SQL",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.0168
+        }
+      ]
+    },
+    "lexical": {
+      "metrics": {
+        "recallAt5": 0.6,
+        "mrrAt5": 0.5833,
+        "ndcgAt5": 0.5523,
+        "falseMatches": 0,
+        "constraintViolations": 0,
+        "medianMs": 0.4021,
+        "p95Ms": 1.9711
+      },
+      "results": [
+        {
+          "query": "Đánh giá chất lượng dữ liệu bị thiếu",
+          "ranked": ["demo-data-ai-05", "demo-data-ai-08"],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.5787641110093001,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3373
+        },
+        {
+          "query": "Tối ưu hiệu năng frontend khi trang đang chuyển cảnh",
+          "ranked": ["demo-cong-nghe-08", "demo-cong-nghe-01"],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.6131471927654584,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.319
+        },
+        {
+          "query": "Góp ý portfolio UX trước khi ứng tuyển",
+          "ranked": ["hoang-long", "demo-thiet-ke-07", "demo-thiet-ke-10"],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3935773014954859,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4556
+        },
+        {
+          "query": "Email marketing cho nhóm khách đã mua",
+          "ranked": [
+            "demo-marketing-05",
+            "demo-marketing-02",
+            "demo-marketing-03",
+            "demo-marketing-08",
+            "demo-marketing-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.2864
+        },
+        {
+          "query": "Thu gọn quy trình cung cấp dịch vụ cho công ty nhỏ",
+          "ranked": [],
+          "positive": true,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.308
+        },
+        {
+          "query": "Tập thương lượng lương với nhà tuyển dụng",
+          "ranked": ["demo-nghe-nghiep-02", "demo-nghe-nghiep-05"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3176
+        },
+        {
+          "query": "Tự động hóa tác vụ lặp bằng AI",
+          "ranked": ["demo-data-ai-06", "demo-data-ai-09", "minh-anh"],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4021
+        },
+        {
+          "query": "Sắp xếp luồng tương tác để dễ thao tác trên điện thoại",
+          "ranked": [],
+          "positive": true,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.4644
+        },
+        {
+          "query": "Python",
+          "ranked": ["minh-anh"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.3565
+        },
+        {
+          "query": "SEO",
+          "ranked": ["demo-marketing-01", "demo-marketing-08", "my-duyen"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9197207891481876,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.2877
+        },
+        {
+          "query": "Ai giúp tôi bố trí chuồng cho gà con ở nhà?",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.2666
+        },
+        {
+          "query": "Cách nấu món chay với đậu phụ và nấm",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.6932
+        },
+        {
+          "query": "Tìm đơn thuốc trị ho cho bé bị sốt",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.7194
+        },
+        {
+          "query": "Xin mẫu đơn ly hôn thuận tình và thủ tục nộp tòa",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.7215
+        },
+        {
+          "query": "Mua vé tham quan hang động cho hai người lớn",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.7538
+        },
+        {
+          "query": "Dịch email của hãng bay để đổi chỗ ngồi",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.9711
+        },
+        {
+          "query": "Dạy chó con đi vệ sinh đúng nơi, ngân sách ít",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.8162
+        },
+        {
+          "query": "Làm thủ tục gia hạn hộ chiếu bị hết hạn",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.7489
+        },
+        {
+          "query": "Thiết kế Figma",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.0148
+        },
+        {
+          "query": "Phân tích dữ liệu SQL",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 0.0179
+        }
+      ]
+    },
+    "previousHybrid": {
+      "metrics": {
+        "recallAt5": 1,
+        "mrrAt5": 0.875,
+        "ndcgAt5": 0.872,
+        "falseMatches": 8,
+        "constraintViolations": 0,
+        "medianMs": 2.9466,
+        "p95Ms": 4.89
+      },
+      "results": [
+        {
+          "query": "Đánh giá chất lượng dữ liệu bị thiếu",
+          "ranked": [
+            "demo-data-ai-08",
+            "demo-data-ai-05",
+            "demo-data-ai-03",
+            "bao-ngoc",
+            "demo-data-ai-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9737576937588317,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 3.7418
+        },
+        {
+          "query": "Tối ưu hiệu năng frontend khi trang đang chuyển cảnh",
+          "ranked": [
+            "demo-cong-nghe-08",
+            "demo-cong-nghe-05",
+            "tuan-kiet",
+            "demo-cong-nghe-01",
+            "demo-cong-nghe-09"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9197207891481876,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.6846
+        },
+        {
+          "query": "Góp ý portfolio UX trước khi ứng tuyển",
+          "ranked": [
+            "hoang-long",
+            "duc-phuc",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-07",
+            "demo-thiet-ke-05"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.606422698504514,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.9466
+        },
+        {
+          "query": "Email marketing cho nhóm khách đã mua",
+          "ranked": [
+            "demo-marketing-05",
+            "demo-marketing-02",
+            "demo-marketing-08",
+            "demo-marketing-03",
+            "demo-marketing-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.3424
+        },
+        {
+          "query": "Thu gọn quy trình cung cấp dịch vụ cho công ty nhỏ",
+          "ranked": [
+            "demo-kinh-doanh-06",
+            "demo-kinh-doanh-09",
+            "demo-kinh-doanh-01",
+            "khanh-toan",
+            "demo-kinh-doanh-03"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.25,
+          "ndcg": 0.44980255436084,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.7895
+        },
+        {
+          "query": "Tập thương lượng lương với nhà tuyển dụng",
+          "ranked": [
+            "demo-nghe-nghiep-05",
+            "demo-nghe-nghiep-02",
+            "demo-nghe-nghiep-04",
+            "demo-nghe-nghiep-10",
+            "demo-nghe-nghiep-07"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.5569
+        },
+        {
+          "query": "Tự động hóa tác vụ lặp bằng AI",
+          "ranked": [
+            "demo-data-ai-09",
+            "demo-data-ai-06",
+            "demo-data-ai-03",
+            "demo-data-ai-08",
+            "demo-data-ai-04"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.8503449055347546,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.6789
+        },
+        {
+          "query": "Sắp xếp luồng tương tác để dễ thao tác trên điện thoại",
+          "ranked": [
+            "demo-thiet-ke-03",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-09",
+            "demo-thiet-ke-05",
+            "demo-thiet-ke-01"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9197207891481876,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 3.4813
+        },
+        {
+          "query": "Python",
+          "ranked": ["minh-anh", "bao-ngoc"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.1658
+        },
+        {
+          "query": "SEO",
+          "ranked": [
+            "demo-marketing-01",
+            "my-duyen",
+            "demo-marketing-08",
+            "thanh-vy",
+            "demo-marketing-06"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.8194
+        },
+        {
+          "query": "Ai giúp tôi bố trí chuồng cho gà con ở nhà?",
+          "ranked": [
+            "demo-kinh-doanh-09",
+            "duc-phuc",
+            "hoang-long",
+            "demo-kinh-doanh-02",
+            "khanh-toan"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 5.6982
+        },
+        {
+          "query": "Cách nấu món chay với đậu phụ và nấm",
+          "ranked": [
+            "quang-nam",
+            "demo-kinh-doanh-04",
+            "demo-kinh-doanh-05",
+            "demo-kinh-doanh-08",
+            "demo-kinh-doanh-02"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.4943
+        },
+        {
+          "query": "Tìm đơn thuốc trị ho cho bé bị sốt",
+          "ranked": [
+            "demo-kinh-doanh-02",
+            "khanh-toan",
+            "demo-kinh-doanh-09",
+            "ha-linh",
+            "minh-anh"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.6133
+        },
+        {
+          "query": "Xin mẫu đơn ly hôn thuận tình và thủ tục nộp tòa",
+          "ranked": [
+            "demo-cong-nghe-10",
+            "demo-cong-nghe-07",
+            "demo-kinh-doanh-08",
+            "demo-nghe-nghiep-06",
+            "demo-nghe-nghiep-03"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.6694
+        },
+        {
+          "query": "Mua vé tham quan hang động cho hai người lớn",
+          "ranked": [
+            "demo-kinh-doanh-02",
+            "demo-kinh-doanh-05",
+            "demo-data-ai-06",
+            "demo-kinh-doanh-01",
+            "demo-kinh-doanh-04"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.777
+        },
+        {
+          "query": "Dịch email của hãng bay để đổi chỗ ngồi",
+          "ranked": [
+            "demo-marketing-05",
+            "demo-marketing-02",
+            "demo-thiet-ke-06",
+            "demo-marketing-09",
+            "demo-marketing-06"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.89
+        },
+        {
+          "query": "Dạy chó con đi vệ sinh đúng nơi, ngân sách ít",
+          "ranked": [
+            "demo-thiet-ke-06",
+            "demo-thiet-ke-09",
+            "my-duyen",
+            "demo-marketing-09",
+            "demo-marketing-02"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.8168
+        },
+        {
+          "query": "Làm thủ tục gia hạn hộ chiếu bị hết hạn",
+          "ranked": [
+            "demo-cong-nghe-06",
+            "demo-marketing-06",
+            "demo-nghe-nghiep-06",
+            "demo-thiet-ke-06",
+            "demo-kinh-doanh-06"
+          ],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 1,
+          "violations": 0,
+          "ms": 4.4933
+        },
+        {
+          "query": "Thiết kế Figma",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.9217
+        },
+        {
+          "query": "Phân tích dữ liệu SQL",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.9218
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "recallAt5": 0.75,
+        "mrrAt5": 0.75,
+        "ndcgAt5": 0.7193,
+        "falseMatches": 0,
+        "constraintViolations": 0,
+        "medianMs": 2.9424,
+        "p95Ms": 4.8682
+      },
+      "results": [
+        {
+          "query": "Đánh giá chất lượng dữ liệu bị thiếu",
+          "ranked": ["demo-data-ai-08", "demo-data-ai-05", "demo-data-ai-03", "bao-ngoc"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 0.9737576937588317,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 3.7398
+        },
+        {
+          "query": "Tối ưu hiệu năng frontend khi trang đang chuyển cảnh",
+          "ranked": ["demo-cong-nghe-08", "tuan-kiet", "demo-cong-nghe-01"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.6802
+        },
+        {
+          "query": "Góp ý portfolio UX trước khi ứng tuyển",
+          "ranked": [
+            "hoang-long",
+            "duc-phuc",
+            "demo-thiet-ke-10",
+            "demo-thiet-ke-07",
+            "demo-thiet-ke-05"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 0.5,
+          "ndcg": 0.606422698504514,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.9424
+        },
+        {
+          "query": "Email marketing cho nhóm khách đã mua",
+          "ranked": [
+            "demo-marketing-05",
+            "demo-marketing-02",
+            "demo-marketing-08",
+            "demo-marketing-03",
+            "demo-marketing-10"
+          ],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.3374
+        },
+        {
+          "query": "Thu gọn quy trình cung cấp dịch vụ cho công ty nhỏ",
+          "ranked": ["demo-kinh-doanh-06", "demo-kinh-doanh-01"],
+          "positive": true,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.7848
+        },
+        {
+          "query": "Tập thương lượng lương với nhà tuyển dụng",
+          "ranked": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02", "ha-linh"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.5518
+        },
+        {
+          "query": "Tự động hóa tác vụ lặp bằng AI",
+          "ranked": ["demo-data-ai-09", "demo-data-ai-06", "minh-anh"],
+          "positive": true,
+          "recall": 0.5,
+          "mrr": 1,
+          "ndcg": 0.6131471927654584,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.6744
+        },
+        {
+          "query": "Sắp xếp luồng tương tác để dễ thao tác trên điện thoại",
+          "ranked": [],
+          "positive": true,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 3.4765
+        },
+        {
+          "query": "Python",
+          "ranked": ["minh-anh"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 2.1629
+        },
+        {
+          "query": "SEO",
+          "ranked": ["demo-marketing-01", "my-duyen", "demo-marketing-08"],
+          "positive": true,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.8144
+        },
+        {
+          "query": "Ai giúp tôi bố trí chuồng cho gà con ở nhà?",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 5.6733
+        },
+        {
+          "query": "Cách nấu món chay với đậu phụ và nấm",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.4707
+        },
+        {
+          "query": "Tìm đơn thuốc trị ho cho bé bị sốt",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.5892
+        },
+        {
+          "query": "Xin mẫu đơn ly hôn thuận tình và thủ tục nộp tòa",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.6514
+        },
+        {
+          "query": "Mua vé tham quan hang động cho hai người lớn",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.7611
+        },
+        {
+          "query": "Dịch email của hãng bay để đổi chỗ ngồi",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.8682
+        },
+        {
+          "query": "Dạy chó con đi vệ sinh đúng nơi, ngân sách ít",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.7988
+        },
+        {
+          "query": "Làm thủ tục gia hạn hộ chiếu bị hết hạn",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 4.4777
+        },
+        {
+          "query": "Thiết kế Figma",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.9216
+        },
+        {
+          "query": "Phân tích dữ liệu SQL",
+          "ranked": [],
+          "positive": false,
+          "recall": 0,
+          "mrr": 0,
+          "ndcg": 0,
+          "falseMatch": 0,
+          "violations": 0,
+          "ms": 1.9214
+        }
+      ]
+    }
+  }
+}

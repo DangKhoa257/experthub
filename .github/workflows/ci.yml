@@ -68,7 +68,9 @@ jobs:
           for route in register recover; do
             curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent "http://localhost:3001/auth/$route" -o "$RUNNER_TEMP/reviewer-$route.html"
             grep -q 'Tài khoản demo do chủ dự án cấp riêng' "$RUNNER_TEMP/reviewer-$route.html"
-            ! grep -q '<input name="email"' "$RUNNER_TEMP/reviewer-$route.html"
+            if grep -q 'name="email"' "$RUNNER_TEMP/reviewer-$route.html"; then
+              exit 1
+            fi
           done
           export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
           mkdir -p test-results/performance
