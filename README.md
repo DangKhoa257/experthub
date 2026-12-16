@@ -2,15 +2,15 @@
 
 ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. It uses Next.js App Router, TypeScript and Supabase with a responsive interface, an original SVG identity and Vietnamese Inter typography.
 
-[Live v1.5 in Vietnamese](https://experthub-three.vercel.app) · [Live v1.5 in English](https://experthub-three.vercel.app/en) · [Protected v2.0 review](https://experthub-gp0q3aat0-khoa-nox.vercel.app/en) · [Flagship case study](docs/CASE_STUDY.md) · [Architecture and ERD](docs/V2_SYSTEM_MAPS.md)
+[Live v2.0 in Vietnamese](https://experthub-three.vercel.app) · [Live v2.0 in English](https://experthub-three.vercel.app/en) · [Try Demo Mode](https://experthub-three.vercel.app/en/demo) · [Flagship case study](docs/CASE_STUDY.md) · [Architecture and ERD](docs/V2_SYSTEM_MAPS.md)
 
-![ExpertHub v2.0 English landing and search](docs/screenshots/flagship-landing-en.png)
+![ExpertHub v2.0 production landing page in English](docs/screenshots/v20-production-landing-en.png)
 
-The v2.0 Preview requires Vercel access. Demo Mode inside the preview requires no ExpertHub account. The walkthrough follows a customer who discovers and saves a fictional expert, books a consultation, and sends a message. It then switches to the expert view for completion and back to the customer for a review. This in-browser session can run offline after loading and clears when the page reloads. [Recorded walkthrough](docs/screenshots/flagship-walkthrough.webm) · [Desktop demo](docs/screenshots/flagship-demo-en.png) · [Vietnamese mobile demo](docs/screenshots/flagship-demo-vi-mobile.png)
+Demo Mode requires no ExpertHub account. The walkthrough follows a customer who discovers and saves a fictional expert, books a consultation, and sends a message. It then switches to the expert view for completion and back to the customer for a review. This in-browser session can run offline after loading and clears when the page reloads. [Recorded walkthrough](docs/screenshots/flagship-walkthrough.webm) · [Desktop demo](docs/screenshots/flagship-demo-en.png) · [Vietnamese mobile demo on production](docs/screenshots/v20-production-demo-vi-mobile.png)
 
 | Experience | What is implemented |
 | --- | --- |
-| Visitor | Six categories, 72 fictional profiles on Supabase, URL-backed catalog filters, public availability and up to five recommendations supported by profile and service facts. The protected v2.0 Preview uses a separate 72-profile fixture catalog. The default offline catalog has 12 profiles. |
+| Visitor | Six categories, 72 fictional profiles on Supabase, URL-backed catalog filters, public availability and up to five recommendations supported by profile and service facts. The default local catalog without Supabase has 12 fictional profiles. |
 | Customer | Email verification, password recovery, account settings, Vietnam-time booking, simulated checkout, receipts, cancellation, and one review per completed appointment. |
 | Expert | Assigned appointments, eligible completion, profile and expertise editing, services, time slots, and simulated earnings. |
 | Administrator | Protected aggregate charts and moderation of expert and review publication. Privileged accounts are provisioned privately by a database operator. |
@@ -24,15 +24,15 @@ The v2.0 Preview requires Vercel access. Demo Mode inside the preview requires n
 
 The flagship benchmark compares policies on an independent bilingual cohort and a separate Vietnamese confirmation set. The candidate did not pass confirmation, so the verified v1.5 policy remains active. See [results and raw judgments](docs/AI_MATCHING.md#v20-ranking-experiments), [engineering boundaries](docs/V2_ENGINEERING_REVIEW.md), and [AI-assisted development](docs/CASE_STUDY.md#ai-assisted-development).
 
-Production runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use multilingual E5 on demand with current Supabase services and available slots. Keyword recommendations remain visible when semantic matching is unavailable. See the [production measurements and benchmark](docs/AI_MATCHING.md#v150-production-verification).
+Production runs on Vercel Hobby and Supabase Free. Visitors can browse anonymously, and the owner provides booking accounts privately to reviewers. Experts, consultations, prices, earnings and payment status are simulated. The self-service email flows were verified with local Supabase and Mailpit. Production recommendations use multilingual E5 on demand with current Supabase services and available slots. Keyword recommendations remain visible when semantic matching is unavailable. See the [production measurements](docs/PROJECT_STATUS.md#status--v200-production) and [benchmark](docs/AI_MATCHING.md#v20-ranking-experiments).
 
 ## Demo and screenshots
 
-Open ExpertHub v1.5.0 in [Vietnamese](https://experthub-three.vercel.app) or [English](https://experthub-three.vercel.app/en). The language switch remembers your choice and keeps the current filters. Dates retain Vietnam time and prices retain VND.
+Open ExpertHub v2.0.0 in [Vietnamese](https://experthub-three.vercel.app) or [English](https://experthub-three.vercel.app/en). The language switch remembers your choice and keeps the current filters. Dates retain Vietnam time and prices retain VND.
 
 Try both roles in the [browser-only portfolio simulator](https://experthub-three.vercel.app/demo). The simulator uses fictional data and clears its session on reload. Reviewers with privately issued accounts can use booking conversations, notifications and saved experts. Expert profiles link to Demo Mode when direct booking is unavailable.
 
-The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [v1.3 dashboard and messaging screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49724749143/artifacts/16964499232) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v150-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
+The [mobile landing page](docs/screenshots/hosted-landing-360.png) and [desktop catalog](docs/screenshots/hosted-catalog-1440.png) are archived v1.0 production captures. The [v2.0 reviewer dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49766989885/artifacts/16984870528) use the disposable CI stack. See the [changelog](CHANGELOG.md), [production verification](docs/PROJECT_STATUS.md#status--v200-production), and the [operations runbook](docs/RELEASE_CHECKLIST.md).
 
 ## Run locally
 

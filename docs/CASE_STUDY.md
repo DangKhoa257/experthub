@@ -10,7 +10,7 @@ ExpertHub is a Vietnamese-first portfolio application that lets someone find a f
 
 ### Walkthrough
 
-Start in [Vietnamese](https://experthub-three.vercel.app/) or [English](https://experthub-three.vercel.app/en) on the current production release. For the flagship flow, use the isolated review build linked in [project status](PROJECT_STATUS.md#status--v20-flagship). The [recorded walkthrough](screenshots/flagship-walkthrough.webm) opens the v2.0 English landing page, finds and saves a design specialist, confirms a simulated checkout, sends a message, switches to the expert view, marks the consultation complete, and submits a review from the customer view. The recorded mutations run offline. To reproduce the captures, serve the v2.0 production build on port 45523 and run `npx playwright install chromium` followed by `node scripts/record-portfolio.mjs http://localhost:45523 docs/screenshots` from the repository root.
+Start in [Vietnamese](https://experthub-three.vercel.app/demo) or [English](https://experthub-three.vercel.app/en/demo) on production. The [recorded walkthrough](screenshots/flagship-walkthrough.webm) opens the v2.0 English landing page, finds and saves a design specialist, confirms a simulated checkout, sends a message, switches to the expert view, marks the consultation complete, and submits a review from the customer view. The recorded mutations run offline. To reproduce the captures, serve the v2.0 production build on port 45523 and run `npx playwright install chromium` followed by `node scripts/record-portfolio.mjs http://localhost:45523 docs/screenshots` from the repository root. [Production verification](PROJECT_STATUS.md#status--v200-production)
 
 ### Engineering decisions
 
@@ -20,7 +20,7 @@ On-demand multilingual E5 runs on a first-party Node CPU function. The server ch
 
 ### Scope and limitations
 
-The portfolio uses Vercel Hobby and Supabase Free. Public self-service registration and payments remain disabled. The portfolio preview isolates booked appointments and messages from production. Benchmark labels are synthetic and recorded Lighthouse checks are lab results. Public traffic capacity, business conversion and actual mentoring outcomes are unmeasured.
+The portfolio uses Vercel Hobby and Supabase Free. Public self-service registration and payments remain disabled. Demo Mode keeps simulated bookings and messages in the browser. Benchmark labels are synthetic and recorded Lighthouse checks are lab results. Public traffic capacity, business conversion and actual mentoring outcomes are unmeasured.
 
 ## Tiếng Việt
 
@@ -30,7 +30,7 @@ ExpertHub mô phỏng hành trình tìm chuyên gia và chuẩn bị cho một b
 
 ### Hành trình trải nghiệm
 
-Mở Preview v2.0 trong [trạng thái dự án](PROJECT_STATUS.md#status--v20-flagship) hoặc xem [video thao tác](screenshots/flagship-walkthrough.webm). Video đi từ trang chủ tiếng Anh đến chọn chuyên gia thiết kế, lưu hồ sơ, đặt lịch, gửi tin nhắn, hoàn thành buổi tư vấn ở vai trò chuyên gia và gửi đánh giá ở vai trò khách hàng. Các thao tác ghi dữ liệu demo chạy offline.
+Mở Demo Mode v2.0 trên website thật bằng [tiếng Việt](https://experthub-three.vercel.app/demo) hoặc [tiếng Anh](https://experthub-three.vercel.app/en/demo), hoặc xem [video thao tác](screenshots/flagship-walkthrough.webm). Video đi từ trang chủ tiếng Anh đến chọn chuyên gia thiết kế, lưu hồ sơ, đặt lịch, gửi tin nhắn, hoàn thành buổi tư vấn ở vai trò chuyên gia và gửi đánh giá ở vai trò khách hàng. Các thao tác ghi dữ liệu demo chạy offline. [Kết quả xác minh production](PROJECT_STATUS.md#status--v200-production)
 
 ### Quyết định kỹ thuật
 
