@@ -10,7 +10,7 @@ test("keyword matching uses real service and availability constraints", async ({
   await expect(page.getByRole("status")).toContainText("Gợi ý theo từ khóa");
   const cards = page.locator(".expertcard");
   await expect(cards.first().getByRole("heading", { name: "Bảo Ngọc" })).toBeVisible();
-  await expect(cards.first()).toContainText("Kỹ năng trùng từ khóa: SQL");
+  await expect(cards.first()).toContainText(/Gợi ý 1\s*·\s*SQL/);
   await expect(cards.first()).toContainText("GMT+7");
   expect(await cards.count()).toBeLessThanOrEqual(5);
   await page.goto(

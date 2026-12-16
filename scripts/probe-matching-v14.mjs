@@ -41,8 +41,13 @@ function assertSemantic(response) {
     assert.ok(Date.parse(card.times["30"]) < Date.now() + 7 * 86400000);
   }
 }
-const cold = await request(sample);
+// Exercise contention while the first request is still loading the model.
+// Warm requests can complete serially even when started together by the client.
+const concurrent = await Promise.all(Array.from({ length: 4 }, () => request(sample)));
+const cold = concurrent.find(({ serverTiming }) => serverTiming?.startsWith("model_cold"));
+assert.ok(cold, "Use a fresh server process for the cold probe.");
 assertSemantic(cold);
+assert.ok(concurrent.some(({ source, status }) => source === "keyword" && status === 503));
 const warm = [];
 for (const input of [
   sample,
@@ -65,11 +70,9 @@ for (const input of [
   }
   warm.push(response);
 }
-const concurrent = await Promise.all(Array.from({ length: 4 }, () => request(sample)));
-assert.ok(concurrent.some(({ source }) => source === "semantic"));
-assert.ok(concurrent.some(({ source, status }) => source === "keyword" && status === 503));
 assert.equal((await request({ ...sample, q: "x".repeat(301) })).status, 400);
 assert.equal((await request({ ...sample, maxPrice: "1" })).source, "empty");
+assertSemantic(await request(sample));
 assert.equal((await request(sample)).status, 429);
 
 const prune = ({ cards, ...measurement }) => ({

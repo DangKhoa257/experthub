@@ -1,0 +1,11 @@
+{
+  "browser": "160.0.8195.19",
+  "platform": "win32",
+  "device": "wasm",
+  "coldMs": 1232.5,
+  "warmMs": [18.400000005960464, 18, 19.099999994039536, 20.200000017881393, 16.5],
+  "dimensions": 384,
+  "transferBytes": 162895868,
+  "jsHeapBytes": 209276209,
+  "gpuApiExposed": true
+}
