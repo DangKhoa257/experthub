@@ -4,7 +4,8 @@ import Link from "next/link";
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react";
 import { localization, localPath, type Language } from "@/lib/i18n";
 
-const Locale = createContext(localization("vi"));
+const locales = { vi: localization("vi"), en: localization("en") };
+const Locale = createContext(locales.vi);
 
 export function LocaleProvider({
   language,
@@ -13,7 +14,7 @@ export function LocaleProvider({
   language: Language;
   children: ReactNode;
 }) {
-  return <Locale.Provider value={localization(language)}>{children}</Locale.Provider>;
+  return <Locale.Provider value={locales[language]}>{children}</Locale.Provider>;
 }
 
 export const useI18n = () => useContext(Locale);

@@ -116,7 +116,9 @@ export function MatchingResults({
                       {index + 1}
                     </strong>{" "}
                     ·{" "}
-                    {tags.length ? tags.map(t).join(", ") : localizedProfile(expert, language).role}
+                    {tags.length
+                      ? tags.map((tag) => t(tag)).join(", ")
+                      : localizedProfile(expert, language).role}
                   </p>
                   {expert.services.map((service) => {
                     const next = times[service.duration_minutes];

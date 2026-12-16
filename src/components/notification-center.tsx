@@ -61,7 +61,7 @@ export function Notifications({ initial }: { initial?: Notice[] }) {
     return () => {
       active = false;
     };
-  }, [revision, full, page]);
+  }, [revision, full, page, t]);
 
   async function mark(id?: string) {
     setBusy(true);

@@ -47,8 +47,13 @@ export async function requestMetadata(): Promise<Metadata> {
   const { path, language, title, description, searchable } = await publicPage();
   const canIndex = searchable && allowIndexing();
   const canonical = canonicalUrl(path, language);
+  const previewHost = process.env.VERCEL_URL;
+  const imageOrigin =
+    !canIndex && previewHost && /^[a-z0-9-]+\.vercel\.app$/.test(previewHost)
+      ? `https://${previewHost}`
+      : origin;
   const image = {
-    url: new URL(`/brand/share-${language}.png`, origin),
+    url: new URL(`/brand/share-${language}.png`, imageOrigin),
     width: 1200,
     height: 630,
     alt: "ExpertHub",

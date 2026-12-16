@@ -126,6 +126,11 @@ test("booking engagement delivers privately in two independent sessions", async 
     await expect(expertPage.getByRole("button", { name: "Đã đọc", exact: true })).toHaveCount(2);
     await expertPage.getByRole("button", { name: "Đánh dấu tất cả đã đọc" }).click();
     await expect(expertPage.getByLabel("Thông báo, 0 chưa đọc")).toBeVisible();
+    await expertPage.goto(origin + "/en" + path);
+    await expect(expertPage.locator("html")).toHaveAttribute("lang", "en");
+    await expect(expertPage.getByLabel("Message", { exact: true })).toBeVisible();
+    await expect(expertPage.getByRole("log")).toContainText("Tôi sẽ gửi lại khi có mạng.");
+    await expect(expertPage.getByLabel("Notifications, unread: 0")).toBeVisible();
 
     const hidden = await stranger.client
       .from("booking_messages")
