@@ -5,6 +5,7 @@ import { money } from "@/lib/experts";
 import { requireAccount } from "@/lib/supabase/account";
 import { bookingColumns } from "@/lib/supabase/bookings";
 import { supabaseConfig } from "@/lib/supabase/config";
+import { DashboardSubmit } from "@/components/dashboard-submit";
 import { cancel, complete, review } from "../actions";
 
 const notices = {
@@ -81,7 +82,11 @@ export default async function Receipt({
           </div>
           <div>
             <dt>Trạng thái</dt>
-            <dd>{bookingStatus[booking.status]}</dd>
+            <dd>
+              <span className={`dashboard-badge ${booking.status}`}>
+                {bookingStatus[booking.status]}
+              </span>
+            </dd>
           </div>
           <div>
             <dt>Tổng mô phỏng</dt>
@@ -97,23 +102,26 @@ export default async function Receipt({
           </div>
         </dl>
         {actions?.includes("cancel") && (
-          <form action={cancel.bind(null, id)}>
-            <button className="button outline" type="submit">
-              Hủy lịch demo
-            </button>
-          </form>
+          <details className="management-item">
+            <summary>Hủy lịch hẹn</summary>
+            <p>Khung giờ sẽ được mở lại và khoản thanh toán mô phỏng sẽ được hoàn.</p>
+            <form action={cancel.bind(null, id)}>
+              <DashboardSubmit className="button outline" pendingText="Đang hủy…">
+                Hủy lịch demo
+              </DashboardSubmit>
+            </form>
+          </details>
         )}
         {actions?.includes("complete") && (
           <form action={complete.bind(null, id)}>
-            <button className="button" type="submit">
-              Đánh dấu hoàn thành
-            </button>
+            <DashboardSubmit pendingText="Đang cập nhật…">Đánh dấu hoàn thành</DashboardSubmit>
           </form>
         )}
         {actions?.includes("reviewed") && <p>Bạn đã đánh giá buổi tư vấn này.</p>}
         {actions?.includes("review") && (
           <form className="account-form" action={review.bind(null, id)}>
             <h2>Đánh giá buổi tư vấn</h2>
+            <p>Điểm đánh giá là bắt buộc. Bạn có thể gửi kèm một nhận xét công khai.</p>
             <label>
               Điểm đánh giá
               <select name="rating" required defaultValue="">
@@ -136,9 +144,7 @@ export default async function Receipt({
                 placeholder="Chia sẻ trải nghiệm demo, tránh thông tin cá nhân."
               />
             </label>
-            <button className="button" type="submit">
-              Gửi đánh giá
-            </button>
+            <DashboardSubmit pendingText="Đang gửi…">Gửi đánh giá</DashboardSubmit>
           </form>
         )}
         <div className="account-links">

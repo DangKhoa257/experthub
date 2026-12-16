@@ -6,10 +6,12 @@ export function DashboardSubmit({
   children,
   className = "button",
   label,
+  pendingText = "Đang lưu…",
 }: {
   children: string;
   className?: string;
   label?: string;
+  pendingText?: string;
 }) {
   const { pending } = useFormStatus();
   return (
@@ -17,9 +19,9 @@ export function DashboardSubmit({
       className={className}
       type="submit"
       disabled={pending}
-      aria-label={pending ? "Đang lưu…" : label}
+      aria-label={pending ? pendingText : label}
     >
-      {pending ? "Đang lưu…" : children}
+      {pending ? pendingText : children}
     </button>
   );
 }

@@ -2508,3 +2508,73 @@ h3 {
     transform: none;
   }
 }
+
+.password-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.password-control {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+.password-control input {
+  min-width: 0;
+}
+.password-toggle {
+  min-height: 44px;
+}
+.booking-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-block: 1rem 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+.booking-progress span {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--line);
+}
+.booking-progress [aria-current] {
+  font-weight: 700;
+}
+.booking-progress [aria-current] span {
+  background: var(--green);
+  color: var(--white);
+}
+.calendar-days li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.portfolio-simulator {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+.portfolio-simulator .demo-status:empty {
+  margin: 0;
+}
+.portfolio-simulator .demo-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  margin-block: 1rem;
+}
+.portfolio-simulator .demo-actions .dashboard-row {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.dashboard-nav [aria-current],
+.portfolio-simulator [aria-pressed="true"] {
+  background: var(--green);
+  color: var(--white);
+}

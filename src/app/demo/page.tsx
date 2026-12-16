@@ -1,14 +1,22 @@
 import Link from "next/link";
-export default function DemoNotice() {
+import { PortfolioDemo } from "@/components/portfolio-demo";
+
+export default function DemoPage() {
   return (
     <main className="wrap section notice-page">
       <div className="eyebrow">BẢN DEMO</div>
-      <h1>Lịch hẹn chưa khả dụng.</h1>
+      <h1>Trải nghiệm đặt lịch mẫu</h1>
       <p className="intro">
-        Bản xem trước chưa kết nối cơ sở dữ liệu. Bạn vẫn có thể khám phá hồ sơ và dịch vụ minh họa.
+        Thử cả góc nhìn khách hàng và chuyên gia bằng dữ liệu hư cấu. Lịch, khoản thanh toán và đánh
+        giá chỉ tồn tại trong trang này và sẽ mất khi tải lại.
       </p>
-      <Link href="/experts" className="button">
-        Khám phá chuyên gia ↗
+      <noscript>
+        <style>{".portfolio-simulator{display:none}"}</style>
+        <p>Vui lòng bật JavaScript để sử dụng trình mô phỏng.</p>
+      </noscript>
+      <PortfolioDemo />
+      <Link href="/experts" className="textlink">
+        Khám phá danh mục chuyên gia ↗
       </Link>
     </main>
   );

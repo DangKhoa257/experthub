@@ -149,12 +149,21 @@ test("customer books, cancels, rebooks and reviews after expert completion", asy
   await page.goto(`${origin}/experts/minh-anh`);
   await page.getByRole("link", { name: "Chọn lịch tư vấn" }).click();
   await expect(page.getByText("Lịch trong 30 ngày tới theo giờ Việt Nam (GMT+7).")).toBeVisible();
+  await expect(page.locator('[aria-current="step"]')).toHaveText("1 Dịch vụ");
+  await page
+    .getByRole("listitem")
+    .filter({ hasText: "30 phút" })
+    .getByRole("link", { name: /^Chọn dịch vụ/ })
+    .first()
+    .click();
+  await expect(page.locator('[aria-current="step"]')).toHaveText("2 Ngày và giờ");
   const slots = page.getByRole("list", { name: "Khung giờ còn trống" });
   const selected = await slots.getByRole("link").first().getAttribute("href");
   await slots.getByRole("link").first().click();
   await expect(page).toHaveURL(/\/auth\/login\?next=/);
   await signIn(page, customer.email);
   await expect(page.getByRole("heading", { name: "Xác nhận đặt lịch" })).toBeVisible();
+  await expect(page.locator('[aria-current="step"]')).toHaveText("3 Xác nhận");
   await recordBookingLayout(page, "checkout", info);
   await expect(page.locator("form input:not([type=hidden])")).toHaveCount(0);
   await page.getByRole("button", { name: "Xác nhận đặt lịch demo" }).press("Enter");
@@ -166,6 +175,7 @@ test("customer books, cancels, rebooks and reviews after expert completion", asy
     "Minh Anh",
   );
   await page.goto(origin + firstReceipt);
+  await page.getByText("Hủy lịch hẹn", { exact: true }).click();
   await page.getByRole("button", { name: "Hủy lịch demo" }).press("Enter");
   await expect(page.getByText("Hoàn tiền mô phỏng", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Đặt lịch mới" }).click();

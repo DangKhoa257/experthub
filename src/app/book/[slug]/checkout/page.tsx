@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { appointment, checkoutPath, uuid } from "@/lib/booking";
+import { appointment, checkoutPath, uuid, vietnamDay } from "@/lib/booking";
+import { BookingProgress } from "@/components/booking-progress";
+import { DashboardSubmit } from "@/components/dashboard-submit";
 import { money } from "@/lib/experts";
 import { requireAccount } from "@/lib/supabase/account";
 import { loadAvailability, loadExpert } from "@/lib/supabase/catalog";
@@ -32,10 +34,11 @@ export default async function Checkout({
   return (
     <main className="wrap section account-page">
       <section className="account-panel">
-        <Link href={back} className="textlink">
+        <Link href={slot ? `${back}&day=${vietnamDay(slot.starts_at)}` : back} className="textlink">
           ← Chọn lại khung giờ
         </Link>
         <h1>Xác nhận đặt lịch</h1>
+        <BookingProgress current={2} />
         {role !== "customer" ? (
           <p>Đặt lịch mô phỏng dành cho tài khoản khách hàng.</p>
         ) : slot ? (
@@ -68,9 +71,7 @@ export default async function Checkout({
               className="account-form"
               action={reserve.bind(null, slug, service.id, slot.id, randomUUID())}
             >
-              <button className="button" type="submit">
-                Xác nhận đặt lịch demo
-              </button>
+              <DashboardSubmit pendingText="Đang xác nhận…">Xác nhận đặt lịch demo</DashboardSubmit>
             </form>
           </>
         ) : (

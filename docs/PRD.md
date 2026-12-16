@@ -15,3 +15,11 @@ Realtime booking-related chat, notifications, analytics (demo labeled), full Eng
 
 ## Acceptance
 A fresh user can discover, match, book, cancel and review a completed test booking; expert can manage own services/slots; unauthorized accesses are rejected; two simultaneous requests for same slot cannot both succeed. Demo checkout never asks card details. Every primary control works; fallback/error states honest. Test desktop/mobile, role boundaries and documented matching benchmark. Release only after actual build and tests recorded; unresolved blockers explicitly listed.
+
+## v1.2 preview acceptance
+
+- Email account forms provide labeled password visibility, Vietnamese validation and pending feedback. Verify recovery in the disposable mail stack. Keep hosted signup and recovery closed pending [email and abuse control verification](AUTH_PROVIDERS.md).
+- Expert profiles show fictional experience, skills, service topics and Vietnam appointment dates. Experts can filter and edit their own service and schedule records under existing ownership and booking locks.
+- Booking moves from service selection to actual availability and simulated checkout. The receipt shows status, confirms cancellation and offers a review when the existing authorization rules allow it. Transaction limits and RLS apply.
+- Recruiters can try both roles in a browser-only session. It uses fixed fictional data, collects no personal information and supports one active simulated booking at a time. No demo actions reach the database. Reloading clears the session.
+- Use a separate isolated Vercel Preview for owner review and disposable Supabase in CI for authenticated scenarios. Keep production on v1.1.0 until approval.

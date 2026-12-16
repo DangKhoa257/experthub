@@ -3,6 +3,8 @@ export type DashboardQuery = {
   section?: string;
   experts?: string;
   reviews?: string;
+  services?: string;
+  slots?: string;
 };
 
 const messages = {

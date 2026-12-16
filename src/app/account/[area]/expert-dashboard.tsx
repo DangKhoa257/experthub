@@ -142,6 +142,20 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
     (booking) => booking.status === "confirmed" && Date.parse(booking.starts_at) > snapshotTime,
   );
   const reserved = new Set(upcoming.map((booking) => booking.slot_id));
+  const serviceFilter =
+    query.services === "active" || query.services === "inactive" ? query.services : "all";
+  const slotFilter =
+    query.slots === "open" || query.slots === "reserved" || query.slots === "inactive"
+      ? query.slots
+      : "all";
+  const shownServices = services.data.filter(
+    (service) => serviceFilter === "all" || service.active === (serviceFilter === "active"),
+  );
+  const slotState = (slot: Tables<"slots">) =>
+    reserved.has(slot.id) ? "reserved" : slot.active ? "open" : "inactive";
+  const shownSlots = slots.data.filter(
+    (slot) => slotFilter === "all" || slotState(slot) === slotFilter,
+  );
   const earnings = rows.reduce(
     (total, row) => (row.status === "completed" ? total + row.price_vnd : total),
     0,
@@ -153,7 +167,7 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
       <DashboardCounts
         entries={[
           ["Lịch sắp tới", upcoming.length],
-          ["Dịch vụ", services.count ?? services.data.length],
+          ["Dịch vụ đang mở", services.data.filter((service) => service.active).length],
           ["Khung giờ tương lai", slots.count ?? slots.data.length],
           ["Thu nhập mô phỏng từ lịch đã xong", money(earnings)],
         ]}
@@ -205,11 +219,26 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
         <p>
           Thay đổi dịch vụ áp dụng với lượt đặt mới. Biên nhận cũ giữ giá và tên tại thời điểm đặt.
         </p>
-        {!services.data.length && <p className="dashboard-empty">Chưa có dịch vụ nào.</p>}
-        {services.data.map((service) => (
+        <nav className="dashboard-nav" aria-label="Lọc dịch vụ">
+          {[
+            ["all", "Tất cả"],
+            ["active", "Đang mở"],
+            ["inactive", "Đang tắt"],
+          ].map(([value, label]) => (
+            <Link
+              key={value}
+              href={`?services=${value}&slots=${slotFilter}#services`}
+              aria-current={value === serviceFilter ? "true" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {!shownServices.length && <p className="dashboard-empty">Chưa có dịch vụ trong mục này.</p>}
+        {shownServices.map((service) => (
           <details className="management-item" key={service.id}>
             <summary>
-              {service.title} · {money(service.price_vnd)} ·{" "}
+              {service.title} · {service.duration_minutes} phút · {money(service.price_vnd)} ·{" "}
               {service.active ? "Đang mở" : "Đang tắt"}
             </summary>
             <ServiceForm service={service} />
@@ -223,8 +252,26 @@ export async function ExpertDashboard({ query }: { query: DashboardQuery }) {
       <DashboardSection id="slots" title="Khung giờ làm việc">
         <ManagementNotice section="slots" query={query} />
         <p>Chỉnh sửa khung giờ tương lai theo giờ Việt Nam. Khung đã được đặt sẽ bị khóa.</p>
-        {!slots.data.length && <p className="dashboard-empty">Chưa có khung giờ tương lai.</p>}
-        {slots.data.map((slot) => (
+        <nav className="dashboard-nav" aria-label="Lọc khung giờ">
+          {[
+            ["all", "Tất cả"],
+            ["open", "Còn trống"],
+            ["reserved", "Đã đặt"],
+            ["inactive", "Đang tắt"],
+          ].map(([value, label]) => (
+            <Link
+              key={value}
+              href={`?slots=${value}&services=${serviceFilter}#slots`}
+              aria-current={value === slotFilter ? "true" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {!shownSlots.length && (
+          <p className="dashboard-empty">Chưa có khung giờ tương lai trong mục này.</p>
+        )}
+        {shownSlots.map((slot) => (
           <details className="management-item" key={slot.id}>
             <summary>
               {appointment(slot.starts_at, slot.ends_at)} ·{" "}

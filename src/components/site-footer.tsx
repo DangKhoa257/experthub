@@ -12,7 +12,7 @@ const topics = {
   ],
   cancel: [
     "Đổi lịch & hủy lịch",
-    "Mở Lịch hẹn của tôi, chọn lịch sắp tới rồi chọn Hủy lịch demo trước giờ bắt đầu. Khung giờ được mở lại nếu vẫn còn hoạt động. Để đổi lịch, hãy hủy lịch cũ rồi chọn khung giờ mới.",
+    "Mở Lịch hẹn của tôi, chọn lịch sắp tới rồi mở mục Hủy lịch hẹn và xác nhận trước giờ bắt đầu. Khung giờ được mở lại nếu vẫn còn hoạt động. Để đổi lịch, hãy hủy lịch cũ rồi chọn khung giờ mới.",
   ],
   about: [
     "Về ExpertHub",
@@ -63,6 +63,7 @@ export function SiteFooter() {
               Trung tâm trợ giúp
             </button>
             <Link href="/#how">Hướng dẫn đặt lịch</Link>
+            <Link href="/demo">Trải nghiệm đặt lịch mẫu</Link>
             <button type="button" onClick={() => showTopic("cancel")}>
               Đổi lịch &amp; hủy lịch
             </button>

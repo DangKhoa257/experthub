@@ -18,6 +18,7 @@ test("visitor routes, keyboard navigation, security headers and responsive v1.1"
     ["sign-in", "/auth/login", /^Đăng nhập$/],
     ["sign-up", "/auth/register", /^Tạo tài khoản$/],
     ["recovery", "/auth/recover", /Khôi phục mật khẩu/],
+    ["portfolio-demo", "/demo", /Trải nghiệm đặt lịch mẫu/],
   ];
   for (const [name, url, title] of routes) {
     const response = await page.goto(origin + url);
@@ -43,7 +44,9 @@ test("visitor routes, keyboard navigation, security headers and responsive v1.1"
       expect(render.width, `${name} at ${width}px`).toBeLessThanOrEqual(width);
       if (
         [360, 1440].includes(width) &&
-        ["landing", "catalog", "expert-profile", "calendar", "sign-in"].includes(name)
+        ["landing", "catalog", "expert-profile", "calendar", "sign-in", "portfolio-demo"].includes(
+          name,
+        )
       ) {
         await page.screenshot({
           path: info.outputPath(`release-${name}-${width}.png`),
@@ -51,7 +54,7 @@ test("visitor routes, keyboard navigation, security headers and responsive v1.1"
         });
       }
     }
-    if (["landing", "catalog", "expert-profile", "sign-in"].includes(name)) {
+    if (["landing", "catalog", "expert-profile", "sign-in", "portfolio-demo"].includes(name)) {
       const audit = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();

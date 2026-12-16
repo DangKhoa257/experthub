@@ -1,3 +1,11 @@
+# Status — v1.2 review branch
+
+The v1.2 branch updates account forms, expert profiles, booking steps and dashboards. The portfolio simulator is available at `/demo` with fictional browser-local data. Use `EXPERTHUB_ISOLATED_PREVIEW=true` for fixture browsing and the simulator in Vercel Preview. Use disposable Supabase in CI to exercise authenticated workflows.
+
+Production remains on v1.1.0 with reviewer onboarding. The v1.2 changes introduce no database migrations or hosted provider credentials. Public email signup, hosted email delivery and Google OAuth await the [verification and approval gates](AUTH_PROVIDERS.md).
+
+---
+
 # Status — v1.1.0 production
 
 The owner approved `c1a91dc58d13f1ac51b9b2224895a2d82a512ed7`, which was fast-forwarded to `main` and promoted from the tested Vercel deployment. The production release redraws the owner's reference as SVG, with a tie, a pen, and a teal bridge. The same mark supplies the navigation, footer, tab and Apple icons. [Live demo](https://experthub-three.vercel.app) · [v1.1.0 deployment](https://vercel.com/khoa-nox/experthub/HRj5ekur5mxwP5m6L1JSgPgJB281)

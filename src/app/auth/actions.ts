@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { currentUser, supabaseServer } from "@/lib/supabase/server";
-import { reviewerOnly, siteUrl } from "@/lib/supabase/config";
+import { registrationCaptchaKey, reviewerOnly, siteUrl } from "@/lib/supabase/config";
 import { safeCheckoutReturn } from "@/lib/booking";
 
 const value = (form: FormData, key: string) => String(form.get(key) ?? "");
@@ -16,14 +16,18 @@ export async function register(form: FormData) {
   if (reviewerOnly()) redirect("/auth/register");
   const email = value(form, "email").trim();
   const password = value(form, "password");
-  if (!emailValid(email) || !passwordValid(password)) redirect("/auth/register?status=invalid");
+  if (!emailValid(email)) redirect("/auth/register?status=invalid");
+  if (!passwordValid(password)) redirect("/auth/register?status=weak");
+  const captchaToken = value(form, "cf-turnstile-response");
+  if (registrationCaptchaKey() && !captchaToken) redirect("/auth/register?status=captcha");
   const client = await supabaseServer();
   if (!client) redirect("/auth/register?status=unavailable");
   const { error } = await client.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: callback() },
+    options: { emailRedirectTo: callback(), ...(captchaToken && { captchaToken }) },
   });
+  if (error?.code === "captcha_failed") redirect("/auth/register?status=captcha");
   if (error && error.code !== "user_already_exists" && error.code !== "email_exists") {
     redirect("/auth/register?status=failed");
   }
@@ -38,9 +42,17 @@ export async function login(form: FormData) {
     `/auth/login?${new URLSearchParams({ status, ...(next ? { next } : {}) })}`;
   if (!emailValid(email) || !password || new TextEncoder().encode(password).length > 72)
     redirect(errorPath("invalid"));
+  const captchaToken = value(form, "cf-turnstile-response");
+  if (registrationCaptchaKey() && !captchaToken) redirect(errorPath("captcha"));
   const client = await supabaseServer();
   if (!client) redirect(errorPath("unavailable"));
-  const { error } = await client.auth.signInWithPassword({ email, password });
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password,
+    ...(captchaToken && { options: { captchaToken } }),
+  });
+  if (error?.code === "captcha_failed") redirect(errorPath("captcha"));
+  if (error?.status === 429) redirect(errorPath("rate"));
   if (error) redirect(errorPath("credentials"));
   redirect(next ?? "/account");
 }
@@ -49,9 +61,15 @@ export async function recover(form: FormData) {
   if (reviewerOnly()) redirect("/auth/recover");
   const email = value(form, "email").trim();
   if (!emailValid(email)) redirect("/auth/recover?status=invalid");
+  const captchaToken = value(form, "cf-turnstile-response");
+  if (registrationCaptchaKey() && !captchaToken) redirect("/auth/recover?status=captcha");
   const client = await supabaseServer();
   if (!client) redirect("/auth/recover?status=unavailable");
-  await client.auth.resetPasswordForEmail(email, { redirectTo: callback() });
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: callback(),
+    ...(captchaToken && { captchaToken }),
+  });
+  if (error?.code === "captcha_failed") redirect("/auth/recover?status=captcha");
   redirect("/auth/recover?status=email");
 }
 
@@ -71,8 +89,8 @@ export async function verifyEmail(form: FormData) {
 export async function updatePassword(form: FormData) {
   if (!(await currentUser())) redirect("/auth/login");
   const password = value(form, "password");
-  if (!passwordValid(password) || password !== value(form, "confirmPassword"))
-    redirect("/auth/password?status=invalid");
+  if (!passwordValid(password)) redirect("/auth/password?status=weak");
+  if (password !== value(form, "confirmPassword")) redirect("/auth/password?status=mismatch");
   const client = await supabaseServer();
   if (!client) redirect("/auth/login?status=unavailable");
   const { error } = await client.auth.updateUser({ password });

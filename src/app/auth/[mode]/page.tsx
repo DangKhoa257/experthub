@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { reviewerOnly, supabaseConfig } from "@/lib/supabase/config";
+import { registrationCaptchaKey, reviewerOnly, supabaseConfig } from "@/lib/supabase/config";
 import { currentUser } from "@/lib/supabase/server";
 import { safeCheckoutReturn } from "@/lib/booking";
+import { DashboardSubmit } from "@/components/dashboard-submit";
+import { AuthCaptcha } from "@/components/auth-captcha";
+import { PasswordField } from "@/components/password-field";
 import { login, recover, register, updatePassword } from "../actions";
 
 const modes = {
@@ -19,6 +22,10 @@ const messages = {
   credentials: "Không đăng nhập được. Hãy kiểm tra mật khẩu và xác minh email.",
   link: "Liên kết không hợp lệ hoặc đã hết hạn. Hãy yêu cầu một liên kết mới.",
   unavailable: "Tính năng tài khoản chưa được cấu hình trong bản xem trước này.",
+  weak: "Mật khẩu mới cần ít nhất 10 ký tự và không quá 72 byte.",
+  mismatch: "Mật khẩu xác nhận chưa khớp. Hãy nhập lại hai ô mật khẩu.",
+  rate: "Có quá nhiều lượt thử. Hãy đợi vài phút rồi đăng nhập lại.",
+  captcha: "Hãy hoàn tất bước xác minh bảo mật và gửi lại biểu mẫu.",
 } as const;
 
 export default async function AuthPage({
@@ -35,6 +42,7 @@ export default async function AuthPage({
   const checkout = mode === "login" ? safeCheckoutReturn(next) : null;
   const enabled = Boolean(supabaseConfig());
   const restricted = reviewerOnly();
+  const captchaKey = mode === "password" ? undefined : registrationCaptchaKey();
   const user = enabled ? await currentUser() : null;
   if (enabled && mode === "password" && !user) redirect("/auth/login");
   if (user && mode !== "password") redirect(checkout ?? "/account");
@@ -57,6 +65,9 @@ export default async function AuthPage({
           </p>
         ) : enabled ? (
           <form className="account-form" action={action}>
+            <noscript>
+              <style>{".password-toggle{display:none}"}</style>
+            </noscript>
             {checkout && <input type="hidden" name="next" value={checkout} />}
             {mode !== "password" && (
               <label>
@@ -65,34 +76,19 @@ export default async function AuthPage({
               </label>
             )}
             {mode !== "recover" && (
-              <label>
-                Mật khẩu{mode === "password" ? " mới" : ""}
-                <input
-                  name="password"
-                  type="password"
-                  autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  minLength={mode === "login" ? undefined : 10}
-                  maxLength={72}
-                  required
-                />
-              </label>
+              <PasswordField
+                name="password"
+                label={mode === "password" ? "Mật khẩu mới" : "Mật khẩu"}
+                isNew={mode !== "login"}
+              />
             )}
             {mode === "password" && (
-              <label>
-                Xác nhận mật khẩu
-                <input
-                  name="confirmPassword"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={10}
-                  maxLength={72}
-                  required
-                />
-              </label>
+              <PasswordField name="confirmPassword" label="Xác nhận mật khẩu" isNew />
             )}
-            <button className="button" type="submit">
+            {captchaKey && <AuthCaptcha siteKey={captchaKey} />}
+            <DashboardSubmit pendingText="Đang xử lý…">
               {mode === "recover" ? "Gửi hướng dẫn" : title}
-            </button>
+            </DashboardSubmit>
           </form>
         ) : (
           <p>Tính năng tài khoản chưa được cấu hình. Bạn vẫn có thể khám phá danh mục demo.</p>
@@ -105,6 +101,11 @@ export default async function AuthPage({
         )}
         {enabled && mode === "login" && restricted && (
           <p className="notice">Đăng nhập bằng tài khoản demo đã được cấp riêng.</p>
+        )}
+        {(restricted || !enabled) && mode !== "password" && (
+          <div className="account-links">
+            <Link href="/demo">Trải nghiệm demo không cần tài khoản</Link>
+          </div>
         )}
         {enabled && (mode === "register" || mode === "recover") && (
           <div className="account-links">

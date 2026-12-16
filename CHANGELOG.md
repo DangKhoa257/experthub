@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2 — Preview
+
+- Improved Vietnamese account forms with password visibility, validation feedback, and pending states. Hosted email signup and recovery remain gated.
+- Added service, time, and confirmation steps to booking. Receipts show status and ask for confirmation before cancelling.
+- Grouped profile expertise and availability by Vietnam date. Added expert service and schedule filters and customer booking summaries from permitted records.
+- Added a browser-only portfolio demo for fictional customer and expert actions. Sessions reset on reload and cannot access hosted accounts or bookings.
+
 ## v1.1.0 – 2026-12-16
 
 - Redrew the ExpertHub logo from the owner's reference with a tie, a pen, and a teal bridge. Added horizontal and monochrome SVGs, favicon variants, and an Apple Touch Icon.

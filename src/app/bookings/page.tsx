@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookingGroups } from "@/components/dashboard";
+import { BookingGroups, DashboardCounts } from "@/components/dashboard";
 import { requireAccount } from "@/lib/supabase/account";
 import { loadBookings } from "@/lib/supabase/bookings";
 import { supabaseConfig } from "@/lib/supabase/config";
@@ -23,6 +23,7 @@ export default async function BookingDashboard() {
             ← Về bảng điều khiển
           </Link>
           <a href="#upcoming">Sắp tới</a>
+          <a href="#pending">Chờ hoàn thành</a>
           <a href="#completed">Hoàn thành</a>
           <a href="#cancelled">Đã hủy</a>
         </nav>
@@ -32,6 +33,18 @@ export default async function BookingDashboard() {
           </Link>
         )}
       </div>
+      <DashboardCounts
+        entries={[
+          [
+            "Lịch sắp tới",
+            rows.filter(
+              (row) => row.status === "confirmed" && Date.parse(row.starts_at) > snapshotTime,
+            ).length,
+          ],
+          ["Đã hoàn thành", rows.filter((row) => row.status === "completed").length],
+          ["Đã hủy", rows.filter((row) => row.status === "cancelled").length],
+        ]}
+      />
       <BookingGroups rows={rows} now={snapshotTime} />
     </main>
   );

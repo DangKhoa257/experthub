@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, money } from "@/lib/experts";
 import { ExpertPortrait } from "@/components/expert-portrait";
-import { appointment } from "@/lib/booking";
+import { vietnamDay, vietnamDayLabel } from "@/lib/booking";
 import { loadAvailability, loadExpert, loadReviews } from "@/lib/supabase/catalog";
 export default async function ExpertDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -10,6 +10,12 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
   if (!expert) notFound();
   const category = categories.find((item) => item.slug === expert.category);
   const [slots, reviews] = await Promise.all([loadAvailability(expert.id), loadReviews(expert.id)]);
+  const days = Map.groupBy(
+    slots.filter((slot) =>
+      expert.services.some((service) => service.duration_minutes === slot.duration_minutes),
+    ),
+    (slot) => vietnamDay(slot.starts_at),
+  );
   return (
     <main className="wrap section detail">
       <Link href="/experts" className="textlink">
@@ -25,23 +31,35 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
               <div className="eyebrow">HỒ SƠ HƯ CẤU · {category?.name}</div>
               <h1>{expert.name}</h1>
               <p className="intro">{expert.role}</p>
-              <div className="tags">
-                {expert.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
             </div>
           </div>
           <section className="detail-section">
             <h2>Về chuyên gia mẫu</h2>
             <p>{expert.bio}</p>
-            {expert.experience !== undefined && <p>{expert.experience} năm kinh nghiệm minh họa</p>}
+            {expert.experience !== undefined && (
+              <p>
+                <strong>Kinh nghiệm minh họa</strong> · {expert.experience} năm
+              </p>
+            )}
+            {expert.tags.length > 0 && (
+              <>
+                <h3>Chuyên môn</h3>
+                <ul className="tags booking-list">
+                  {expert.tags.map((tag) => (
+                    <li key={tag}>
+                      <span>{tag}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p>
               Hồ sơ này được tạo cho bản demo sản phẩm, không đại diện cho một người tư vấn thực tế.
             </p>
           </section>
           <section className="detail-section">
             <h2>Dịch vụ minh họa</h2>
+            <p>Chọn chủ đề trao đổi phù hợp với mục tiêu của bạn.</p>
             {expert.services.map((service) => (
               <div className="service-card" key={service.id}>
                 <div>
@@ -65,17 +83,46 @@ export default async function ExpertDetail({ params }: { params: Promise<{ slug:
                 <strong>{money(expert.price)}</strong>
               </div>
             )}
-            {!!slots.length && (
-              <div className="detail-section">
-                <h2>Lịch minh họa (GMT+7)</h2>
-                <ul>
-                  {slots.slice(0, 3).map((slot) => (
-                    <li key={slot.id}>{appointment(slot.starts_at, slot.ends_at)}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </section>
+          {expert.id && (
+            <section className="detail-section">
+              <h2>Lịch minh họa (GMT+7)</h2>
+              {days.size ? (
+                <>
+                  <p>Xem ngày còn lịch và chọn dịch vụ để xem giờ cụ thể.</p>
+                  <ul className="calendar-days booking-list">
+                    {Array.from(days, ([day, entries]) => (
+                      <li key={day}>
+                        <strong>{vietnamDayLabel(entries[0].starts_at)}</strong>
+                        {expert.services
+                          .filter((service) =>
+                            entries.some(
+                              (slot) => slot.duration_minutes === service.duration_minutes,
+                            ),
+                          )
+                          .map((service) => (
+                            <Link
+                              key={service.id}
+                              className="book"
+                              href={`/book/${slug}?service=${service.id}&day=${day}`}
+                            >
+                              {service.title}
+                            </Link>
+                          ))}
+                      </li>
+                    )).slice(0, 7)}
+                  </ul>
+                  {days.size > 7 && (
+                    <Link className="textlink" href={`/book/${slug}`}>
+                      Xem thêm ngày
+                    </Link>
+                  )}
+                </>
+              ) : (
+                <p>Chưa có ngày còn lịch trong 30 ngày tới.</p>
+              )}
+            </section>
+          )}
           {expert.id && (
             <section className="detail-section">
               <h2>Đánh giá demo</h2>

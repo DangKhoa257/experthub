@@ -44,7 +44,9 @@ export default async function Account({
       <div className="dashboard-head">
         <div className="eyebrow">{roleNames[role]}</div>
         <h1>Tài khoản của bạn</h1>
-        <p>{user.email}</p>
+        <p>
+          Xin chào, <strong>{profile.display_name}</strong>.
+        </p>
         <nav className="dashboard-nav" aria-label="Các mục tài khoản">
           {role === "customer" && <Link href="/bookings">Lịch hẹn của tôi</Link>}
           {role === "expert" && <Link href="/account/expert">Bảng điều khiển chuyên gia</Link>}
@@ -72,7 +74,12 @@ export default async function Account({
               </Link>
             </div>
           ) : (
-            <p className="dashboard-empty">Bạn chưa có lịch hẹn sắp tới.</p>
+            <p className="dashboard-empty">
+              Bạn chưa có lịch hẹn sắp tới.{" "}
+              <Link className="textlink" href="/experts">
+                Tìm chuyên gia
+              </Link>
+            </p>
           )}
           <Link href="/bookings" className="textlink">
             Xem lịch hẹn và lịch sử
@@ -80,6 +87,9 @@ export default async function Account({
         </DashboardSection>
       )}
       <DashboardSection id="settings" title="Cài đặt tài khoản">
+        <p>
+          Email đăng nhập · <strong>{user.email}</strong>
+        </p>
         <form className="account-form" action={updateProfile}>
           <label>
             Tên hiển thị
@@ -88,15 +98,19 @@ export default async function Account({
               defaultValue={profile.display_name}
               autoComplete="nickname"
               maxLength={80}
+              aria-describedby="display-name-help"
               required
             />
           </label>
+          <small id="display-name-help">Tối đa 80 ký tự.</small>
           <DashboardSubmit>Lưu hồ sơ</DashboardSubmit>
         </form>
         <div className="account-links">
           <Link href="/auth/password">Đổi mật khẩu</Link>
           <form action={logout}>
-            <button type="submit">Đăng xuất</button>
+            <DashboardSubmit className="book" pendingText="Đang đăng xuất…">
+              Đăng xuất
+            </DashboardSubmit>
           </form>
         </div>
       </DashboardSection>

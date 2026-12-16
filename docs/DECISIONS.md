@@ -27,3 +27,5 @@
 - D026: Use self-hosted Inter with Unicode font ranges, an original two-person SVG identity, and CSS motion with reduced-motion support. Profile navigation uses Next.js pending feedback and scoped prefetching. The catalog reads the profile and its active services in one RLS-protected request.
 - D027: Place the v1.1 Vercel functions in Singapore alongside Supabase. Stage the deployment with its own protected URL for owner review.
 - D028: Redraw the owner-supplied logo with a tie, a pen, and a bridge. Use forest green and teal for the primary mark and cream behind the square browser and Apple icons.
+- D029: Use a browser-local fictional simulator for public portfolio onboarding. Keep managed reviewer accounts and Supabase authorization in the existing workflows. Deploy v1.2 in the isolated Vercel Preview environment.
+- D030: Keep hosted self-service closed by default. Prepare Turnstile for hosted email forms. Require controlled verification and owner approval before activating any provider or implementing Google OAuth.

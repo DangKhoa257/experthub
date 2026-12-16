@@ -128,6 +128,20 @@ test("expert workspace, customer history and admin moderation honor real role bo
     await slot.getByRole("button", { name: "Thêm khung giờ" }).press("Enter");
     await expect(expertPage.getByRole("status")).toHaveText("Đã lưu thay đổi.");
     await expect(expertPage.getByText(/10:00–10:30.*Đang mở/)).toBeVisible();
+    const serviceFilters = expertPage.getByRole("navigation", { name: "Lọc dịch vụ" });
+    await serviceFilters.getByRole("link", { name: "Đang mở" }).click();
+    await expect(serviceFilters.getByRole("link", { name: "Đang mở" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(expertPage.getByText(/Rà soát trải nghiệm · 225\.000đ/)).toBeVisible();
+    const slotFilters = expertPage.getByRole("navigation", { name: "Lọc khung giờ" });
+    await slotFilters.getByRole("link", { name: "Còn trống" }).click();
+    await expect(slotFilters.getByRole("link", { name: "Còn trống" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(expertPage.getByText(/10:00–10:30.*Đang mở/)).toBeVisible();
     await expertPage
       .locator("#pending")
       .getByRole("link", { name: /Xem lịch với AAA/ })
