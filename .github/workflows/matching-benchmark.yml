@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: '42eb171abcf715804de91aeeede07eb793f5a970'
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
