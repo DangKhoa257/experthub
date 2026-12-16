@@ -43,3 +43,7 @@ export function siteUrl() {
     "EXPERTHUB_SITE_URL",
   );
 }
+
+export function reviewerOnly() {
+  return process.env.EXPERTHUB_REVIEWER_ONLY === "true";
+}

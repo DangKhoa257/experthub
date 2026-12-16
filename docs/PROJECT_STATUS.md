@@ -1,3 +1,13 @@
+# Status — Phase 08 quality assurance and release readiness
+
+The [release checklist](RELEASE_CHECKLIST.md) maps the P0 acceptance criteria to evidence and covers the Vercel Hobby/Supabase Free target, environment settings, reviewer onboarding, safe fixture refresh, email limitations and rollback. Architecture and database diagrams describe the implemented system. Hosted setup remains gated by owner approval and a real preview smoke test.
+
+Release changes add database booking caps, an operator-only insert-only fixture refresh, security response headers, a reviewer-only option, a keyboard skip link, Vietnamese not-found and empty-state recovery, and scoped queries for landing, detail and booking pages. The dependency audit found three affected entries in the original dev toolchain. Upgraded Vitest and Node types resolve the current npm advisories. Automated access checks caught low contrast on the landing price captions. The v0.3 palette remains, with darker caption text.
+
+The first integrated release run applied all migrations and passed 95 pgTAP checks. The [independent matching run](https://github.com/DangKhoa257/experthub/actions/runs/49695317069) used 20 extra queries and verified local E5 through pgvector. On this set, cases returning results for a negative request fell from 8/10 to 0/10 for both rankers, with lower positive recall and zero hard-constraint violations. [Matching evidence](AI_MATCHING.md#phase-08-release-evaluation)
+
+---
+
 # Status — Phase 07 management and polish
 
 The customer account previews the next appointment and links to status-grouped history and the existing receipt actions. The assigned expert can edit public profile content, manage services and future availability, inspect appointments and complete eligible sessions. The overview sums only completed booking prices as simulated expert earnings. Administrators see database-derived demo totals and charts and can hide or restore expert profiles and reviews. No privileged account is seeded.

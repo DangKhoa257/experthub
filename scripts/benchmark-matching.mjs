@@ -55,11 +55,15 @@ async function prepare(set) {
     const lexicalStart = performance.now();
     const eligible = eligibleMatches(corpus, filters, slots);
     const scored = scoreMatches(query, eligible);
+    const scoreMs = performance.now() - lexicalStart;
+    const lexicalRankStart = performance.now();
     const lexical = rankMatches(scored).map(({ expert }) => expert.slug);
+    const lexicalMs = scoreMs + performance.now() - lexicalRankStart;
+    const previousRankStart = performance.now();
     const previousLexical = rankMatches(scored, undefined, 0, 0.8, false).map(
       ({ expert }) => expert.slug,
     );
-    const lexicalMs = performance.now() - lexicalStart;
+    const previousLexicalMs = scoreMs + performance.now() - previousRankStart;
     for (const slug of Object.keys(labels)) {
       if (!eligible.some((expert) => expert.slug === slug))
         throw new Error(`Ineligible label ${slug}: ${query}`);
@@ -80,6 +84,8 @@ async function prepare(set) {
       previousLexical,
       baselineMs,
       lexicalMs,
+      previousLexicalMs,
+      scoreMs,
       semanticMs,
     });
   }
@@ -108,8 +114,10 @@ function evaluate(cases, method, weight = 0, threshold = 0.78) {
       method === "baseline"
         ? item.baselineMs
         : lexical
-          ? item.lexicalMs
-          : item.lexicalMs + item.semanticMs + performance.now() - start;
+          ? method === "lexical"
+            ? item.lexicalMs
+            : item.previousLexicalMs
+          : item.scoreMs + item.semanticMs + performance.now() - start;
     const expected = Object.values(labels);
     const grades = ranked.map((slug) => labels[slug] ?? 0);
     const first = grades.findIndex((grade) => grade > 0);

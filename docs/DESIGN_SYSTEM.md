@@ -6,6 +6,6 @@ Forest green and cream ground the interface. Pink highlights the hero and call t
 
 The shared footer has four desktop columns for the brand, customer support, About ExpertHub, and contact. The layout uses two columns on tablets and stacks the brand and contact sections across both columns on phones. Help, rescheduling, About, terms, and privacy open keyboard-accessible dialogs. Email and GitHub use the approved destinations. Facebook, LinkedIn, and Instagram are static icons while their URLs are unavailable.
 
-The catalog and detail pages share the typography, colors, rounded surfaces, navigation, and footer. Catalog filters remain URL backed. Service prices and appointments retain their demo context. The prototype has no checkout action.
+The catalog, profile, checkout and dashboards share the typography, colors, rounded surfaces, navigation, and footer. Catalog filters remain URL backed. Service prices, checkout, receipts and appointments retain their demo context. The keyboard skip link is visible on focus and screen-reader labels describe navigation and dialog controls.
 
 Validate 360, 768, 1024, and 1440 CSS-pixel layouts, horizontal overflow, Vietnamese accents, burger-menu navigation, keyboard focus, and reduced motion.

@@ -58,3 +58,16 @@ The verified local E5 Small uses 135.39 MB of model and tokenizer assets, before
 | Hugging Face Inference Providers | Current pricing documentation says free accounts must buy credits or upgrade for routed inference. Provider calls also add network latency and disclose matching text. | Exclude under the zero-cost constraint. [Pricing](https://huggingface.co/docs/inference-providers/main/pricing) |
 
 No provider calls were made. Before adopting any path, repeat the frozen Phase 06 evaluation on the exact shipped model, record transfer size and cold/warm p50 and p95 on desktop and low-memory mobile, and verify automatic keyword fallback for timeout, unsupported runtime and quota exhaustion. Booking information stays outside the embedding input.
+
+## Phase 08 release evaluation
+
+Twenty additional Vietnamese queries were labeled against the same fictional corpus, with ten positive tasks and ten probes for irrelevant or impossible requests. These labels are separate from the frozen Phase 06 tuning and holdout queries. The comparison uses the Phase 06 ranking and the release ranking on the same candidates, labels and model. The release ranker requires stronger profile evidence for several-word requests and a higher cosine threshold when keyword evidence is weak. [Release queries](../fixtures/matching/release-queries.json) · [E5 benchmark and raw report](https://github.com/DangKhoa257/experthub/actions/runs/49695317069)
+
+| Ranker | Recall@5 | MRR@5 | nDCG@5 | Negative cases returning results | Constraint violations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous keyword | 0.8500 | 0.7200 | 0.6929 | 8/10 | 0 |
+| Release keyword | 0.6000 | 0.5833 | 0.5523 | 0/10 | 0 |
+| Previous E5 hybrid | 1.0000 | 0.8750 | 0.8720 | 8/10 | 0 |
+| Release E5 hybrid | 0.7500 | 0.7500 | 0.7193 | 0/10 | 0 |
+
+The stricter threshold reduces irrelevant matches and also misses relevant alternatives. These figures describe this small labeled set and do not establish general Vietnamese relevance. Keep the original [Phase 06 report](../fixtures/matching/results.json) as a historical record. `npm run matching:benchmark` writes the new run to `.matching-local/release-results.json` with timings and per-query rankings. The CI workflow additionally exercises a real local hybrid response through pgvector and verifies fallback after stopping the worker.

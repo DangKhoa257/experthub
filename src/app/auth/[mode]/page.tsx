@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { supabaseConfig } from "@/lib/supabase/config";
+import { reviewerOnly, supabaseConfig } from "@/lib/supabase/config";
 import { currentUser } from "@/lib/supabase/server";
 import { safeCheckoutReturn } from "@/lib/booking";
 import { login, recover, register, updatePassword } from "../actions";
@@ -34,6 +34,7 @@ export default async function AuthPage({
   const { status, next } = await searchParams;
   const checkout = mode === "login" ? safeCheckoutReturn(next) : null;
   const enabled = Boolean(supabaseConfig());
+  const restricted = reviewerOnly();
   const user = enabled ? await currentUser() : null;
   if (enabled && mode === "password" && !user) redirect("/auth/login");
   if (user && mode !== "password") redirect(checkout ?? "/account");
@@ -49,7 +50,12 @@ export default async function AuthPage({
             {message}
           </p>
         )}
-        {enabled ? (
+        {enabled && restricted && (mode === "register" || mode === "recover") ? (
+          <p className="notice">
+            Tài khoản demo do chủ dự án cấp riêng. Hãy liên hệ hỗ trợ để được cấp hoặc đặt lại tài
+            khoản.
+          </p>
+        ) : enabled ? (
           <form className="account-form" action={action}>
             {checkout && <input type="hidden" name="next" value={checkout} />}
             {mode !== "password" && (
@@ -91,11 +97,14 @@ export default async function AuthPage({
         ) : (
           <p>Tính năng tài khoản chưa được cấu hình. Bạn vẫn có thể khám phá danh mục demo.</p>
         )}
-        {enabled && mode === "login" && (
+        {enabled && mode === "login" && !restricted && (
           <div className="account-links">
             <Link href="/auth/register">Tạo tài khoản</Link>
             <Link href="/auth/recover">Quên mật khẩu?</Link>
           </div>
+        )}
+        {enabled && mode === "login" && restricted && (
+          <p className="notice">Đăng nhập bằng tài khoản demo đã được cấp riêng.</p>
         )}
         {enabled && (mode === "register" || mode === "recover") && (
           <div className="account-links">

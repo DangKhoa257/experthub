@@ -121,11 +121,26 @@ async function signIn(page, email) {
   await page.getByRole("button", { name: "Đăng nhập" }).press("Enter");
 }
 
+async function recordBookingLayout(page, name, info) {
+  for (const width of [360, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    if (width === 360 || width === 1440) {
+      await page.screenshot({
+        path: info.outputPath(`release-${name}-${width}.png`),
+        fullPage: true,
+      });
+    }
+  }
+}
+
 test("customer books, cancels, rebooks and reviews after expert completion", async ({
   page,
   request,
   browser,
-}) => {
+}, info) => {
   test.setTimeout(120000);
   const customer = await verifiedCustomer(request);
   const expert = await verifiedCustomer(request);
@@ -140,9 +155,11 @@ test("customer books, cancels, rebooks and reviews after expert completion", asy
   await expect(page).toHaveURL(/\/auth\/login\?next=/);
   await signIn(page, customer.email);
   await expect(page.getByRole("heading", { name: "Xác nhận đặt lịch" })).toBeVisible();
+  await recordBookingLayout(page, "checkout", info);
   await expect(page.locator("form input:not([type=hidden])")).toHaveCount(0);
   await page.getByRole("button", { name: "Xác nhận đặt lịch demo" }).press("Enter");
   await expect(page.getByRole("heading", { name: "Biên nhận đặt lịch demo" })).toBeVisible();
+  await recordBookingLayout(page, "receipt", info);
   const firstReceipt = new URL(page.url()).pathname;
   await page.getByRole("link", { name: "← Lịch hẹn của tôi" }).click();
   await expect(page.getByRole("region", { name: "Sắp tới", exact: true })).toContainText(

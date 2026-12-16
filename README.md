@@ -1,67 +1,39 @@
 # ExpertHub
 
-ExpertHub is a Vietnamese-first, non-commercial portfolio preview with fictional experts, a searchable catalog, recommendations, simulated booking and role-specific management dashboards on local Supabase.
+ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors can find a fictional expert and book a simulated consultation. It uses Next.js App Router, TypeScript and Supabase with a responsive v0.3 interface.
 
-## Local preview
+| Experience | What is implemented |
+| --- | --- |
+| Visitor | Six categories, 72 fictional profiles on Supabase, URL-backed catalog filters, public availability and up to five recommendations supported by profile and service facts. The disconnected preview includes 12 profiles. |
+| Customer | Email verification, password recovery, account settings, Vietnam-time booking, simulated checkout, receipts, cancellation, and one review per completed appointment. |
+| Expert | Assigned appointments, eligible completion, profile and expertise editing, services, time slots, and simulated earnings. |
+| Administrator | Protected aggregate charts and moderation of expert and review publication. Privileged accounts are provisioned privately by a database operator. |
 
-Use Node.js 24.24.0 LTS (pinned in .nvmrc) and npm. Run:
+Authentication, access rules and booking transactions use a real PostgreSQL test stack. Experts, consultations, prices, earnings and payment status are simulated. Local Supabase with Mailpit and disposable CI are the verified environments. Hosted email delivery and a Vercel deployment are pending approval. Keyword rankings are the hosted default. Optional E5 inference and pgvector are verified on a separate loopback-only integration. See the [benchmark and replication steps](docs/AI_MATCHING.md).
 
-```bash
-npm ci
-npm run dev
-```
+## Run locally
 
-Open `http://localhost:3000`. The catalog is at `/experts`; selecting a card opens `/experts/[slug]`. `/demo` explains the current booking limitation.
+Use Node.js **24.24.0** from `.nvmrc` and run `npm ci` followed by `npm run dev`. Open [localhost:3000](http://localhost:3000) to browse the fixture catalog.
 
-## Checks
+For the full app, start a supported container runtime and run `npx supabase@3.6.0 start`. Copy `.env.example` to `.env.local`, set the API origin and the publishable or legacy anon key printed by `npx supabase@3.6.0 status`, and keep `EXPERTHUB_SITE_URL=http://localhost:3000`. Restart Next.js. Register a fresh fictional address such as `reviewer@example.test`, choose a private test password, and open [Mailpit](http://127.0.0.1:54324) to verify it. The seed contains zero accounts. Use [secure onboarding](docs/RELEASE_CHECKLIST.md#reviewer-onboarding) for privileged flows and hosted previews.
 
 ```bash
 npm run lint
+npm run format:check
 npm run typecheck
 npm test
 npm run build
-npm run format:check
+npm audit --audit-level=high
 ```
 
-Without Supabase settings, the public preview uses the original 12 fictional fixtures. With Supabase, open a fictional expert, select a service and a time in GMT+7, then sign in to confirm the simulated checkout. `/bookings` shows the receipt and appointment history. Customers can cancel before the start and review once after the assigned expert marks an ended appointment complete.
+With the local database and app running at port 3000, export `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` into the test shell, place Supabase CLI 3.6.0 on `PATH`, then run `supabase test db`, `npx playwright install chromium`, and `npm run test:integration`. Tests assign temporary roles to isolated fictional accounts. CI verifies generated database types, captures representative screenshots and runs Lighthouse against production output with seeded data. See [testing and evidence](docs/TESTING.md).
 
-## Local Supabase and accounts
+## Design and operations
 
-1. Start Docker or Podman, then run `npx supabase@3.6.0 start`. This applies the local migrations and seed.
-2. Copy `.env.example` to `.env.local`. Use the API URL and the publishable or anon key from `npx supabase@3.6.0 status`. Keep `EXPERTHUB_SITE_URL=http://localhost:3000`. Credentials with elevated database access have no place in app configuration.
-3. Run `npm run dev` and open `http://localhost:3000/auth/register`. Use an address at `example.test` and open the local mail UI at `http://127.0.0.1:54324` to verify it or recover a password. The checked-in confirmation and recovery templates contain the OTP hash and a redirect to the app confirmation page.
-4. To regenerate fictional seed SQL, run `npm run db:seed:generate`. A fresh isolated stack loads the regenerated seed.
+- [Architecture and request flow](docs/ARCHITECTURE.md)
+- [Database ERD, invariants and authorization](docs/DATABASE_SCHEMA.md)
+- [UI v0.3 design system](docs/DESIGN_SYSTEM.md) and [approved HTML reference](references/index.html)
+- [Release checklist, environment configuration and rollback](docs/RELEASE_CHECKLIST.md)
+- [Project status](docs/PROJECT_STATUS.md) and [technical decisions](docs/DECISIONS.md)
 
-Set the same email templates and explicitly allow the application’s `/auth/confirm` URL in any future hosted Supabase project. Use an HTTPS application origin outside local development.
-
-### Management dashboards
-
-- Customers use `/account` for settings and the next booking, then `/bookings` for all appointment statuses and eligible cancellation or review actions.
-- A trusted local database operator may grant `expert` or `admin` in `public.user_roles` to an existing verified account. Expert accounts must be linked to a fictional profile through `experts.owner_id`. See the [database contract](docs/DATABASE_SCHEMA.md) for the ownership and moderation rules. Always use exact Auth UUIDs from your local instance.
-- `/account/expert` manages profile content, services, future Vietnam-time slots and assigned appointments. `/account/admin` shows demo-only aggregates and supports hiding/restoring public profile and review content. Registration always starts with a customer role. CI creates disposable privileged fixtures for browser checks.
-
-### Integration checks
-
-```bash
-npx supabase@3.6.0 test db
-npx playwright install chromium
-npm run test:auth
-npm run test:integration
-```
-
-Keep the app running on localhost:3000 and export the same two `NEXT_PUBLIC_SUPABASE_*` settings into the test shell. The full integration suite requires Supabase CLI 3.6.0 on PATH and a disposable local stack. The booking browser test uses the local CLI to provision an expert and an ended appointment. CI applies migrations and executes the SQL and browser/API suites on a fresh runner. To regenerate database types, run `supabase gen types typescript --schema public > src/lib/supabase/database.types.ts` and format the result with Prettier.
-
-## Project structure
-
-- `src/app`: App Router pages and global styles
-- `src/components`: reusable navigation, search, card and footer components
-- `src/lib`: typed fictional fixtures and catalog filtering
-- `tests`: filter behavior tests
-- `references/index.html`: original supplied visual reference
-- `docs`: product specifications, roadmap, decisions and status
-
-All people, prices, and services in this preview are fictional.
-
-## Matching
-
-Homepage search opens recommendations ranked by keywords by default. Pick budget, category, duration and an availability horizon in the catalog to constrain the five results. Without a database, open ordinary catalog search to browse the demo fixtures. For optional loopback E5/pgvector setup, the labeled Vietnamese benchmark and raw results, see [AI matching](docs/AI_MATCHING.md).
+AI-assisted development used OpenAI Codex to help implement features, write tests and document the project. The project owner supplied the approved visual reference and product scope. Reported test and benchmark results come from recorded runs. AI-assisted development is distinct from the optional in-product E5 model.

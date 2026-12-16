@@ -64,6 +64,12 @@ jobs:
             sed -E 's/token_hash=[^ &]+/token_hash=[redacted]/g' "$RUNNER_TEMP/experthub-server.log" | tail -50
             exit 1
           fi
+          EXPERTHUB_REVIEWER_ONLY=true EXPERTHUB_SITE_URL=http://localhost:3001 npm run start -- --hostname localhost --port 3001 > "$RUNNER_TEMP/experthub-reviewer.log" 2>&1 &
+          for route in register recover; do
+            curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent "http://localhost:3001/auth/$route" -o "$RUNNER_TEMP/reviewer-$route.html"
+            grep -q 'Tài khoản demo do chủ dự án cấp riêng' "$RUNNER_TEMP/reviewer-$route.html"
+            ! grep -q '<input name="email"' "$RUNNER_TEMP/reviewer-$route.html"
+          done
           export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
           mkdir -p test-results/performance
           for entry in "landing:/" "catalog:/experts" "profile:/experts/bao-ngoc"; do

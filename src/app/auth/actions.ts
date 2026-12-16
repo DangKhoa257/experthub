@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { currentUser, supabaseServer } from "@/lib/supabase/server";
-import { siteUrl } from "@/lib/supabase/config";
+import { reviewerOnly, siteUrl } from "@/lib/supabase/config";
 import { safeCheckoutReturn } from "@/lib/booking";
 
 const value = (form: FormData, key: string) => String(form.get(key) ?? "");
@@ -13,6 +13,7 @@ const passwordValid = (password: string) =>
 const callback = () => `${siteUrl()}/auth/confirm`;
 
 export async function register(form: FormData) {
+  if (reviewerOnly()) redirect("/auth/register");
   const email = value(form, "email").trim();
   const password = value(form, "password");
   if (!emailValid(email) || !passwordValid(password)) redirect("/auth/register?status=invalid");
@@ -45,6 +46,7 @@ export async function login(form: FormData) {
 }
 
 export async function recover(form: FormData) {
+  if (reviewerOnly()) redirect("/auth/recover");
   const email = value(form, "email").trim();
   if (!emailValid(email)) redirect("/auth/recover?status=invalid");
   const client = await supabaseServer();
