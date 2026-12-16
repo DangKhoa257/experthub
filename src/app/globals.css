@@ -2428,6 +2428,14 @@ h3 {
     translate: 0 -4px;
   }
 }
+@keyframes reveal-section {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
 @keyframes progress-track {
   from {
     transform: scaleX(0.14);
@@ -2475,7 +2483,7 @@ h3 {
     .section-reveal > .head,
     .section-reveal > .steps,
     .section-reveal > .categories {
-      animation: enter-content linear both;
+      animation: reveal-section linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
     }
