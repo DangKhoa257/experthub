@@ -11,6 +11,10 @@ ExpertHub is a Vietnamese-first portfolio project that demonstrates how visitors
 
 Authentication, access rules and booking transactions use a real PostgreSQL test stack. Experts, consultations, prices, earnings and payment status are simulated. Local Supabase with Mailpit and disposable CI are the verified environments. Hosted email delivery and a Vercel deployment are pending approval. Keyword rankings are the hosted default. Optional E5 inference and pgvector are verified on a separate loopback-only integration. See the [benchmark and replication steps](docs/AI_MATCHING.md).
 
+## Demo and screenshots
+
+The public demo URL is pending cloud setup and release approval. The screenshots below are from the disposable CI stack. [Public and booking screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16952248481) · [Dashboard screenshots](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953126251) · [Lighthouse lab results](https://github.com/DangKhoa257/experthub/actions/runs/49696587418/artifacts/16953091439)
+
 ## Run locally
 
 Use Node.js **24.24.0** from `.nvmrc` and run `npm ci` followed by `npm run dev`. Open [localhost:3000](http://localhost:3000) to browse the fixture catalog.

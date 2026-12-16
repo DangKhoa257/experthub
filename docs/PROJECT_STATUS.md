@@ -1,3 +1,11 @@
+# Status — Phase 09 deployment preparation
+
+The repository has a manual Vercel release gate and a read-only post-migration SQL check for required extensions, RLS, representative grants and fictional catalog inventory. CI runs the SQL against its disposable database. The README links to verified CI screenshots while the hosted URL is pending.
+
+At preflight, neither Supabase nor Vercel CLI had an authenticated session, and both browser dashboards redirected to sign-in. The repository had no linked cloud project metadata, and GitHub reported no deployment records. Cloud project inventory, billing status, migrations and hosted acceptance checks require authenticated operator access. Public deployment requires explicit owner approval. No cloud resource was provisioned during this preflight.
+
+---
+
 # Status — Phase 08 quality assurance and release readiness
 
 The [release checklist](RELEASE_CHECKLIST.md) maps the P0 acceptance criteria to evidence and covers the Vercel Hobby/Supabase Free target, environment settings, reviewer onboarding, safe fixture refresh, email limitations and rollback. Architecture and database diagrams describe the implemented system. Hosted setup remains gated by owner approval and a real preview smoke test.
