@@ -1,5 +1,7 @@
 # Status — v1.1 owner preview
 
+The latest logo revision redraws the owner's reference as SVG, with a tie, a pen, and a teal bridge. The same mark supplies the navigation, footer, tab and Apple icons. The revision is staged for owner review on the v1.1 branch.
+
 The owner-preview branch adds the original ExpertHub mark, Vietnamese Inter typography, CSS motion, four working social links, and profile navigation feedback. The catalog now folds the active-services lookup into its existing public PostgREST request. It uses the same RLS policies and booking, authentication and matching paths. See [the design system](DESIGN_SYSTEM.md).
 
 The review deployment uses one Vercel region in Singapore alongside Supabase. On the same workstation, Chrome measured Quang Nam profile navigation from the home card over five fresh contexts per condition. Median click-to-heading for first and repeat visits was 3,888 / 3,896 ms on v1.0 and 831 / 34 ms on the v1.1 Singapore build. With 150 ms simulated network latency it was 3,899 / 3,869 ms on v1.0 and 819 / 34 ms on v1.1. Median DOM feedback appeared in 1 ms on the v1.1 build. These are lab measurements from different Vercel deployments and include server, network, and browser rendering time. Reproduce with `node scripts/measure-navigation.mjs URL OUTPUT_DIR`.

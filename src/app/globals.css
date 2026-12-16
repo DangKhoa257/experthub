@@ -2315,8 +2315,8 @@ h3 {
 }
 .brand-icon {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: auto;
 }
 @media (max-width: 720px) {
   .brand-mobile {
@@ -2324,8 +2324,7 @@ h3 {
     gap: 8px;
   }
   .brand-mobile .brand-icon {
-    width: 32px;
-    height: 32px;
+    width: 42px;
   }
 }
 

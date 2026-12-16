@@ -11,8 +11,8 @@ export function Brand({
       <Image
         src={variant === "mono" ? "/brand/expert-hub-mono.svg" : "/brand/expert-hub-icon.svg"}
         alt=""
-        width={36}
-        height={36}
+        width={48}
+        height={29}
         className="brand-icon"
       />
       {variant !== "icon" && <span aria-hidden="true">ExpertHub</span>}
