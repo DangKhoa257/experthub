@@ -4,6 +4,8 @@ Work starts from the v1.5.0 release and its production notes. Phase A has an ori
 
 Phase B extends the browser-only simulator into a bilingual workspace with a role switch, session-derived counts, three discoverable expert profiles, saved-expert filtering, individual schedule controls, and appointment history. The existing lifecycle, inbox, notifications and review actions continue to use component state.
 
+Phase C compared six policies on 12 tuning, 34 independent bilingual and 16 confirmation queries. No alternative met the full release gate after language-level and confirmation review. Hosted E5 and the labeled keyword fallback retain the v1.5 policy. The tracked raw report preserves the alternative results and remaining false positives. [Benchmark and reproduction](AI_MATCHING.md#v20-ranking-experiments)
+
 ---
 
 # Status — v1.5.0 production

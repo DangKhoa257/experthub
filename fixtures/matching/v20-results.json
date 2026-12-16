@@ -1,0 +1,3304 @@
+{
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "win32",
+    "coldLoadMs": 702.7326,
+    "peakRssMiB": 539.5859
+  },
+  "selectedOnTuning": "fused",
+  "accepted": true,
+  "confirmedVi": false,
+  "summaries": {
+    "tuning": {
+      "keyword": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.2143,
+        "mrrAt5": 0.2857,
+        "ndcgAt5": 0.2661,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 0.4828,
+        "p95Ms": 2.4831
+      },
+      "v15": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.6429,
+        "mrrAt5": 0.6786,
+        "ndcgAt5": 0.6206,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.9356,
+        "p95Ms": 7.0886
+      },
+      "aliases": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.7143,
+        "mrrAt5": 0.6786,
+        "ndcgAt5": 0.651,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 5.4896,
+        "p95Ms": 9.1913
+      },
+      "balanced": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.6429,
+        "mrrAt5": 0.8571,
+        "ndcgAt5": 0.743,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 5.5041,
+        "p95Ms": 9.2154
+      },
+      "fused": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.6429,
+        "mrrAt5": 1,
+        "ndcgAt5": 0.796,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 5.5081,
+        "p95Ms": 9.1912
+      },
+      "strict": {
+        "positiveCount": 7,
+        "negativeCount": 5,
+        "recallAt5": 0.3571,
+        "mrrAt5": 0.5714,
+        "ndcgAt5": 0.4988,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 5.4891,
+        "p95Ms": 9.1892
+      }
+    },
+    "heldOut": {
+      "keyword": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.1667,
+        "mrrAt5": 0.2292,
+        "ndcgAt5": 0.1804,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 0.4203,
+        "p95Ms": 2.4584
+      },
+      "v15": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.3958,
+        "mrrAt5": 0.4583,
+        "ndcgAt5": 0.3973,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.2487,
+        "p95Ms": 6.4488
+      },
+      "aliases": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.5069,
+        "mrrAt5": 0.5972,
+        "ndcgAt5": 0.504,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.6267,
+        "p95Ms": 8.8881
+      },
+      "balanced": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.4167,
+        "mrrAt5": 0.5639,
+        "ndcgAt5": 0.4196,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.6269,
+        "p95Ms": 8.8881
+      },
+      "fused": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.4167,
+        "mrrAt5": 0.5313,
+        "ndcgAt5": 0.3978,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.6278,
+        "p95Ms": 8.8889
+      },
+      "strict": {
+        "positiveCount": 24,
+        "negativeCount": 10,
+        "recallAt5": 0.3194,
+        "mrrAt5": 0.4063,
+        "ndcgAt5": 0.3174,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 4.6265,
+        "p95Ms": 8.8871
+      }
+    },
+    "confirmationVi": {
+      "keyword": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.1,
+        "mrrAt5": 0.15,
+        "ndcgAt5": 0.1,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 0.276,
+        "p95Ms": 1.5481
+      },
+      "v15": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.5667,
+        "mrrAt5": 0.5833,
+        "ndcgAt5": 0.5318,
+        "falsePositives": 2,
+        "violations": 0,
+        "p50Ms": 4.411,
+        "p95Ms": 5.8915
+      },
+      "aliases": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.5667,
+        "mrrAt5": 0.5833,
+        "ndcgAt5": 0.5318,
+        "falsePositives": 2,
+        "violations": 0,
+        "p50Ms": 4.7523,
+        "p95Ms": 7.5018
+      },
+      "balanced": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.4167,
+        "mrrAt5": 0.5833,
+        "ndcgAt5": 0.4318,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.7524,
+        "p95Ms": 7.5007
+      },
+      "fused": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.3833,
+        "mrrAt5": 0.5833,
+        "ndcgAt5": 0.3984,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.76,
+        "p95Ms": 7.502
+      },
+      "strict": {
+        "positiveCount": 10,
+        "negativeCount": 6,
+        "recallAt5": 0.2333,
+        "mrrAt5": 0.3833,
+        "ndcgAt5": 0.2371,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 4.7552,
+        "p95Ms": 7.4996
+      }
+    }
+  },
+  "byLanguage": {
+    "vi": {
+      "keyword": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.1111,
+        "mrrAt5": 0.1667,
+        "ndcgAt5": 0.1027,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 0.2674,
+        "p95Ms": 1.5395
+      },
+      "v15": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.4028,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.4187,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 3.9758,
+        "p95Ms": 6.4488
+      },
+      "fused": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.5,
+        "mrrAt5": 0.5625,
+        "ndcgAt5": 0.4375,
+        "falsePositives": 1,
+        "violations": 0,
+        "p50Ms": 4.287,
+        "p95Ms": 6.8157
+      }
+    },
+    "en": {
+      "keyword": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.2222,
+        "mrrAt5": 0.2917,
+        "ndcgAt5": 0.2581,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 0.4495,
+        "p95Ms": 2.5281
+      },
+      "v15": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.3889,
+        "mrrAt5": 0.4167,
+        "ndcgAt5": 0.3758,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 4.3551,
+        "p95Ms": 6.6941
+      },
+      "fused": {
+        "positiveCount": 12,
+        "negativeCount": 5,
+        "recallAt5": 0.3333,
+        "mrrAt5": 0.5,
+        "ndcgAt5": 0.3581,
+        "falsePositives": 0,
+        "violations": 0,
+        "p50Ms": 4.8665,
+        "p95Ms": 9.2105
+      }
+    }
+  },
+  "results": {
+    "tuning": [
+      {
+        "lang": "vi",
+        "query": "Muốn rà lại cách thu thập phản hồi người dùng trước khi vẽ giao diện",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "hoang-long": 3,
+          "demo-thiet-ke-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.8784999999999172
+          },
+          "v15": {
+            "slugs": [
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-08",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09"
+            ],
+            "violations": 0,
+            "latencyMs": 7.0885999999999285
+          },
+          "aliases": {
+            "slugs": [
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-08",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09"
+            ],
+            "violations": 0,
+            "latencyMs": 7.694399999999973
+          },
+          "balanced": {
+            "slugs": ["demo-thiet-ke-05", "demo-thiet-ke-02", "demo-thiet-ke-09"],
+            "violations": 0,
+            "latencyMs": 7.690799999999967
+          },
+          "fused": {
+            "slugs": ["demo-thiet-ke-02", "demo-thiet-ke-05", "demo-thiet-ke-09"],
+            "violations": 0,
+            "latencyMs": 7.753999999999792
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.688499999999863
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Help me build a repeatable data cleaning checklist",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-08": 3,
+          "demo-data-ai-03": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.650899999999865
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.630999999999972
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.348600000000033
+          },
+          "balanced": {
+            "slugs": ["demo-data-ai-08", "demo-data-ai-05"],
+            "violations": 0,
+            "latencyMs": 5.351400000000012
+          },
+          "fused": {
+            "slugs": ["demo-data-ai-08", "demo-data-ai-05"],
+            "violations": 0,
+            "latencyMs": 5.35349999999994
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.347499999999968
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Tôi cần sắp xếp lại quy trình giữa các nhóm sau khi tuyển thêm người",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "khanh-toan": 3,
+          "demo-kinh-doanh-09": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.3546999999999798
+          },
+          "v15": {
+            "slugs": [
+              "khanh-toan",
+              "demo-kinh-doanh-09",
+              "demo-kinh-doanh-06",
+              "demo-kinh-doanh-10",
+              "demo-kinh-doanh-03"
+            ],
+            "violations": 0,
+            "latencyMs": 4.951800000000048
+          },
+          "aliases": {
+            "slugs": [
+              "khanh-toan",
+              "demo-kinh-doanh-09",
+              "demo-kinh-doanh-06",
+              "demo-kinh-doanh-10",
+              "demo-kinh-doanh-03"
+            ],
+            "violations": 0,
+            "latencyMs": 5.4896000000001095
+          },
+          "balanced": {
+            "slugs": [
+              "khanh-toan",
+              "demo-kinh-doanh-09",
+              "demo-kinh-doanh-10",
+              "demo-kinh-doanh-03",
+              "demo-kinh-doanh-08"
+            ],
+            "violations": 0,
+            "latencyMs": 5.504100000000108
+          },
+          "fused": {
+            "slugs": [
+              "khanh-toan",
+              "demo-kinh-doanh-10",
+              "demo-kinh-doanh-09",
+              "demo-kinh-doanh-03",
+              "demo-kinh-doanh-08"
+            ],
+            "violations": 0,
+            "latencyMs": 5.508100000000013
+          },
+          "strict": {
+            "slugs": ["khanh-toan"],
+            "violations": 0,
+            "latencyMs": 5.489100000000008
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Which measures should I use for a paid launch campaign?",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "demo-marketing-09": 3,
+          "demo-marketing-04": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.4510999999999967
+          },
+          "v15": {
+            "slugs": ["demo-marketing-09", "demo-marketing-06"],
+            "violations": 0,
+            "latencyMs": 4.3940000000000055
+          },
+          "aliases": {
+            "slugs": ["demo-marketing-09", "demo-marketing-06"],
+            "violations": 0,
+            "latencyMs": 4.866699999999923
+          },
+          "balanced": {
+            "slugs": ["demo-marketing-09"],
+            "violations": 0,
+            "latencyMs": 4.86789999999985
+          },
+          "fused": {
+            "slugs": ["demo-marketing-09"],
+            "violations": 0,
+            "latencyMs": 4.867999999999938
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.86649999999986
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Tôi muốn tập thương lượng mức lương khi nhận offer",
+        "filters": {
+          "category": "nghe-nghiep"
+        },
+        "relevance": {
+          "demo-nghe-nghiep-05": 3,
+          "ha-linh": 1
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["demo-nghe-nghiep-02", "demo-nghe-nghiep-05"],
+            "violations": 0,
+            "latencyMs": 0.3632000000000062
+          },
+          "v15": {
+            "slugs": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02", "ha-linh"],
+            "violations": 0,
+            "latencyMs": 3.631300000000124
+          },
+          "aliases": {
+            "slugs": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02", "ha-linh"],
+            "violations": 0,
+            "latencyMs": 3.9669999999999845
+          },
+          "balanced": {
+            "slugs": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02"],
+            "violations": 0,
+            "latencyMs": 3.967100000000073
+          },
+          "fused": {
+            "slugs": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02"],
+            "violations": 0,
+            "latencyMs": 3.9763000000000375
+          },
+          "strict": {
+            "slugs": ["demo-nghe-nghiep-05", "demo-nghe-nghiep-02"],
+            "violations": 0,
+            "latencyMs": 3.9692999999999756
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "I'd like to review my React code and improve component performance",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "tuan-kiet": 3,
+          "demo-cong-nghe-08": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 0.48280000000011114
+          },
+          "v15": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 4.935600000000136
+          },
+          "aliases": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08"],
+            "violations": 0,
+            "latencyMs": 5.723900000000185
+          },
+          "balanced": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08"],
+            "violations": 0,
+            "latencyMs": 5.72420000000011
+          },
+          "fused": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08"],
+            "violations": 0,
+            "latencyMs": 5.726800000000139
+          },
+          "strict": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08"],
+            "violations": 0,
+            "latencyMs": 5.72160000000008
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Giúp tôi tìm lỗi phát âm tiếng Nhật",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.513300000000072
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.635799999999904
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.363799999999969
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.363299999999867
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.370499999999993
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.360699999999952
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "What is the recipe for a perfect croissant?",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.453200000000038
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.058999999999969
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.771200000000022
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.764799999999923
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.763199999999983
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.760500000000093
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Tìm người dạy sửa dây điện trong nhà",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.486699999999928
+          },
+          "v15": {
+            "slugs": [
+              "tuan-kiet",
+              "bao-ngoc",
+              "minh-anh",
+              "demo-nghe-nghiep-04",
+              "demo-thiet-ke-09"
+            ],
+            "violations": 0,
+            "latencyMs": 5.043199999999956
+          },
+          "aliases": {
+            "slugs": [
+              "tuan-kiet",
+              "bao-ngoc",
+              "minh-anh",
+              "demo-nghe-nghiep-04",
+              "demo-thiet-ke-09"
+            ],
+            "violations": 0,
+            "latencyMs": 6.583399999999983
+          },
+          "balanced": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 6.58339999999987
+          },
+          "fused": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 6.583899999999971
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.594099999999912
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "I need advice on how to service my bicycle brakes",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.483100000000036
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.6118999999999915
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.19130000000007
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.215400000000045
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.19119999999998
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.189200000000028
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Can we talk about UX research for less than 1 VND?",
+        "filters": {
+          "category": "thiet-ke",
+          "maxPrice": 1
+        },
+        "relevance": {},
+        "eligible": 0,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.01789999999994052
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.01789999999994052
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.026299999999991996
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.028700000000071668
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.028099999999994907
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.026299999999991996
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Chuẩn bị bảng tính dự báo theo tuần",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-10": 3,
+          "demo-data-ai-05": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["demo-data-ai-07", "demo-data-ai-10"],
+            "violations": 0,
+            "latencyMs": 0.27959999999995944
+          },
+          "v15": {
+            "slugs": [
+              "bao-ngoc",
+              "demo-data-ai-10",
+              "demo-data-ai-07",
+              "demo-data-ai-05",
+              "demo-data-ai-03"
+            ],
+            "violations": 0,
+            "latencyMs": 3.595100000000116
+          },
+          "aliases": {
+            "slugs": [
+              "bao-ngoc",
+              "demo-data-ai-10",
+              "demo-data-ai-07",
+              "demo-data-ai-05",
+              "demo-data-ai-03"
+            ],
+            "violations": 0,
+            "latencyMs": 3.906900000000064
+          },
+          "balanced": {
+            "slugs": ["bao-ngoc", "demo-data-ai-10", "demo-data-ai-07"],
+            "violations": 0,
+            "latencyMs": 3.9063999999999623
+          },
+          "fused": {
+            "slugs": ["demo-data-ai-10", "demo-data-ai-07", "bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.9091000000000804
+          },
+          "strict": {
+            "slugs": ["demo-data-ai-10", "demo-data-ai-07"],
+            "violations": 0,
+            "latencyMs": 3.9062000000000126
+          }
+        }
+      }
+    ],
+    "heldOut": [
+      {
+        "lang": "vi",
+        "query": "Tôi muốn soát bộ kỹ năng để tìm việc sau vài năm tạm nghỉ",
+        "filters": {
+          "category": "nghe-nghiep"
+        },
+        "relevance": {
+          "demo-nghe-nghiep-08": 3,
+          "ha-linh": 2,
+          "phuong-thao": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.3029000000000224
+          },
+          "v15": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07"
+            ],
+            "violations": 0,
+            "latencyMs": 3.9494000000000824
+          },
+          "aliases": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07"
+            ],
+            "violations": 0,
+            "latencyMs": 4.27049999999997
+          },
+          "balanced": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07"
+            ],
+            "violations": 0,
+            "latencyMs": 4.270399999999995
+          },
+          "fused": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.277500000000032
+          },
+          "strict": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.273599999999988
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "My internal data pipeline needs a clearer architecture and dependable checks",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-03": 3,
+          "demo-data-ai-08": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.46479999999996835
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.150899999999979
+          },
+          "aliases": {
+            "slugs": ["demo-data-ai-08"],
+            "violations": 0,
+            "latencyMs": 5.725599999999986
+          },
+          "balanced": {
+            "slugs": ["demo-data-ai-08", "demo-data-ai-05"],
+            "violations": 0,
+            "latencyMs": 5.727300000000014
+          },
+          "fused": {
+            "slugs": ["demo-data-ai-08", "demo-data-ai-05"],
+            "violations": 0,
+            "latencyMs": 5.72849999999994
+          },
+          "strict": {
+            "slugs": ["demo-data-ai-08"],
+            "violations": 0,
+            "latencyMs": 5.725099999999998
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Mình muốn cải thiện chỉ số tải trang trên thiết bị yếu",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "demo-cong-nghe-08": 3,
+          "tuan-kiet": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2573000000001002
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.7538999999999305
+          },
+          "aliases": {
+            "slugs": ["demo-cong-nghe-08", "demo-cong-nghe-05", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 4.076400000000035
+          },
+          "balanced": {
+            "slugs": ["demo-cong-nghe-08", "demo-cong-nghe-05", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 4.07510000000002
+          },
+          "fused": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08", "demo-cong-nghe-05"],
+            "violations": 0,
+            "latencyMs": 4.078399999999988
+          },
+          "strict": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-08", "demo-cong-nghe-05"],
+            "violations": 0,
+            "latencyMs": 4.07529999999997
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "I want to map how customers move between online and in-person support",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "demo-thiet-ke-06": 3,
+          "demo-thiet-ke-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.4499999999999318
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.088300000000004
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.544700000000034
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.544599999999946
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.5452999999999975
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.54440000000011
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Soát lỗi trải nghiệm bàn phím trước khi giao bản web",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "demo-cong-nghe-09": 3,
+          "demo-cong-nghe-03": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["gia-huy", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 0.26329999999995835
+          },
+          "v15": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 6.448800000000119
+          },
+          "aliases": {
+            "slugs": ["demo-cong-nghe-09", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 6.811600000000112
+          },
+          "balanced": {
+            "slugs": ["demo-cong-nghe-09", "demo-cong-nghe-06", "tuan-kiet", "gia-huy"],
+            "violations": 0,
+            "latencyMs": 6.811400000000049
+          },
+          "fused": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-09", "demo-cong-nghe-06", "gia-huy"],
+            "violations": 0,
+            "latencyMs": 6.815700000000106
+          },
+          "strict": {
+            "slugs": ["tuan-kiet", "demo-cong-nghe-09"],
+            "violations": 0,
+            "latencyMs": 6.811300000000074
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Turn my brand promise into a small test for a new audience",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "thanh-vy": 3,
+          "demo-marketing-03": 3,
+          "demo-marketing-07": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.4553000000000793
+          },
+          "v15": {
+            "slugs": ["thanh-vy", "demo-marketing-06", "demo-marketing-03"],
+            "violations": 0,
+            "latencyMs": 3.9834999999999354
+          },
+          "aliases": {
+            "slugs": ["thanh-vy", "demo-marketing-06", "demo-marketing-03"],
+            "violations": 0,
+            "latencyMs": 4.433400000000006
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.433299999999917
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.433599999999956
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.432399999999916
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cần kiểm tra thực tế người dùng có hoàn thành được form thanh toán",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "demo-thiet-ke-08": 3,
+          "demo-thiet-ke-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2576000000000249
+          },
+          "v15": {
+            "slugs": ["demo-thiet-ke-08"],
+            "violations": 0,
+            "latencyMs": 3.8799000000000206
+          },
+          "aliases": {
+            "slugs": ["demo-thiet-ke-08"],
+            "violations": 0,
+            "latencyMs": 4.159799999999905
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.15949999999998
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.160199999999918
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.159199999999942
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Can someone help me prepare a short talk for a company meeting?",
+        "filters": {
+          "category": "nghe-nghiep"
+        },
+        "relevance": {
+          "demo-nghe-nghiep-07": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.44479999999998654
+          },
+          "v15": {
+            "slugs": [
+              "ha-linh",
+              "demo-nghe-nghiep-07",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-02"
+            ],
+            "violations": 0,
+            "latencyMs": 3.9465999999999894
+          },
+          "aliases": {
+            "slugs": [
+              "ha-linh",
+              "demo-nghe-nghiep-07",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-02"
+            ],
+            "violations": 0,
+            "latencyMs": 4.477999999999952
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.477800000000002
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.47810000000004
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.477200000000039
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "minh muon tu dong lam bao cao dang lap tay hang tuan",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-09": 3,
+          "demo-data-ai-01": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2719000000000733
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.312099999999987
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.626700000000028
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.626899999999978
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.627799999999866
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.6264999999999645
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "We need a better way to estimate monthly demand from historical trends",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-10": 3,
+          "demo-data-ai-05": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.4114999999999327
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.191799999999944
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.644700000000057
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.6450000000000955
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.64530000000002
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.644500000000107
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Muốn bớt phụ thuộc vào traffic trả phí và viết nội dung tìm kiếm",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "my-duyen": 3,
+          "demo-marketing-01": 3,
+          "demo-marketing-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["demo-marketing-02", "demo-marketing-09"],
+            "violations": 0,
+            "latencyMs": 0.2625999999999067
+          },
+          "v15": {
+            "slugs": ["my-duyen", "demo-marketing-02", "demo-marketing-09", "demo-marketing-01"],
+            "violations": 0,
+            "latencyMs": 4.449799999999982
+          },
+          "aliases": {
+            "slugs": ["my-duyen", "demo-marketing-02", "demo-marketing-09", "demo-marketing-01"],
+            "violations": 0,
+            "latencyMs": 4.755999999999858
+          },
+          "balanced": {
+            "slugs": ["my-duyen", "demo-marketing-02", "demo-marketing-09"],
+            "violations": 0,
+            "latencyMs": 4.755999999999858
+          },
+          "fused": {
+            "slugs": ["demo-marketing-02", "demo-marketing-09", "my-duyen"],
+            "violations": 0,
+            "latencyMs": 4.758499999999799
+          },
+          "strict": {
+            "slugs": ["demo-marketing-02", "demo-marketing-09", "my-duyen"],
+            "violations": 0,
+            "latencyMs": 4.756299999999783
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "A small team wants to define who owns each step of an internal workflow",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "demo-kinh-doanh-09": 3,
+          "khanh-toan": 3,
+          "demo-kinh-doanh-03": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.49079999999992197
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.758399999999938
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.29950000000008
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.299800000000005
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.301000000000045
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.29989999999998
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cho mình góp ý cách kể câu chuyện trong case study thiết kế",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "hoang-long": 3,
+          "demo-thiet-ke-10": 3,
+          "duc-phuc": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-05"
+            ],
+            "violations": 0,
+            "latencyMs": 0.29109999999991487
+          },
+          "v15": {
+            "slugs": ["demo-thiet-ke-05"],
+            "violations": 0,
+            "latencyMs": 3.9758000000000493
+          },
+          "aliases": {
+            "slugs": ["demo-thiet-ke-05"],
+            "violations": 0,
+            "latencyMs": 4.281799999999976
+          },
+          "balanced": {
+            "slugs": [
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.283400000000029
+          },
+          "fused": {
+            "slugs": [
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-02"
+            ],
+            "violations": 0,
+            "latencyMs": 4.287000000000035
+          },
+          "strict": {
+            "slugs": ["demo-thiet-ke-05"],
+            "violations": 0,
+            "latencyMs": 4.281699999999887
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "I'd like a clean HTTP contract and clearer API paths for an app",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "demo-cong-nghe-06": 3,
+          "demo-cong-nghe-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["demo-cong-nghe-03", "demo-cong-nghe-06"],
+            "violations": 0,
+            "latencyMs": 0.42600000000015825
+          },
+          "v15": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 4.683800000000019
+          },
+          "aliases": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 5.135400000000004
+          },
+          "balanced": {
+            "slugs": ["demo-cong-nghe-06", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 5.1363999999999805
+          },
+          "fused": {
+            "slugs": ["demo-cong-nghe-06", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 5.137699999999995
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.135200000000054
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Thử làm chiến dịch nuôi dưỡng khách cũ qua bản tin",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "demo-marketing-05": 3,
+          "demo-marketing-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.26739999999995234
+          },
+          "v15": {
+            "slugs": ["demo-marketing-09"],
+            "violations": 0,
+            "latencyMs": 3.59800000000007
+          },
+          "aliases": {
+            "slugs": [
+              "demo-marketing-09",
+              "demo-marketing-06",
+              "demo-marketing-02",
+              "demo-marketing-05",
+              "demo-marketing-07"
+            ],
+            "violations": 0,
+            "latencyMs": 3.8756000000000768
+          },
+          "balanced": {
+            "slugs": [
+              "demo-marketing-09",
+              "demo-marketing-06",
+              "demo-marketing-02",
+              "demo-marketing-05",
+              "demo-marketing-07"
+            ],
+            "violations": 0,
+            "latencyMs": 3.8751000000000886
+          },
+          "fused": {
+            "slugs": [
+              "demo-marketing-09",
+              "demo-marketing-06",
+              "demo-marketing-07",
+              "demo-marketing-02",
+              "demo-marketing-05"
+            ],
+            "violations": 0,
+            "latencyMs": 3.8809000000001106
+          },
+          "strict": {
+            "slugs": [
+              "demo-marketing-09",
+              "demo-marketing-06",
+              "demo-marketing-07",
+              "demo-marketing-02",
+              "demo-marketing-08"
+            ],
+            "violations": 0,
+            "latencyMs": 3.87600000000009
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Practice interviewing and tighten my résumé before a career pivot",
+        "filters": {
+          "category": "nghe-nghiep"
+        },
+        "relevance": {
+          "ha-linh": 3,
+          "phuong-thao": 3,
+          "demo-nghe-nghiep-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["ha-linh", "phuong-thao", "demo-nghe-nghiep-02", "demo-nghe-nghiep-09"],
+            "violations": 0,
+            "latencyMs": 0.4495000000000573
+          },
+          "v15": {
+            "slugs": [
+              "ha-linh",
+              "phuong-thao",
+              "demo-nghe-nghiep-02",
+              "demo-nghe-nghiep-09",
+              "demo-nghe-nghiep-04"
+            ],
+            "violations": 0,
+            "latencyMs": 4.33260000000007
+          },
+          "aliases": {
+            "slugs": [
+              "phuong-thao",
+              "ha-linh",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-10",
+              "demo-nghe-nghiep-01"
+            ],
+            "violations": 0,
+            "latencyMs": 4.861700000000155
+          },
+          "balanced": {
+            "slugs": [
+              "phuong-thao",
+              "ha-linh",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-01",
+              "demo-nghe-nghiep-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.861700000000155
+          },
+          "fused": {
+            "slugs": [
+              "ha-linh",
+              "phuong-thao",
+              "demo-nghe-nghiep-02",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-08"
+            ],
+            "violations": 0,
+            "latencyMs": 4.866500000000201
+          },
+          "strict": {
+            "slugs": [
+              "ha-linh",
+              "phuong-thao",
+              "demo-nghe-nghiep-02",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-08"
+            ],
+            "violations": 0,
+            "latencyMs": 4.863600000000133
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Làm sao chọn giá gói phần mềm cho khách doanh nghiệp?",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "demo-kinh-doanh-01": 3,
+          "demo-kinh-doanh-05": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.26710000000002765
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.609199999999987
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.9203999999999724
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.9203999999999724
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.9215999999998985
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 3.9202000000000226
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Plan a starter Python project to transition into data analysis",
+        "filters": {
+          "category": "data-ai",
+          "maxPrice": 450000,
+          "duration": 30,
+          "days": 7
+        },
+        "relevance": {
+          "minh-anh": 3,
+          "bao-ngoc": 2
+        },
+        "eligible": 8,
+        "runs": {
+          "keyword": {
+            "slugs": ["minh-anh"],
+            "violations": 0,
+            "latencyMs": 0.2908999999999651
+          },
+          "v15": {
+            "slugs": ["minh-anh", "bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.5410000000000537
+          },
+          "aliases": {
+            "slugs": ["minh-anh", "bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.87820000000022
+          },
+          "balanced": {
+            "slugs": ["minh-anh", "bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.878300000000195
+          },
+          "fused": {
+            "slugs": ["minh-anh", "bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.8805000000000973
+          },
+          "strict": {
+            "slugs": ["minh-anh"],
+            "violations": 0,
+            "latencyMs": 3.8781000000001313
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "SQL dashboard, cần góp ý trong nửa tiếng dưới 400k",
+        "filters": {
+          "category": "data-ai",
+          "maxPrice": 400000,
+          "duration": 30,
+          "days": 7
+        },
+        "relevance": {
+          "bao-ngoc": 3
+        },
+        "eligible": 7,
+        "runs": {
+          "keyword": {
+            "slugs": ["bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 0.1712000000001126
+          },
+          "v15": {
+            "slugs": [
+              "bao-ngoc",
+              "demo-data-ai-10",
+              "demo-data-ai-03",
+              "demo-data-ai-02",
+              "demo-data-ai-01"
+            ],
+            "violations": 0,
+            "latencyMs": 3.562400000000139
+          },
+          "aliases": {
+            "slugs": [
+              "bao-ngoc",
+              "demo-data-ai-10",
+              "demo-data-ai-03",
+              "demo-data-ai-02",
+              "demo-data-ai-01"
+            ],
+            "violations": 0,
+            "latencyMs": 3.7523000000001048
+          },
+          "balanced": {
+            "slugs": ["bao-ngoc", "demo-data-ai-10"],
+            "violations": 0,
+            "latencyMs": 3.7520000000000664
+          },
+          "fused": {
+            "slugs": ["bao-ngoc", "demo-data-ai-10"],
+            "violations": 0,
+            "latencyMs": 3.754000000000019
+          },
+          "strict": {
+            "slugs": ["bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 3.751700000000028
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Build reusable design tokens and shared components for our app",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "demo-thiet-ke-04": 3,
+          "duc-phuc": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-08"
+            ],
+            "violations": 0,
+            "latencyMs": 0.4231999999999516
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.355100000000107
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.82000000000005
+          },
+          "balanced": {
+            "slugs": ["demo-thiet-ke-06", "demo-thiet-ke-08"],
+            "violations": 0,
+            "latencyMs": 4.821300000000065
+          },
+          "fused": {
+            "slugs": ["demo-thiet-ke-06", "demo-thiet-ke-08"],
+            "violations": 0,
+            "latencyMs": 4.823600000000056
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.82000000000005
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Kiểm tra quy trình CI/CD khi triển khai mỗi ngày",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "demo-cong-nghe-04": 3,
+          "demo-cong-nghe-03": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2640000000001237
+          },
+          "v15": {
+            "slugs": [
+              "demo-cong-nghe-03",
+              "demo-cong-nghe-10",
+              "demo-cong-nghe-07",
+              "demo-cong-nghe-02",
+              "demo-cong-nghe-04"
+            ],
+            "violations": 0,
+            "latencyMs": 3.8791000000001077
+          },
+          "aliases": {
+            "slugs": [
+              "demo-cong-nghe-03",
+              "demo-cong-nghe-10",
+              "demo-cong-nghe-04",
+              "demo-cong-nghe-01",
+              "demo-cong-nghe-07"
+            ],
+            "violations": 0,
+            "latencyMs": 4.194900000000075
+          },
+          "balanced": {
+            "slugs": [
+              "demo-cong-nghe-03",
+              "demo-cong-nghe-10",
+              "demo-cong-nghe-04",
+              "demo-cong-nghe-01"
+            ],
+            "violations": 0,
+            "latencyMs": 4.18180000000018
+          },
+          "fused": {
+            "slugs": [
+              "demo-cong-nghe-04",
+              "demo-cong-nghe-01",
+              "demo-cong-nghe-03",
+              "demo-cong-nghe-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.184900000000084
+          },
+          "strict": {
+            "slugs": ["demo-cong-nghe-04", "demo-cong-nghe-01", "demo-cong-nghe-03"],
+            "violations": 0,
+            "latencyMs": 4.181800000000067
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "I want to organize customer conversations before launching a B2B service",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "demo-kinh-doanh-04": 3,
+          "demo-kinh-doanh-10": 2,
+          "quang-nam": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.44010000000002947
+          },
+          "v15": {
+            "slugs": ["demo-kinh-doanh-05", "quang-nam"],
+            "violations": 0,
+            "latencyMs": 4.425199999999904
+          },
+          "aliases": {
+            "slugs": ["demo-kinh-doanh-05", "quang-nam"],
+            "violations": 0,
+            "latencyMs": 4.889299999999821
+          },
+          "balanced": {
+            "slugs": ["quang-nam"],
+            "violations": 0,
+            "latencyMs": 4.889300000000048
+          },
+          "fused": {
+            "slugs": ["quang-nam"],
+            "violations": 0,
+            "latencyMs": 4.8904999999999745
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.888599999999997
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Từ số liệu bán hàng làm biểu đồ trực quan giúp đội hiểu vấn đề",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-06": 3,
+          "bao-ngoc": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.26769999999987704
+          },
+          "v15": {
+            "slugs": ["demo-data-ai-06", "bao-ngoc", "minh-anh"],
+            "violations": 0,
+            "latencyMs": 4.248700000000099
+          },
+          "aliases": {
+            "slugs": ["demo-data-ai-06", "bao-ngoc", "minh-anh"],
+            "violations": 0,
+            "latencyMs": 4.586000000000013
+          },
+          "balanced": {
+            "slugs": ["bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 4.58620000000019
+          },
+          "fused": {
+            "slugs": ["bao-ngoc"],
+            "violations": 0,
+            "latencyMs": 4.587400000000116
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.585600000000113
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "What is a lightweight plan to learn interaction design on mobile?",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "demo-thiet-ke-03": 3,
+          "demo-thiet-ke-09": 3,
+          "duc-phuc": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-10",
+              "demo-thiet-ke-02"
+            ],
+            "violations": 0,
+            "latencyMs": 0.42029999999999745
+          },
+          "v15": {
+            "slugs": ["demo-thiet-ke-09", "demo-thiet-ke-03"],
+            "violations": 0,
+            "latencyMs": 4.117899999999963
+          },
+          "aliases": {
+            "slugs": ["demo-thiet-ke-09", "demo-thiet-ke-03"],
+            "violations": 0,
+            "latencyMs": 4.584699999999884
+          },
+          "balanced": {
+            "slugs": ["demo-thiet-ke-09", "demo-thiet-ke-03", "demo-thiet-ke-06"],
+            "violations": 0,
+            "latencyMs": 4.585100000000011
+          },
+          "fused": {
+            "slugs": ["demo-thiet-ke-03", "demo-thiet-ke-09", "demo-thiet-ke-06"],
+            "violations": 0,
+            "latencyMs": 4.587700000000041
+          },
+          "strict": {
+            "slugs": ["demo-thiet-ke-09", "demo-thiet-ke-03"],
+            "violations": 0,
+            "latencyMs": 4.585100000000011
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Tôi cần cách xử lý gạo nấu bị sống",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.5394999999998618
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.888400000000047
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.44199999999978
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.441499999999678
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.441699999999855
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.440699999999879
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Help me choose hiking shoes for a rainy trip",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.5281000000002223
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.694100000000162
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.210300000000188
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.209800000000087
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.210500000000138
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 9.20860000000016
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Khi nào nên bón phân cho vườn cam?",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.5375999999996566
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.930599999999913
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.453899999999976
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.453800000000001
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.4543999999998505
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.452399999999898
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "How do I tune a guitar by ear?",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.42029999999977
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.3969999999999345
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.888099999999895
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.888099999999895
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.888899999999921
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.887099999999919
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Có chỗ nào chỉ cách may rèm cửa không?",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.4252000000001317
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.956899999999905
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.421000000000049
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.4202999999999975
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.420900000000074
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.419399999999996
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Teach me how to clean a cast-iron pan",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.439999999999827
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.188600000000179
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.76220000000012
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.761700000000019
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.76279999999997
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.760500000000093
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Muốn hỏi lịch bóng đá tối nay",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.4946999999999662
+          },
+          "v15": {
+            "slugs": [
+              "demo-thiet-ke-09",
+              "demo-data-ai-10",
+              "demo-data-ai-03",
+              "demo-data-ai-04",
+              "demo-kinh-doanh-02"
+            ],
+            "violations": 0,
+            "latencyMs": 5.05359999999996
+          },
+          "aliases": {
+            "slugs": [
+              "demo-thiet-ke-09",
+              "demo-data-ai-10",
+              "demo-data-ai-03",
+              "demo-data-ai-04",
+              "demo-kinh-doanh-02"
+            ],
+            "violations": 0,
+            "latencyMs": 6.6133000000002085
+          },
+          "balanced": {
+            "slugs": ["demo-thiet-ke-09"],
+            "violations": 0,
+            "latencyMs": 6.611599999999953
+          },
+          "fused": {
+            "slugs": ["demo-thiet-ke-09"],
+            "violations": 0,
+            "latencyMs": 6.613700000000108
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.610699999999952
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Find help with painting a bedroom wall",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 2.458399999999756
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.054800000000114
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.613700000000108
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.613399999999956
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.614299999999957
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 8.612499999999955
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cần tư vấn Python trong một buổi 60 phút nhưng chỉ có hai ngày",
+        "filters": {
+          "category": "data-ai",
+          "duration": 60,
+          "days": 2
+        },
+        "relevance": {},
+        "eligible": 0,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.017800000000079308
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.021200000000135333
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.035000000000081855
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.035200000000259024
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.03710000000023683
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.035100000000284126
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "query": "Find an expert on market research for less than 100 dong",
+        "filters": {
+          "category": "marketing",
+          "maxPrice": 100,
+          "duration": 30
+        },
+        "relevance": {},
+        "eligible": 0,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.009299999999939246
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.009199999999964348
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.01630000000000109
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.016399999999748616
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.017799999999851934
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.016499999999723514
+          }
+        }
+      }
+    ],
+    "confirmationVi": [
+      {
+        "lang": "vi",
+        "query": "Tôi cần phản hồi thẳng vào hồ sơ thiết kế sản phẩm trước đợt tuyển",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "duc-phuc": 3,
+          "demo-thiet-ke-10": 2,
+          "hoang-long": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-04"
+            ],
+            "violations": 0,
+            "latencyMs": 0.280100000000175
+          },
+          "v15": {
+            "slugs": [
+              "duc-phuc",
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.410999999999831
+          },
+          "aliases": {
+            "slugs": [
+              "duc-phuc",
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.752299999999877
+          },
+          "balanced": {
+            "slugs": [
+              "duc-phuc",
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10"
+            ],
+            "violations": 0,
+            "latencyMs": 4.75240000000008
+          },
+          "fused": {
+            "slugs": [
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-06"
+            ],
+            "violations": 0,
+            "latencyMs": 4.7599999999997635
+          },
+          "strict": {
+            "slugs": [
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-07",
+              "demo-thiet-ke-10",
+              "demo-thiet-ke-04",
+              "demo-thiet-ke-06"
+            ],
+            "violations": 0,
+            "latencyMs": 4.755199999999832
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cách đặt tên sự kiện để đo được hành trình dùng tính năng mới",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-02": 3,
+          "demo-data-ai-01": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.27109999999993306
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.279999999999973
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.612999999999829
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.613399999999956
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.614499999999907
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.612999999999829
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Javascript nặng làm trang web tải chậm, muốn phân tích bottleneck",
+        "filters": {
+          "category": "cong-nghe"
+        },
+        "relevance": {
+          "demo-cong-nghe-08": 3,
+          "tuan-kiet": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["gia-huy", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 0.2760000000000673
+          },
+          "v15": {
+            "slugs": ["demo-cong-nghe-08", "tuan-kiet", "demo-cong-nghe-02"],
+            "violations": 0,
+            "latencyMs": 4.748700000000099
+          },
+          "aliases": {
+            "slugs": ["demo-cong-nghe-08", "tuan-kiet", "demo-cong-nghe-02"],
+            "violations": 0,
+            "latencyMs": 5.089999999999918
+          },
+          "balanced": {
+            "slugs": ["gia-huy", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 5.09010000000012
+          },
+          "fused": {
+            "slugs": ["tuan-kiet", "gia-huy"],
+            "violations": 0,
+            "latencyMs": 5.093200000000024
+          },
+          "strict": {
+            "slugs": ["tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 5.089700000000221
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Nhóm mới chưa rõ trách nhiệm từng bước, giúp phân công lại quy trình",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "demo-kinh-doanh-09": 3,
+          "khanh-toan": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2721999999998843
+          },
+          "v15": {
+            "slugs": ["demo-kinh-doanh-09", "khanh-toan"],
+            "violations": 0,
+            "latencyMs": 4.404399999999896
+          },
+          "aliases": {
+            "slugs": ["demo-kinh-doanh-09", "khanh-toan"],
+            "violations": 0,
+            "latencyMs": 4.743600000000015
+          },
+          "balanced": {
+            "slugs": ["khanh-toan"],
+            "violations": 0,
+            "latencyMs": 4.74330000000009
+          },
+          "fused": {
+            "slugs": ["khanh-toan"],
+            "violations": 0,
+            "latencyMs": 4.745599999999968
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.743099999999913
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Lập kế hoạch từ khóa cho blog trong quý đầu, ưu tiên bài có mục đích rõ",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "demo-marketing-01": 3,
+          "my-duyen": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2518999999999778
+          },
+          "v15": {
+            "slugs": ["my-duyen", "demo-marketing-08", "demo-marketing-02"],
+            "violations": 0,
+            "latencyMs": 4.985099999999875
+          },
+          "aliases": {
+            "slugs": ["my-duyen", "demo-marketing-08", "demo-marketing-02"],
+            "violations": 0,
+            "latencyMs": 5.324799999999868
+          },
+          "balanced": {
+            "slugs": ["my-duyen", "demo-marketing-02"],
+            "violations": 0,
+            "latencyMs": 5.324699999999893
+          },
+          "fused": {
+            "slugs": ["my-duyen", "demo-marketing-02"],
+            "violations": 0,
+            "latencyMs": 5.327499999999873
+          },
+          "strict": {
+            "slugs": ["my-duyen"],
+            "violations": 0,
+            "latencyMs": 5.324499999999716
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Chưa rõ thế mạnh, muốn một lộ trình ngắn để thử công việc mới",
+        "filters": {
+          "category": "nghe-nghiep"
+        },
+        "relevance": {
+          "phuong-thao": 3,
+          "demo-nghe-nghiep-04": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.30159999999978027
+          },
+          "v15": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07",
+              "demo-nghe-nghiep-03"
+            ],
+            "violations": 0,
+            "latencyMs": 4.540599999999813
+          },
+          "aliases": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07",
+              "demo-nghe-nghiep-03"
+            ],
+            "violations": 0,
+            "latencyMs": 4.900199999999586
+          },
+          "balanced": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-05",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-07",
+              "demo-nghe-nghiep-03"
+            ],
+            "violations": 0,
+            "latencyMs": 4.900399999999763
+          },
+          "fused": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-01",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-07"
+            ],
+            "violations": 0,
+            "latencyMs": 4.907299999999623
+          },
+          "strict": {
+            "slugs": [
+              "demo-nghe-nghiep-08",
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-01",
+              "demo-nghe-nghiep-03",
+              "demo-nghe-nghiep-07"
+            ],
+            "violations": 0,
+            "latencyMs": 4.903899999999567
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cần thiết kế research interview để hiểu vì sao khách bỏ giữa chừng",
+        "filters": {
+          "category": "thiet-ke"
+        },
+        "relevance": {
+          "hoang-long": 3,
+          "demo-thiet-ke-02": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-01",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-04"
+            ],
+            "violations": 0,
+            "latencyMs": 0.2703000000001339
+          },
+          "v15": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "hoang-long",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-05"
+            ],
+            "violations": 0,
+            "latencyMs": 4.292400000000043
+          },
+          "aliases": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "hoang-long",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-05"
+            ],
+            "violations": 0,
+            "latencyMs": 4.621600000000171
+          },
+          "balanced": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-05",
+              "demo-thiet-ke-03"
+            ],
+            "violations": 0,
+            "latencyMs": 4.6218000000003485
+          },
+          "fused": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-05"
+            ],
+            "violations": 0,
+            "latencyMs": 4.628500000000258
+          },
+          "strict": {
+            "slugs": [
+              "demo-thiet-ke-02",
+              "demo-thiet-ke-09",
+              "demo-thiet-ke-06",
+              "demo-thiet-ke-03",
+              "demo-thiet-ke-05"
+            ],
+            "violations": 0,
+            "latencyMs": 4.624400000000378
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Xem giup minh cach kiem tra schema khi nhap du lieu",
+        "filters": {
+          "category": "data-ai"
+        },
+        "relevance": {
+          "demo-data-ai-08": 3,
+          "demo-data-ai-03": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2919000000001688
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.211099999999988
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.517000000000053
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.517000000000053
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.518499999999904
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.5168999999998505
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Đội bán hàng muốn thử gói đăng ký mới cho doanh nghiệp nhỏ",
+        "filters": {
+          "category": "kinh-doanh"
+        },
+        "relevance": {
+          "demo-kinh-doanh-01": 3,
+          "demo-kinh-doanh-05": 3
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.2661000000000513
+          },
+          "v15": {
+            "slugs": [
+              "demo-kinh-doanh-04",
+              "demo-kinh-doanh-01",
+              "demo-kinh-doanh-05",
+              "demo-kinh-doanh-02",
+              "quang-nam"
+            ],
+            "violations": 0,
+            "latencyMs": 4.338500000000067
+          },
+          "aliases": {
+            "slugs": [
+              "demo-kinh-doanh-04",
+              "demo-kinh-doanh-01",
+              "demo-kinh-doanh-05",
+              "demo-kinh-doanh-02",
+              "quang-nam"
+            ],
+            "violations": 0,
+            "latencyMs": 4.681700000000092
+          },
+          "balanced": {
+            "slugs": ["demo-kinh-doanh-01", "demo-kinh-doanh-05"],
+            "violations": 0,
+            "latencyMs": 4.681600000000117
+          },
+          "fused": {
+            "slugs": ["demo-kinh-doanh-01", "demo-kinh-doanh-05"],
+            "violations": 0,
+            "latencyMs": 4.68509999999992
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.681300000000192
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Hướng dẫn làm content email cho khách vừa dừng sử dụng dịch vụ",
+        "filters": {
+          "category": "marketing"
+        },
+        "relevance": {
+          "demo-marketing-05": 3,
+          "demo-marketing-02": 2
+        },
+        "eligible": 12,
+        "runs": {
+          "keyword": {
+            "slugs": ["my-duyen"],
+            "violations": 0,
+            "latencyMs": 0.2510000000002037
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.318100000000186
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.638500000000477
+          },
+          "balanced": {
+            "slugs": ["my-duyen"],
+            "violations": 0,
+            "latencyMs": 4.639600000000428
+          },
+          "fused": {
+            "slugs": ["my-duyen"],
+            "violations": 0,
+            "latencyMs": 4.641700000000355
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 4.638300000000527
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Cần cách chỉnh phanh xe máy",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.5480999999999767
+          },
+          "v15": {
+            "slugs": ["demo-data-ai-09", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 4.759599999999864
+          },
+          "aliases": {
+            "slugs": ["demo-data-ai-09", "tuan-kiet"],
+            "violations": 0,
+            "latencyMs": 6.283199999999852
+          },
+          "balanced": {
+            "slugs": ["demo-data-ai-09"],
+            "violations": 0,
+            "latencyMs": 6.282799999999952
+          },
+          "fused": {
+            "slugs": ["demo-data-ai-09"],
+            "violations": 0,
+            "latencyMs": 6.286799999999857
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.282400000000052
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Nên đặt chậu cây sen đá ở góc nào trong nhà?",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.5299999999999727
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.891500000000178
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.50180000000023
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.500700000000279
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.50200000000018
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 7.4996000000001
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Chỉ tôi đọc bản đồ sao ban đêm",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.4479999999998654
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.1426000000001295
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.686500000000024
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.685699999999997
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.686999999999898
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.68509999999992
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Hướng dẫn nấu nước dùng phở bò",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.5047000000001844
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 5.299800000000232
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.89180000000033
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.891000000000304
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.892300000000205
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.8899000000003525
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Tìm người hướng dẫn nuôi cá trong hồ nhỏ",
+        "filters": {},
+        "relevance": {},
+        "eligible": 72,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 1.513400000000047
+          },
+          "v15": {
+            "slugs": [
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-01",
+              "ha-linh",
+              "demo-thiet-ke-06",
+              "demo-nghe-nghiep-06"
+            ],
+            "violations": 0,
+            "latencyMs": 5.151700000000119
+          },
+          "aliases": {
+            "slugs": [
+              "demo-nghe-nghiep-04",
+              "demo-nghe-nghiep-01",
+              "ha-linh",
+              "demo-thiet-ke-06",
+              "demo-nghe-nghiep-06"
+            ],
+            "violations": 0,
+            "latencyMs": 6.713100000000168
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.7116000000000895
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.711999999999989
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 6.710000000000036
+          }
+        }
+      },
+      {
+        "lang": "vi",
+        "query": "Muốn học kỹ năng giao tiếp trong 60 phút trong hai ngày",
+        "filters": {
+          "category": "nghe-nghiep",
+          "duration": 60,
+          "days": 2
+        },
+        "relevance": {},
+        "eligible": 0,
+        "runs": {
+          "keyword": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.012199999999893407
+          },
+          "v15": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.012899999999945067
+          },
+          "aliases": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.024499999999989086
+          },
+          "balanced": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.02450000000021646
+          },
+          "fused": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.024600000000191358
+          },
+          "strict": {
+            "slugs": [],
+            "violations": 0,
+            "latencyMs": 0.024599999999963984
+          }
+        }
+      }
+    ]
+  }
+}

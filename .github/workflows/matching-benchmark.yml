@@ -8,6 +8,8 @@ on:
       - "fixtures/matching/release-queries.json"
       - "fixtures/matching/v14-*.json"
       - "fixtures/matching/v15-index-en.json"
+      - "fixtures/matching/v20-*.json"
+      - "src/lib/ranking-v20.ts"
       - "src/lib/catalog-language.ts"
       - "src/lib/messages-en.ts"
       - "src/lib/i18n.ts"
@@ -51,6 +53,15 @@ jobs:
           npm run matching:snapshot -- --english
           node scripts/verify-matching-index.mjs fixtures/matching/v15-index-en.json
       - run: npm run matching:v14
+      - name: Verify the v2.0 bilingual ranking evaluation
+        run: |
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate-matching-v20.mjs
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const x=JSON.parse(fs.readFileSync(".matching-local/v20-results.json")); for (const summaries of Object.values(x.summaries)) for (const row of Object.values(summaries)) assert.equal(row.violations,0); console.log("Zero observed constraint violations");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-v20
+          path: .matching-local/v20-results.json
+          include-hidden-files: true
       - uses: actions/upload-artifact@v4
         with:
           name: matching-v14

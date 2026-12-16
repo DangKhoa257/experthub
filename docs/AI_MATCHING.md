@@ -1,5 +1,24 @@
 # Expert matching
 
+## v2.0 ranking experiments
+
+The frozen v1.4 and v1.5 records remain intact. This cohort contains 12 tuning queries, 34 independent bilingual evaluation queries (24 positive and 10 negative), and a second 16-query Vietnamese confirmation set. Labels rank fictional profile relevance from 1 to 3. Service price, duration, category and the seeded availability window must agree before any method can score candidates. English uses the existing English index and Vietnamese uses the original index. Reproduce with the pinned Node and model, then run `node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/evaluate-matching-v20.mjs`. [Inputs](../fixtures/matching/v20-queries.json) · [Confirmation cases](../fixtures/matching/v20-confirm-vi.json) · [Raw per-query results](../fixtures/matching/v20-results.json)
+
+| 34-query held-out cohort | Recall@5 | MRR@5 | nDCG@5 | Negative queries with results | Constraint violations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Existing keyword | 0.1667 | 0.2292 | 0.1804 | 0/10 | 0 |
+| Existing v1.5 hosted E5 | 0.3958 | 0.4583 | 0.3973 | 1/10 | 0 |
+| Domain synonyms with existing fusion | 0.5069 | 0.5972 | 0.5040 | 1/10 | 0 |
+| Synonyms with higher cosine weight | 0.4167 | 0.5639 | 0.4196 | 1/10 | 0 |
+| Synonyms with gated reciprocal-rank fusion | 0.4167 | 0.5313 | 0.3978 | 1/10 | 0 |
+| Conservative reciprocal-rank gate | 0.3194 | 0.4063 | 0.3174 | 0/10 | 0 |
+
+The tuning rule selected gated reciprocal-rank fusion based on nDCG with no additional negative matches. The aggregate gain was small, English nDCG decreased from 0.3758 to 0.3581, and Vietnamese confirmation recall fell from 0.5667 to 0.3833 with nDCG from 0.5318 to 0.3984. The wider gate reduced negative matches on the Vietnamese confirmation set from two to one at the expense of missed relevant experts. Synonyms alone led the initial holdout and tied the baseline on confirmation. Adopting that policy based on the initial holdout would turn that split into tuning data. The v2.0 app therefore keeps the verified v1.5 hosted ranking and keyword fallback.
+
+One failure mode is vocabulary mismatch between a natural-language goal and the short skill tags. Phrase aliases like keyboard navigation to accessibility can improve lexical evidence. Another is abstention on relevant candidates with weak lexical hits. A stronger gate can reject irrelevant requests but also remove credible paraphrases. Domain aliases cover only the documented phrases, synthetic labels are small, and the benchmark excludes enterprise traffic and human relevance judgments.
+
+Existing live telemetry puts v1.5 cold initialization at 3.68 seconds within 5.25 seconds end to end. The first recommendation request still uses the same model, payload deadline and instance limits. Rankings and ordinary landing visits do not download model weights in the browser. Keep warm-up traffic disabled. The local v2.0 script measures model initialization and latency separately from Supabase and Vercel.
+
 ## v1.5.0 production verification
 
 The approved build `8fa803b` serves both E5 indexes on the production domain. The API returned real Supabase catalog IDs and unreserved slots. English analytics and Vietnamese SQL requests ranked Bảo Ngọc first, and an English prototype request included Đức Phúc. Returned services met the requested category, maximum price, duration and seven-day availability horizon. An unrelated baking request and impossible constraints returned no cards. Browser tests on the production domain injected HTTP 429 and 503 to verify the visible keyword fallback. [Live matching](https://experthub-three.vercel.app/en/experts?mode=match)

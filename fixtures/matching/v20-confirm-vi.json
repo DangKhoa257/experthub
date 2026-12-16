@@ -1,0 +1,73 @@
+[
+  [
+    "vi",
+    "Tôi cần phản hồi thẳng vào hồ sơ thiết kế sản phẩm trước đợt tuyển",
+    { "category": "thiet-ke" },
+    { "duc-phuc": 3, "demo-thiet-ke-10": 2, "hoang-long": 2 }
+  ],
+  [
+    "vi",
+    "Cách đặt tên sự kiện để đo được hành trình dùng tính năng mới",
+    { "category": "data-ai" },
+    { "demo-data-ai-02": 3, "demo-data-ai-01": 2 }
+  ],
+  [
+    "vi",
+    "Javascript nặng làm trang web tải chậm, muốn phân tích bottleneck",
+    { "category": "cong-nghe" },
+    { "demo-cong-nghe-08": 3, "tuan-kiet": 3 }
+  ],
+  [
+    "vi",
+    "Nhóm mới chưa rõ trách nhiệm từng bước, giúp phân công lại quy trình",
+    { "category": "kinh-doanh" },
+    { "demo-kinh-doanh-09": 3, "khanh-toan": 3 }
+  ],
+  [
+    "vi",
+    "Lập kế hoạch từ khóa cho blog trong quý đầu, ưu tiên bài có mục đích rõ",
+    { "category": "marketing" },
+    { "demo-marketing-01": 3, "my-duyen": 3 }
+  ],
+  [
+    "vi",
+    "Chưa rõ thế mạnh, muốn một lộ trình ngắn để thử công việc mới",
+    { "category": "nghe-nghiep" },
+    { "phuong-thao": 3, "demo-nghe-nghiep-04": 3 }
+  ],
+  [
+    "vi",
+    "Cần thiết kế research interview để hiểu vì sao khách bỏ giữa chừng",
+    { "category": "thiet-ke" },
+    { "hoang-long": 3, "demo-thiet-ke-02": 3 }
+  ],
+  [
+    "vi",
+    "Xem giup minh cach kiem tra schema khi nhap du lieu",
+    { "category": "data-ai" },
+    { "demo-data-ai-08": 3, "demo-data-ai-03": 2 }
+  ],
+  [
+    "vi",
+    "Đội bán hàng muốn thử gói đăng ký mới cho doanh nghiệp nhỏ",
+    { "category": "kinh-doanh" },
+    { "demo-kinh-doanh-01": 3, "demo-kinh-doanh-05": 3 }
+  ],
+  [
+    "vi",
+    "Hướng dẫn làm content email cho khách vừa dừng sử dụng dịch vụ",
+    { "category": "marketing" },
+    { "demo-marketing-05": 3, "demo-marketing-02": 2 }
+  ],
+  ["vi", "Cần cách chỉnh phanh xe máy", {}, {}],
+  ["vi", "Nên đặt chậu cây sen đá ở góc nào trong nhà?", {}, {}],
+  ["vi", "Chỉ tôi đọc bản đồ sao ban đêm", {}, {}],
+  ["vi", "Hướng dẫn nấu nước dùng phở bò", {}, {}],
+  ["vi", "Tìm người hướng dẫn nuôi cá trong hồ nhỏ", {}, {}],
+  [
+    "vi",
+    "Muốn học kỹ năng giao tiếp trong 60 phút trong hai ngày",
+    { "category": "nghe-nghiep", "duration": 60, "days": 2 },
+    {}
+  ]
+]

@@ -1,0 +1,222 @@
+{
+  "tuning": [
+    [
+      "vi",
+      "Muốn rà lại cách thu thập phản hồi người dùng trước khi vẽ giao diện",
+      { "category": "thiet-ke" },
+      { "hoang-long": 3, "demo-thiet-ke-02": 2 }
+    ],
+    [
+      "en",
+      "Help me build a repeatable data cleaning checklist",
+      { "category": "data-ai" },
+      { "demo-data-ai-08": 3, "demo-data-ai-03": 2 }
+    ],
+    [
+      "vi",
+      "Tôi cần sắp xếp lại quy trình giữa các nhóm sau khi tuyển thêm người",
+      { "category": "kinh-doanh" },
+      { "khanh-toan": 3, "demo-kinh-doanh-09": 2 }
+    ],
+    [
+      "en",
+      "Which measures should I use for a paid launch campaign?",
+      { "category": "marketing" },
+      { "demo-marketing-09": 3, "demo-marketing-04": 2 }
+    ],
+    [
+      "vi",
+      "Tôi muốn tập thương lượng mức lương khi nhận offer",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-05": 3, "ha-linh": 1 }
+    ],
+    [
+      "en",
+      "I'd like to review my React code and improve component performance",
+      { "category": "cong-nghe" },
+      { "tuan-kiet": 3, "demo-cong-nghe-08": 2 }
+    ],
+    ["vi", "Giúp tôi tìm lỗi phát âm tiếng Nhật", {}, {}],
+    ["en", "What is the recipe for a perfect croissant?", {}, {}],
+    ["vi", "Tìm người dạy sửa dây điện trong nhà", {}, {}],
+    ["en", "I need advice on how to service my bicycle brakes", {}, {}],
+    [
+      "en",
+      "Can we talk about UX research for less than 1 VND?",
+      { "category": "thiet-ke", "maxPrice": 1 },
+      {}
+    ],
+    [
+      "vi",
+      "Chuẩn bị bảng tính dự báo theo tuần",
+      { "category": "data-ai" },
+      { "demo-data-ai-10": 3, "demo-data-ai-05": 2 }
+    ]
+  ],
+  "heldOut": [
+    [
+      "vi",
+      "Tôi muốn soát bộ kỹ năng để tìm việc sau vài năm tạm nghỉ",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-08": 3, "ha-linh": 2, "phuong-thao": 2 }
+    ],
+    [
+      "en",
+      "My internal data pipeline needs a clearer architecture and dependable checks",
+      { "category": "data-ai" },
+      { "demo-data-ai-03": 3, "demo-data-ai-08": 2 }
+    ],
+    [
+      "vi",
+      "Mình muốn cải thiện chỉ số tải trang trên thiết bị yếu",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-08": 3, "tuan-kiet": 2 }
+    ],
+    [
+      "en",
+      "I want to map how customers move between online and in-person support",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-06": 3, "demo-thiet-ke-02": 2 }
+    ],
+    [
+      "vi",
+      "Soát lỗi trải nghiệm bàn phím trước khi giao bản web",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-09": 3, "demo-cong-nghe-03": 2 }
+    ],
+    [
+      "en",
+      "Turn my brand promise into a small test for a new audience",
+      { "category": "marketing" },
+      { "thanh-vy": 3, "demo-marketing-03": 3, "demo-marketing-07": 2 }
+    ],
+    [
+      "vi",
+      "Cần kiểm tra thực tế người dùng có hoàn thành được form thanh toán",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-08": 3, "demo-thiet-ke-02": 2 }
+    ],
+    [
+      "en",
+      "Can someone help me prepare a short talk for a company meeting?",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-07": 3 }
+    ],
+    [
+      "vi",
+      "minh muon tu dong lam bao cao dang lap tay hang tuan",
+      { "category": "data-ai" },
+      { "demo-data-ai-09": 3, "demo-data-ai-01": 2 }
+    ],
+    [
+      "en",
+      "We need a better way to estimate monthly demand from historical trends",
+      { "category": "data-ai" },
+      { "demo-data-ai-10": 3, "demo-data-ai-05": 2 }
+    ],
+    [
+      "vi",
+      "Muốn bớt phụ thuộc vào traffic trả phí và viết nội dung tìm kiếm",
+      { "category": "marketing" },
+      { "my-duyen": 3, "demo-marketing-01": 3, "demo-marketing-02": 2 }
+    ],
+    [
+      "en",
+      "A small team wants to define who owns each step of an internal workflow",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-09": 3, "khanh-toan": 3, "demo-kinh-doanh-03": 2 }
+    ],
+    [
+      "vi",
+      "Cho mình góp ý cách kể câu chuyện trong case study thiết kế",
+      { "category": "thiet-ke" },
+      { "hoang-long": 3, "demo-thiet-ke-10": 3, "duc-phuc": 2 }
+    ],
+    [
+      "en",
+      "I'd like a clean HTTP contract and clearer API paths for an app",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-06": 3, "demo-cong-nghe-02": 2 }
+    ],
+    [
+      "vi",
+      "Thử làm chiến dịch nuôi dưỡng khách cũ qua bản tin",
+      { "category": "marketing" },
+      { "demo-marketing-05": 3, "demo-marketing-02": 2 }
+    ],
+    [
+      "en",
+      "Practice interviewing and tighten my résumé before a career pivot",
+      { "category": "nghe-nghiep" },
+      { "ha-linh": 3, "phuong-thao": 3, "demo-nghe-nghiep-02": 2 }
+    ],
+    [
+      "vi",
+      "Làm sao chọn giá gói phần mềm cho khách doanh nghiệp?",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-01": 3, "demo-kinh-doanh-05": 2 }
+    ],
+    [
+      "en",
+      "Plan a starter Python project to transition into data analysis",
+      { "category": "data-ai", "maxPrice": 450000, "duration": 30, "days": 7 },
+      { "minh-anh": 3, "bao-ngoc": 2 }
+    ],
+    [
+      "vi",
+      "SQL dashboard, cần góp ý trong nửa tiếng dưới 400k",
+      { "category": "data-ai", "maxPrice": 400000, "duration": 30, "days": 7 },
+      { "bao-ngoc": 3 }
+    ],
+    [
+      "en",
+      "Build reusable design tokens and shared components for our app",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-04": 3, "duc-phuc": 2 }
+    ],
+    [
+      "vi",
+      "Kiểm tra quy trình CI/CD khi triển khai mỗi ngày",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-04": 3, "demo-cong-nghe-03": 2 }
+    ],
+    [
+      "en",
+      "I want to organize customer conversations before launching a B2B service",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-04": 3, "demo-kinh-doanh-10": 2, "quang-nam": 2 }
+    ],
+    [
+      "vi",
+      "Từ số liệu bán hàng làm biểu đồ trực quan giúp đội hiểu vấn đề",
+      { "category": "data-ai" },
+      { "demo-data-ai-06": 3, "bao-ngoc": 2 }
+    ],
+    [
+      "en",
+      "What is a lightweight plan to learn interaction design on mobile?",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-03": 3, "demo-thiet-ke-09": 3, "duc-phuc": 2 }
+    ],
+    ["vi", "Tôi cần cách xử lý gạo nấu bị sống", {}, {}],
+    ["en", "Help me choose hiking shoes for a rainy trip", {}, {}],
+    ["vi", "Khi nào nên bón phân cho vườn cam?", {}, {}],
+    ["en", "How do I tune a guitar by ear?", {}, {}],
+    ["vi", "Có chỗ nào chỉ cách may rèm cửa không?", {}, {}],
+    ["en", "Teach me how to clean a cast-iron pan", {}, {}],
+    ["vi", "Muốn hỏi lịch bóng đá tối nay", {}, {}],
+    ["en", "Find help with painting a bedroom wall", {}, {}],
+    [
+      "vi",
+      "Cần tư vấn Python trong một buổi 60 phút nhưng chỉ có hai ngày",
+      { "category": "data-ai", "duration": 60, "days": 2 },
+      {}
+    ],
+    [
+      "en",
+      "Find an expert on market research for less than 100 dong",
+      { "category": "marketing", "maxPrice": 100, "duration": 30 },
+      {}
+    ]
+  ]
+}
