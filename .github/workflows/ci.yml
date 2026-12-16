@@ -17,6 +17,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
@@ -49,7 +50,7 @@ jobs:
           name: database-types
           path: src/lib/supabase/database.types.ts
       - run: npx playwright install --with-deps chromium
-      - name: Test authentication, booking and dashboards on the local stack
+      - name: Test P0 workflows on the local stack
         shell: bash
         run: |
           eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|ANON_KEY)=')"
@@ -63,10 +64,30 @@ jobs:
             sed -E 's/token_hash=[^ &]+/token_hash=[redacted]/g' "$RUNNER_TEMP/experthub-server.log" | tail -50
             exit 1
           fi
+          export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
+          mkdir -p test-results/performance
+          for entry in "landing:/" "catalog:/experts" "profile:/experts/bao-ngoc"; do
+            route="${entry#*:}"
+            name="${entry%%:*}"
+            npm exec --yes --package=lighthouse@13.8.0 -- lighthouse "http://localhost:3000$route" \
+              --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility \
+              --output=json --output-path="test-results/performance/$name.json" --quiet
+          done
+          node scripts/report-performance.mjs test-results/performance
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dashboard-screenshots
           path: test-results/**/dashboard-*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-screenshots
+          path: test-results/**/release-*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-performance
+          path: test-results/performance/
       - name: Verify committed database types
         run: git diff --exit-code -- src/lib/supabase/database.types.ts

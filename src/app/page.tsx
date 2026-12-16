@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { categories, money } from "@/lib/experts";
-import { loadCatalog } from "@/lib/supabase/catalog";
+import { loadFeaturedExperts } from "@/lib/supabase/catalog";
 import { ExpertCard } from "@/components/expert-card";
 import { SearchForm } from "@/components/search-form";
 import { Benefits } from "@/components/benefits";
 import { SiteIcon } from "@/components/site-icon";
 import { ExpertPortrait } from "@/components/expert-portrait";
 export default async function Home() {
-  const experts = await loadCatalog();
+  const experts = await loadFeaturedExperts();
   const featured = ["minh-anh", "thanh-vy", "quang-nam"].flatMap((slug) => {
     const expert = experts.find((item) => item.slug === slug);
     return expert ? [expert] : [];

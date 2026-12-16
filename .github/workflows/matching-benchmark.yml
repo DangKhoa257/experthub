@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "fixtures/matching/queries.json"
+      - "fixtures/matching/release-queries.json"
+      - "src/lib/matching.ts"
       - "scripts/*matching*.mjs"
       - ".github/workflows/matching-benchmark.yml"
 
@@ -26,7 +28,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: matching-benchmark
-          path: fixtures/matching/results.json
+          path: .matching-local/release-results.json
+          include-hidden-files: true
       - uses: supabase/setup-cli@v1
         with:
           version: "3.6.0"

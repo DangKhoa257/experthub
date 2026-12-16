@@ -26,11 +26,22 @@ export function eligibleMatches(
   return filterCatalog(experts, { ...filters, query: undefined, sort: "default" }, slots);
 }
 
-export type Match = { expert: CatalogExpert; tags: string[]; lexical: number };
+export type Match = {
+  expert: CatalogExpert;
+  tags: string[];
+  lexical: number;
+  hasEvidence: boolean;
+};
 
 export function scoreMatches(query: string, eligible: CatalogExpert[]): Match[] {
   const terms = tokens(query);
   if (!terms.length) return [];
+  const tagTerms = new Set(
+    terms.filter((term) => term !== "ai" || terms.length === 1 || /\bAI\b/.test(query)),
+  );
+  const normalizedQuery = ` ${normalize(query)
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()} `;
   const fields = eligible.map((expert) => ({
     expert,
     fields: [expert.name, expert.role, ...expert.tags].map((text) => new Set(tokens(text))),
@@ -42,15 +53,34 @@ export function scoreMatches(query: string, eligible: CatalogExpert[]): Match[] 
         .length,
   );
   return fields.flatMap(({ expert, fields, body }) => {
+    let fieldHits = 0;
     const lexical = terms.reduce((total, term, index) => {
       const weight = Math.log(1 + (eligible.length + 1) / (counts[index] + 1));
-      const signal = fields.some((field) => field.has(term)) ? 1 : body.has(term) ? 0.25 : 0;
+      const inField = fields.some((field) => field.has(term));
+      if (inField && tagTerms.has(term)) fieldHits++;
+      const signal = inField ? 1 : body.has(term) ? 0.25 : 0;
       return total + weight * signal;
     }, 0);
+    const exactSkill = expert.tags.some((tag) => {
+      const phrase = tokens(tag).filter((term) => tagTerms.has(term));
+      if (phrase.length === 1) return normalize(tag).trim() === phrase[0];
+      return (
+        phrase.length > 1 &&
+        normalizedQuery.includes(
+          ` ${normalize(tag)
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim()} `,
+        )
+      );
+    });
     return [
       {
         expert,
         lexical,
+        hasEvidence:
+          fieldHits >= Math.max(2, Math.ceil(tagTerms.size * 0.4)) ||
+          (terms.length === 1 && fieldHits === 1) ||
+          exactSkill,
         tags: expert.tags.filter((tag) => tokens(tag).some((term) => terms.includes(term))),
       },
     ];
@@ -62,12 +92,19 @@ export function rankMatches(
   semantic?: ReadonlyMap<string, number>,
   weight = 0,
   threshold = 0.78,
+  requireEvidence = true,
 ): Match[] {
   const peak = Math.max(1, ...rows.map(({ lexical }) => lexical));
   return rows
     .flatMap((row) => {
       const cosine = semantic?.get(row.expert.slug);
       if (row.lexical === 0 && (cosine === undefined || cosine < threshold)) return [];
+      if (
+        requireEvidence &&
+        !row.hasEvidence &&
+        (cosine === undefined || cosine < threshold + 0.04)
+      )
+        return [];
       return [{ ...row, score: ((1 - weight) * row.lexical) / peak + weight * (cosine ?? 0) }];
     })
     .sort((a, b) => b.score - a.score || (a.expert.slug < b.expert.slug ? -1 : 1))

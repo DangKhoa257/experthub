@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { checkoutPath, vietnamDay, vietnamDayLabel, vietnamTime } from "@/lib/booking";
 import { money } from "@/lib/experts";
-import { loadAvailability, loadCatalog } from "@/lib/supabase/catalog";
+import { loadAvailability, loadExpert } from "@/lib/supabase/catalog";
 
 export default async function Calendar({
   params,
@@ -13,7 +13,7 @@ export default async function Calendar({
 }) {
   const { slug } = await params;
   const query = await searchParams;
-  const expert = (await loadCatalog()).find((item) => item.slug === slug);
+  const expert = await loadExpert(slug);
   if (!expert?.id) notFound();
   const service = expert.services.find((item) => item.id === query.service) ?? expert.services[0];
   const slots = (await loadAvailability(expert.id)).filter(
@@ -35,7 +35,9 @@ export default async function Calendar({
         <p className="notice" role="status">
           {query.status === "overlap"
             ? "Lịch này trùng với một lịch hẹn của bạn."
-            : "Chưa đặt được lịch. Hãy chọn lại dịch vụ hoặc khung giờ."}
+            : query.status === "limit"
+              ? "Bạn đã đạt giới hạn đặt lịch demo: tối đa 3 lịch đang hoạt động và 12 lượt đặt trong 24 giờ. Bạn có thể quản lý lịch hiện có trong Lịch hẹn của tôi."
+              : "Chưa đặt được lịch. Hãy chọn lại dịch vụ hoặc khung giờ."}
         </p>
       )}
       <div className="detail-layout">

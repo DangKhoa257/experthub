@@ -9,6 +9,9 @@ import { filterCatalog } from "../src/lib/catalog-filters.ts";
 const fixture = JSON.parse(
   readFileSync(new URL("../fixtures/matching/queries.json", import.meta.url)),
 );
+const release = JSON.parse(
+  readFileSync(new URL("../fixtures/matching/release-queries.json", import.meta.url)),
+);
 const corpus = rows.map((expert) => ({
   ...expert,
   id: expert.slug,
@@ -53,6 +56,9 @@ async function prepare(set) {
     const eligible = eligibleMatches(corpus, filters, slots);
     const scored = scoreMatches(query, eligible);
     const lexical = rankMatches(scored).map(({ expert }) => expert.slug);
+    const previousLexical = rankMatches(scored, undefined, 0, 0.8, false).map(
+      ({ expert }) => expert.slug,
+    );
     const lexicalMs = performance.now() - lexicalStart;
     for (const slug of Object.keys(labels)) {
       if (!eligible.some((expert) => expert.slug === slug))
@@ -71,6 +77,7 @@ async function prepare(set) {
       cosine,
       baseline,
       lexical,
+      previousLexical,
       baselineMs,
       lexicalMs,
       semanticMs,
@@ -84,21 +91,23 @@ function evaluate(cases, method, weight = 0, threshold = 0.78) {
     const start = performance.now();
     const { scored, cosine, labels, filters, slots } = item;
     const semantic = method === "semantic";
+    const lexical = method === "lexical" || method === "previousLexical";
     const ranked =
       method === "baseline"
         ? item.baseline
-        : method === "lexical"
-          ? item.lexical
+        : lexical
+          ? item[method]
           : rankMatches(
-              semantic ? scored.map((row) => ({ ...row, lexical: 0 })) : scored,
+              semantic ? scored.map((row) => ({ ...row, lexical: 0, hasEvidence: false })) : scored,
               cosine,
               weight,
               threshold,
+              method === "hybrid",
             ).map(({ expert }) => expert.slug);
     const ms =
       method === "baseline"
         ? item.baselineMs
-        : method === "lexical"
+        : lexical
           ? item.lexicalMs
           : item.lexicalMs + item.semanticMs + performance.now() - start;
     const expected = Object.values(labels);
@@ -173,6 +182,7 @@ trials.sort(
 );
 const { weight, threshold } = trials[0];
 const heldOut = await prepare(fixture.heldOut);
+const releaseCases = await prepare(release.heldOut);
 const result = {
   model: modelVersion,
   evaluatedAt: new Date().toISOString(),
@@ -197,9 +207,15 @@ const result = {
     semantic: evaluate(heldOut, "semantic", 1, threshold),
     hybrid: evaluate(heldOut, "hybrid", weight, threshold),
   },
+  release: {
+    previousLexical: evaluate(releaseCases, "previousLexical"),
+    lexical: evaluate(releaseCases, "lexical"),
+    previousHybrid: evaluate(releaseCases, "previousHybrid", 0.25, 0.8),
+    hybrid: evaluate(releaseCases, "hybrid", 0.25, 0.8),
+  },
 };
 writeFileSync(
-  new URL("../fixtures/matching/results.json", import.meta.url),
+  new URL("../.matching-local/release-results.json", import.meta.url),
   JSON.stringify(result, null, 2) + "\n",
 );
 console.log(
@@ -209,6 +225,9 @@ console.log(
       trials: undefined,
       heldOut: Object.fromEntries(
         Object.entries(result.heldOut).map(([name, x]) => [name, x.metrics]),
+      ),
+      release: Object.fromEntries(
+        Object.entries(result.release).map(([name, entry]) => [name, entry.metrics]),
       ),
     },
     null,

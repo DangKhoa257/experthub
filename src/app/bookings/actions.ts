@@ -14,7 +14,7 @@ export async function reserve(slug: string, service: string, slot: string, key: 
   });
   if (error || !data)
     redirect(
-      `/book/${slug}?service=${service}&status=${error?.code === "23P01" ? "overlap" : "unavailable"}`,
+      `/book/${slug}?service=${service}&status=${error?.message === "demo_booking_limit" ? "limit" : error?.code === "23P01" ? "overlap" : "unavailable"}`,
     );
   redirect(`/bookings/${data}?status=reserved`);
 }

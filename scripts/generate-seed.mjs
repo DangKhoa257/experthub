@@ -149,15 +149,6 @@ from inserted e join seed s on s.slug = e.slug cross join lateral (values
   ('Góp ý chuyên sâu', 'Xem ví dụ của bạn và xây dựng kế hoạch hành động.', 60, s.price + 180000)
 ) service(title, description, duration, price);
 
--- Stable schedule pattern anchored to the local seed date in Vietnam.
-with schedule as (
-  select e.id, ((current_timestamp at time zone 'Asia/Ho_Chi_Minh')::date + d.day + time '09:00')
-    at time zone 'Asia/Ho_Chi_Minh' as starts_at, d.duration
-  from public.experts e cross join (values ${seedSchedule.map((pair) => `(${pair.join(", ")})`).join(", ")}) d(day, duration)
-  where e.is_demo and e.owner_id is null
-)
-insert into public.slots (expert_id, starts_at, ends_at)
-select id, starts_at, starts_at + make_interval(mins => duration) from schedule
-on conflict do nothing;
+select private.refresh_demo_availability();
 `,
   );

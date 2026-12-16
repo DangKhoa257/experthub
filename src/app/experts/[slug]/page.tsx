@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { categories, experts, money } from "@/lib/experts";
 import { ExpertPortrait } from "@/components/expert-portrait";
 import { appointment } from "@/lib/booking";
-import { loadAvailability, loadCatalog, loadReviews } from "@/lib/supabase/catalog";
+import { loadAvailability, loadExpert, loadReviews } from "@/lib/supabase/catalog";
 export function generateStaticParams() {
   return experts.map(({ slug }) => ({ slug }));
 }
 export default async function ExpertDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const expert = (await loadCatalog()).find((item) => item.slug === slug);
+  const expert = await loadExpert(slug);
   if (!expert) notFound();
   const category = categories.find((item) => item.slug === expert.category);
   const [slots, reviews] = await Promise.all([loadAvailability(expert.id), loadReviews(expert.id)]);

@@ -11,7 +11,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="vi" data-scroll-behavior="smooth">
       <body>
+        <a className="skip-link" href="#main-content">
+          Chuyển đến nội dung chính
+        </a>
         <SiteHeader />
+        <span id="main-content" tabIndex={-1} />
         {children}
         <SiteFooter />
       </body>

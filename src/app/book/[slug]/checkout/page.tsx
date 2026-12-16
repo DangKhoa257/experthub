@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { appointment, checkoutPath, uuid } from "@/lib/booking";
 import { money } from "@/lib/experts";
 import { requireAccount } from "@/lib/supabase/account";
-import { loadAvailability, loadCatalog } from "@/lib/supabase/catalog";
+import { loadAvailability, loadExpert } from "@/lib/supabase/catalog";
 import { currentUser } from "@/lib/supabase/server";
 import { reserve } from "@/app/bookings/actions";
 
@@ -18,7 +18,7 @@ export default async function Checkout({
   const { slug } = await params;
   const { service: serviceId, slot: slotId } = await searchParams;
   if (!uuid(serviceId) || !uuid(slotId)) notFound();
-  const expert = (await loadCatalog()).find((item) => item.slug === slug);
+  const expert = await loadExpert(slug);
   const service = expert?.services.find((item) => item.id === serviceId);
   if (!expert?.id || !service) notFound();
   const back = `/book/${slug}?service=${service.id}`;

@@ -2270,3 +2270,20 @@ summary:focus-visible {
 #appointments > .dashboard-panel {
   margin-top: 12px;
 }
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--green);
+  color: white;
+  transform: translateY(calc(-100% - 8px));
+}
+.skip-link:focus {
+  transform: none;
+}
+#main-content {
+  display: block;
+  scroll-margin-top: 88px;
+}

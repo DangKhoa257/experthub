@@ -216,10 +216,7 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
                     ? "Nhập kỹ năng hoặc mục tiêu để bắt đầu."
                     : "Thử từ khóa cụ thể hơn hoặc nới ngân sách, thời lượng hay ngày trống."}
               </p>
-              <Link
-                href={query ? `/experts?q=${encodeURIComponent(query)}` : "/experts"}
-                className="button outline"
-              >
+              <Link href="/experts" className="button outline">
                 Xem tất cả chuyên gia
               </Link>
             </div>

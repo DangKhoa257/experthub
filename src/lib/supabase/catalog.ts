@@ -23,19 +23,28 @@ export function publicClient() {
   );
 }
 
-export const loadCatalog = cache(async (): Promise<CatalogExpert[]> => {
+async function readCatalog(slugs?: string[]): Promise<CatalogExpert[]> {
   const client = publicClient();
-  if (!client) return experts.map((expert) => ({ ...expert, services: [] }));
+  if (!client)
+    return experts
+      .filter(({ slug }) => !slugs || slugs.includes(slug))
+      .map((expert) => ({ ...expert, services: [] }));
   await connection();
-  const [expertResult, serviceResult] = await Promise.all([
-    client.from("catalog_experts").select("*").eq("is_demo", true).order("slug"),
-    client
-      .from("services")
-      .select("id,expert_id,title,description,duration_minutes,price_vnd")
-      .eq("active", true)
-      .order("price_vnd")
-      .order("id"),
-  ]);
+  const listing = client.from("catalog_experts").select("*").eq("is_demo", true).order("slug");
+  const services = client
+    .from("services")
+    .select("id,expert_id,title,description,duration_minutes,price_vnd")
+    .eq("active", true)
+    .order("price_vnd")
+    .order("id");
+  const listed = Promise.resolve(slugs ? listing.in("slug", slugs) : listing);
+  const serviceQuery = slugs
+    ? listed.then(async ({ data }) => {
+        const ids = data?.flatMap(({ id }) => (id ? [id] : [])) ?? [];
+        return ids.length ? await services.in("expert_id", ids) : { data: [], error: null };
+      })
+    : services;
+  const [expertResult, serviceResult] = await Promise.all([listed, serviceQuery]);
   if (expertResult.error || serviceResult.error)
     throw new Error("Unable to load the public catalog.");
   const grouped = Map.groupBy(serviceResult.data, (service) => service.expert_id);
@@ -82,7 +91,15 @@ export const loadCatalog = cache(async (): Promise<CatalogExpert[]> => {
         (legacyOrder.get(a.slug) ?? Infinity) - (legacyOrder.get(b.slug) ?? Infinity) ||
         a.slug.localeCompare(b.slug),
     );
-});
+}
+
+export const loadCatalog = cache(() => readCatalog());
+export const loadFeaturedExperts = () => readCatalog(["minh-anh", "thanh-vy", "quang-nam"]);
+export const loadExpert = cache(async (slug: string) =>
+  slug.length <= 120 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+    ? (await readCatalog([slug]))[0]
+    : undefined,
+);
 
 export async function loadAvailability(expertId?: string, days = 30): Promise<Slot[]> {
   const client = publicClient();

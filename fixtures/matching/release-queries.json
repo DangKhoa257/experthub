@@ -1,0 +1,56 @@
+{
+  "heldOut": [
+    [
+      "Đánh giá chất lượng dữ liệu bị thiếu",
+      { "category": "data-ai" },
+      { "demo-data-ai-08": 3, "bao-ngoc": 1 }
+    ],
+    [
+      "Tối ưu hiệu năng frontend khi trang đang chuyển cảnh",
+      { "category": "cong-nghe" },
+      { "demo-cong-nghe-08": 3, "tuan-kiet": 3 }
+    ],
+    [
+      "Góp ý portfolio UX trước khi ứng tuyển",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-10": 3, "duc-phuc": 2 }
+    ],
+    [
+      "Email marketing cho nhóm khách đã mua",
+      { "category": "marketing" },
+      { "demo-marketing-05": 3 }
+    ],
+    [
+      "Thu gọn quy trình cung cấp dịch vụ cho công ty nhỏ",
+      { "category": "kinh-doanh" },
+      { "demo-kinh-doanh-03": 3, "khanh-toan": 2 }
+    ],
+    [
+      "Tập thương lượng lương với nhà tuyển dụng",
+      { "category": "nghe-nghiep" },
+      { "demo-nghe-nghiep-05": 3 }
+    ],
+    [
+      "Tự động hóa tác vụ lặp bằng AI",
+      { "category": "data-ai" },
+      { "demo-data-ai-04": 3, "demo-data-ai-09": 3 }
+    ],
+    [
+      "Sắp xếp luồng tương tác để dễ thao tác trên điện thoại",
+      { "category": "thiet-ke" },
+      { "demo-thiet-ke-03": 3, "demo-thiet-ke-09": 3 }
+    ],
+    ["Python", { "category": "data-ai", "duration": 30, "maxPrice": 450000 }, { "minh-anh": 3 }],
+    ["SEO", { "category": "marketing", "days": 7 }, { "my-duyen": 3, "demo-marketing-01": 3 }],
+    ["Ai giúp tôi bố trí chuồng cho gà con ở nhà?", {}, {}],
+    ["Cách nấu món chay với đậu phụ và nấm", {}, {}],
+    ["Tìm đơn thuốc trị ho cho bé bị sốt", {}, {}],
+    ["Xin mẫu đơn ly hôn thuận tình và thủ tục nộp tòa", {}, {}],
+    ["Mua vé tham quan hang động cho hai người lớn", {}, {}],
+    ["Dịch email của hãng bay để đổi chỗ ngồi", {}, {}],
+    ["Dạy chó con đi vệ sinh đúng nơi, ngân sách ít", {}, {}],
+    ["Làm thủ tục gia hạn hộ chiếu bị hết hạn", {}, {}],
+    ["Thiết kế Figma", { "category": "thiet-ke", "duration": 60, "days": 3 }, {}],
+    ["Phân tích dữ liệu SQL", { "category": "data-ai", "maxPrice": 100000 }, {}]
+  ]
+}
