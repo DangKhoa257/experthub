@@ -7,7 +7,7 @@ test("keyword matching uses real service and availability constraints", async ({
   await page.goto(
     `${origin}/experts?mode=match&q=SQL&category=data-ai&duration=30&maxPrice=450000&availability=7`,
   );
-  await expect(page.getByRole("status")).toContainText("Gợi ý theo từ khóa");
+  await expect(page.getByRole("status").filter({ hasText: "Gợi ý theo từ khóa" })).toBeVisible();
   const cards = page.locator(".expertcard");
   await expect(cards.first().getByRole("heading", { name: "Bảo Ngọc" })).toBeVisible();
   await expect(cards.first()).toContainText(/Gợi ý 1\s*·\s*SQL/);
