@@ -5,12 +5,12 @@ test.beforeAll(requireLocalSupabase);
 
 test("keyword matching uses real service and availability constraints", async ({ page }) => {
   await page.goto(
-    `${origin}/experts?mode=match&q=Python&category=data-ai&duration=30&maxPrice=450000&availability=7`,
+    `${origin}/experts?mode=match&q=SQL&category=data-ai&duration=30&maxPrice=450000&availability=7`,
   );
   await expect(page.getByRole("status")).toContainText("Gợi ý theo từ khóa");
   const cards = page.locator(".expertcard");
-  await expect(cards.first().getByRole("heading", { name: "Minh Anh" })).toBeVisible();
-  await expect(cards.first()).toContainText("Kỹ năng trùng từ khóa: Python");
+  await expect(cards.first().getByRole("heading", { name: "Bảo Ngọc" })).toBeVisible();
+  await expect(cards.first()).toContainText("Kỹ năng trùng từ khóa: SQL");
   await expect(cards.first()).toContainText("GMT+7");
   expect(await cards.count()).toBeLessThanOrEqual(5);
   await page.goto(

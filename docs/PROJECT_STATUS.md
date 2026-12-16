@@ -1,3 +1,17 @@
+# Status — Phase 06 matching (2026-12-16)
+
+Homepage and catalog recommendations reuse the v0.3 layout and live booking availability. Recommendations filter category, budget, duration and free slots before ranking and show at most five profiles. Explanations use actual skills, service prices and open times in Vietnam. The default is explicitly ranked keyword search. The optional E5 worker and pgvector database are restricted to loopback.
+
+The reproducible benchmark ran on 72 fictional profiles with 12 tuning and 30 held-out queries. The keyword fallback scored Recall@5 0.7467, MRR@5 0.6333 and nDCG@5 0.6132. The hybrid scored 0.7467, 0.8000 and 0.7127. Both had zero constraint violations and returned results for two of five negative cases. Raw results, model evaluation and reproduction steps are in [AI_MATCHING.md](AI_MATCHING.md).
+
+Local verification passed lint, formatting, typecheck, nine unit tests and production build. The Windows runner could not reach the model CDN. [GitHub Actions](https://github.com/DangKhoa257/experthub/actions/runs/49515582367) successfully ran the benchmark with revision-pinned files and CPU inference. The workstation has no Docker/Podman, so database and browser integration use a disposable CI stack.
+
+[Matching benchmark integration](https://github.com/DangKhoa257/experthub/actions/runs/49687506421) generated and imported all 72 E5 embeddings, served a real hybrid result through pgvector, then stopped the worker and verified the keyword fallback. The first full CI run passed all 59 pgTAP checks. The matching browser test now targets Bảo Ngọc so the booking test's reservation of Minh Anh cannot remove its qualifying slot from the seven-day window.
+
+Next gate: verify Vercel packaging, cold starts and concurrency before enabling semantic inference on hosted infrastructure. Broaden the held-out negatives and paraphrases before drawing broader relevance conclusions.
+
+---
+
 # Status — Booking milestone (2026-12-15)
 
 Implemented service selection, Vietnam-time availability and a simulated checkout, receipt, appointment dashboard, cancellation, assigned-expert completion, published reviews from completed bookings, and the combined P0 catalog filters. PostgreSQL checks slot reservation, overlap, ownership, status and review eligibility. Existing email-auth flows run in the same CI suite.
