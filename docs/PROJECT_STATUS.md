@@ -4,6 +4,10 @@ The candidate implements server-side E5 INT8 matchmaking on a separate API route
 
 The new 52-query holdout measured Recall@5 0.2542, MRR@5 0.3625 and nDCG@5 0.2841, with one negative query returning results out of 12 and zero constraint violations. The previous E5 hybrid had nDCG@5 0.2984 and two negative matches. See [the benchmark, deployment design, and limitations](AI_MATCHING.md#v14-hosted-semantic-preview).
 
+The protected Vercel Preview at `9c939cb` verified actual E5 execution, including accented and unaccented requests. The subsequent probe and documentation commits preserve the served runtime. Lab tests confirmed the visible keyword fallback for 429 and 503. [Review Preview](https://experthub-7k0j3qbq5-khoa-nox.vercel.app/experts?mode=match) · [Invocation measurements](../fixtures/matching/v14-vercel.json)
+
+Verification for `313bd37` includes the full product suite, native-versus-legacy embedding parity, the live pgvector path on disposable Supabase, and the isolated CPU HTTP probe. The Linux cold burst returned one semantic response and three bounded fallbacks. The Preview has no Supabase connection and there has been no production promotion or database change. [Product CI](https://github.com/DangKhoa257/experthub/actions/runs/49738692147) · [AI verification](https://github.com/DangKhoa257/experthub/actions/runs/49738692209)
+
 ---
 
 # Status — v1.3.0 production

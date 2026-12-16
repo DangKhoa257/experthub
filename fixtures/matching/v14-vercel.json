@@ -1,0 +1,36 @@
+{
+  "url": "https://experthub-7k0j3qbq5-khoa-nox.vercel.app",
+  "deployment": "dpl_HDS4mk5o7WcAE6PqDBWDnNJRFS69",
+  "source": "9c939cb3736e022398aace8410d9f8005befbf72",
+  "region": "sin1",
+  "path": "/api/matching",
+  "measurement": "Vercel function-invocations telemetry. Function durations exclude browser navigation and network transfer.",
+  "smoke": [
+    { "start": "cold", "durationMs": 2089, "cpuMs": 2229, "peakMemoryMb": 716, "status": 200 },
+    { "start": "hot", "durationMs": 20, "cpuMs": 53, "peakMemoryMb": 714, "status": 200 },
+    { "start": "hot", "durationMs": 39, "cpuMs": 365, "peakMemoryMb": 714, "status": 200 },
+    { "start": "hot", "durationMs": 17, "cpuMs": 69, "peakMemoryMb": 714, "status": 200 }
+  ],
+  "burst": {
+    "browserNavigations": 4,
+    "navigationSubmissionWindowMs": 440,
+    "observedInvocations": [
+      {
+        "timestamp": "2026-12-16T06:53:57.619Z",
+        "start": "cold",
+        "durationMs": 2084,
+        "cpuMs": 2257,
+        "peakMemoryMb": 715,
+        "status": 200
+      },
+      {
+        "timestamp": "2026-12-16T06:53:57.651Z",
+        "start": "cold",
+        "durationMs": 2071,
+        "cpuMs": 2222,
+        "peakMemoryMb": 769,
+        "status": 200
+      }
+    ]
+  }
+}
